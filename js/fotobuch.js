@@ -6,8 +6,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const BOOKS = [
  { id: '2020', dir: 'fotobuch/2020', title: 'Ab dem 10. Geburtstag', range: '25.01.2020 – 24.01.2021', cover: 'fotobuch/2020/img/370.jpg',
    slogan: 'Zehn werden, Masken nähen, Klopapier zählen – 2020 überlebt!', summer: ['Jawsh 685 & Jason Derulo', 'Savage Love', 'gUci-tsiU4I'] },
+ { id: '2021', dir: 'fotobuch/2021', title: 'Ab dem 11. Geburtstag', range: '25.01.2021 – 24.01.2022', cover: 'fotobuch/2021/img/687.jpg', stil: 'scrapbook',
+   slogan: 'Kopfüber durchs Jahr: Schneeengel machen, Heide-Park-Jahreskarte, Pool einweihen, Wohnmobil kaufen – 2021 war ein Abenteuer!', summer: ['Ed Sheeran', 'Bad Habits', 'orJSJGHjBLI'] },
 ];
-const SOON = ['2019', '2021'];
+const SOON = ['2019'];
+const MUSIK = 'fotobuch/2020';
 const HITS = [['Backstreet Boys','I Want It That Way','4fndeDfaWCg'],['Backstreet Boys','Everybody (Backstreet’s Back)','6M6samPEMpM'],['Backstreet Boys','As Long As You Love Me','0Gl2QnHNpkA'],['Backstreet Boys','Show Me the Meaning of Being Lonely','aBt8fN7mJNg'],['Bryan Adams','Summer of ’69','9f06QZCVUHg'],['Bryan Adams','(Everything I Do) I Do It for You','Y0pdQU87dc8'],['Spice Girls','Wannabe','gJLIiF15wjQ'],['Robbie Williams','Angels','luwAMFcc2f8'],['Britney Spears','…Baby One More Time','C-u5WLJ9Yk4']];
 const SONGS = [{f:'music/song1_when_youre_not_around.mp3',t:'When You’re Not Around',a:'kaazoom'},{f:'music/song3_i_heard_it_on_the_radio.mp3',t:'I Heard It on the Radio',a:'melodyayresgriffiths'},{f:'music/song5_blue_skies_only.mp3',t:'Blue Skies Only',a:'VibeMode'},{f:'music/song2_pop_nostalgia.mp3',t:'Pop Nostalgia',a:'Playsound'},{f:'music/song4_endless_eurodance.mp3',t:'Endless (Eurodance)',a:'SoundUniverseStudio'}];
 
@@ -54,13 +57,18 @@ function fit(img) {
   else { img.style.objectFit = 'cover'; img.style.objectPosition = `${px.toFixed(1)}% ${py.toFixed(1)}%`; }
 }
 function fitAll(root) { root.querySelectorAll('img[data-k]').forEach(im => { if (!im.getAttribute('src')) return; if (im.complete) fit(im); else im.addEventListener('load', () => fit(im), { once: true }); }); }
+const STICKER = ['⭐', '🌸', '💖', '🌈', '✌️', '🦋', '🍓', '☀️', '🎀', '🐾', '🌼', '✨'];
+const SPOTS = [[2, 3], [87, 2], [1, 44], [89, 40], [46, 1], [90, 22]];
+const STICK = (n, k) => { let h = '<div class="st">'; for (let i = 0; i < n; i++) { const [x, y] = SPOTS[(k * 2 + i * 3) % SPOTS.length]; h += `<b style="left:${x}%;top:${y}%;transform:rotate(${((k * 37 + i * 53) % 50) - 25}deg);animation-delay:${.5 + i * .25}s">${STICKER[(k * 5 + i * 7) % STICKER.length]}</b>`; } return h + '</div>'; };
 const STARS = n => { let h = '<div class="tw">'; for (let i = 0; i < n; i++) h += `<b style="left:${(i * 37 + 11) % 92 + 3}%;top:${(i * 53 + 7) % 88 + 4}%;animation-delay:${(i * 0.43) % 2.6}s;font-size:${2.5 + (i % 3) * 1.4}cqw">✦</b>`; return h + '</div>'; };
 
 function build(b, P) {
   const html = [];
-  html.push(`<div class="page cover glitter" data-density="hard">${STARS(10)}<div class="pg"><div class="frame" data-bg="${b.cover}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
+  const scrap = b.stil === 'scrapbook';
+  const DEKO = (n, k) => scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
+  html.push(`<div class="page cover${scrap ? '' : ' glitter'}" data-density="hard">${DEKO(10, 1)}<div class="pg"><div class="frame" data-bg="${b.cover}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
   const words = b.slogan.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .12}s">${esc(w)}</span>`).join(' ');
-  html.push(`<div class="page ttl glitter">${STARS(14)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
+  html.push(`<div class="page ttl${scrap ? '' : ' glitter'}">${DEKO(14, 2)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote${b.slogan.length > 90 ? ' style="font-size:6.6cqw"' : ''}>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
   const yt = id => `https://www.youtube.com/watch?v=${id}`;
   html.push(`<div class="page snd lila anim"><div class="pg"><header><h3>Unser Soundtrack ${esc(b.id)}</h3><p>Mamas Lieblingssongs – antippen und laut aufdrehen! Die Buch-Musik macht dann Pause.</p></header><ul class="hits">${b.summer ? `<li class="sh glitter"><a href="${yt(b.summer[2])}" target="fotobuchmusik" rel="noopener" class="yt"><em>☀ Sommerhit ${esc(b.id)}</em><b>${esc(b.summer[1])}</b><span>${esc(b.summer[0])} · der offizielle Sommerhit des Jahres</span><i>▶</i></a></li>` : ''}<li class="all"><a href="https://www.youtube.com/watch_videos?video_ids=${[...(b.summer ? [b.summer[2]] : []), ...HITS.map(h => h[2])].join(',')}" target="fotobuchmusik" rel="noopener" class="yt"><b>▶ Alle Songs hintereinander abspielen</b><span>Öffnet YouTube – einmal auf Play tippen, dann läuft alles durch</span><i>♫</i></a></li>${HITS.map(h => `<li><a href="${yt(h[2])}" target="fotobuchmusik" rel="noopener" class="yt"><b>${esc(h[1])}</b><span>${esc(h[0])}</span><i>▶</i></a></li>`).join('')}</ul><p class="credit">Im Buch läuft lizenzfreie Musik von Pixabay: ${SONGS.map(x => esc(x.t) + ' (' + esc(x.a) + ')').join(' · ')}</p></div></div>`);
   P.forEach((p, k) => {
@@ -68,13 +76,13 @@ function build(b, P) {
     if (p.l === 'HERO') {
       const over = p.t ? `<div class="over"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
-      html.push(`<div class="page HERO anim ${bg}${odd}">${STARS(6)}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${no}</div></div>`); return;
+      html.push(`<div class="page HERO anim ${bg}${odd}">${DEKO(6, k)}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${no}</div></div>`); return;
     }
     const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
     const fig = p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
       : `<figure class="${p.l}">${p.i.map((i, j) => `<div class="ph">${media(i)}${p.l === 'VID' && j === 0 ? '<span class="badge">▶ Video</span>' : ''}</div>`).join('')}</figure>`;
     const hand = ['POL', 'MOS', 'FILM'].includes(p.l) ? ' hand' : '';
-    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${STARS(bg === 'glitter' ? 9 : 4)}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
+    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !scrap ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
   });
   if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
   html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
@@ -83,7 +91,7 @@ function build(b, P) {
 
 /* ---------- Musik ---------- */
 let pf = null, cur = null;
-const song = $('#song'); song.volume = .6; let si = 0, songDir = BOOKS[0].dir;
+const song = $('#song'); song.volume = .6; let si = 0, songDir = MUSIK;
 async function load(i) { si = (i + SONGS.length) % SONGS.length; $('#mtitle').textContent = SONGS[si].t; try { song.src = await Store.url(songDir + '/' + SONGS[si].f); } catch {} }
 song.addEventListener('ended', () => { load(si + 1).then(() => song.play().catch(() => {})); });
 $('#mnext').addEventListener('click', () => { load(si + 1).then(() => setMusic(true)); });
@@ -131,14 +139,15 @@ const BUCH = {};
 async function open(id, startAt) {
   const b = BOOKS.find(x => x.id === id); if (!b) return;
   if (!Store.ready()) { window.Einstellungen && Einstellungen.open('Zum Anschauen der Fotobücher bitte einmal den Zugang eintragen.'); return; }
-  cur = b; curDir = b.dir; songDir = b.dir;
+  cur = b; curDir = b.dir;
   show('reader'); $('#rtitle').textContent = `${b.id} · ${b.title}`;
   const host = $('#stage'); host.innerHTML = '<div id="book"><p class="laden">Buch wird geladen …</p></div>';
   try {
     if (!BUCH[id]) { const u = await Store.url(b.dir + '/buch.json'); BUCH[id] = await (await fetch(u)).json(); }
   } catch (e) { host.innerHTML = '<p class="laden">Das Buch konnte nicht geladen werden. Bitte Internet und Zugang prüfen.</p>'; return; }
   F = BUCH[id].faces || {};
-  host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.innerHTML = build(b, BUCH[id].pages); hydrate(el);
+  host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.className = 'stil-' + (b.stil || 'glitzer'); el.innerHTML = build(b, BUCH[id].pages); hydrate(el);
+  if (b.stil === 'scrapbook') el.querySelectorAll('.page:not(.HERO) .ph').forEach((ph, i) => { if (ph.closest('.film')) return; const t = document.createElement('i'); t.className = `tape t${i % 5 + 1}${i % 4 === 3 ? ' ecke' : ''}`; t.style.setProperty('--r', `${((i * 47) % 14) - 7}deg`); ph.appendChild(t); });
   const portrait = innerWidth < innerHeight * 1.05;
   const h = host.clientHeight - 8, w = host.clientWidth - 8;
   const ph = Math.min(h, (portrait ? w : w / 2) * 4 / 3), pw = ph * 3 / 4;

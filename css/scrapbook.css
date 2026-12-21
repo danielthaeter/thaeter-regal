@@ -1,0 +1,56 @@
+/* Stil „Scrapbook & Washi-Tape“ (Fotobuch 2021) – gilt nur für Bücher mit stil:'scrapbook' */
+.stil-scrapbook .page{background-color:#f7f0e4}
+.stil-scrapbook .page.kraft{background-color:#d8bc94;background-image:radial-gradient(#0000000d 1px,transparent 1.2px),radial-gradient(#ffffff1a 1px,transparent 1.2px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px}
+.stil-scrapbook .page.punkte{background-color:#fdf7ee;background-image:radial-gradient(#e6a9c3 1.1px,transparent 1.4px);background-size:4.2cqw 4.2cqw}
+.stil-scrapbook .page.karo{background-color:#fbfcff;background-image:linear-gradient(#bcd3ef55 1px,transparent 1px),linear-gradient(90deg,#bcd3ef55 1px,transparent 1px);background-size:3.6cqw 3.6cqw}
+.stil-scrapbook .page.linie{background-color:#fffdf7;background-image:linear-gradient(90deg,transparent 9%,#f2a7b9 9%,#f2a7b9 9.3%,transparent 9.3%),repeating-linear-gradient(transparent 0 5.4cqw,#b9cfe6 5.4cqw calc(5.4cqw + 1px))}
+.stil-scrapbook .page.rosa{background-color:#fbe4ec;background-image:radial-gradient(#ffffff 1.1px,transparent 1.4px);background-size:3.4cqw 3.4cqw}
+.stil-scrapbook .page.snd{background-color:#efe6f7}
+
+/* Fotos mit weißem Rand und Klebeband */
+.stil-scrapbook .ph{background:#fff;padding:1.6cqw;border-radius:1px;box-shadow:0 1.2cqw 2.4cqw -1cqw #3b234055,0 0 0 1px #0000000d}
+.stil-scrapbook .page.glitter .ph{background:#fff}
+.stil-scrapbook .tape{position:absolute;z-index:4;top:-.6cqw;left:50%;width:34%;height:4.6cqw;transform:translateX(-50%) rotate(var(--r,-3deg));
+  background:var(--tp);opacity:.88;box-shadow:0 .3cqw .6cqw #0000001a;pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 .6cqw,#000 calc(100% - .6cqw),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 .6cqw,#000 calc(100% - .6cqw),transparent 100%)}
+.stil-scrapbook .tape.t1{--tp:repeating-linear-gradient(45deg,#f7b6cf 0 1.4cqw,#fde3ec 1.4cqw 2.8cqw)}
+.stil-scrapbook .tape.t2{--tp:repeating-linear-gradient(90deg,#a8d8c8 0 1cqw,#d9f2ea 1cqw 2cqw)}
+.stil-scrapbook .tape.t3{--tp:radial-gradient(#fff 22%,transparent 25%) 0 0/2cqw 2cqw,#f9d27b}
+.stil-scrapbook .tape.t4{--tp:repeating-linear-gradient(-45deg,#c8b6f0 0 1.2cqw,#ece4fb 1.2cqw 2.4cqw)}
+.stil-scrapbook .tape.t5{--tp:linear-gradient(#9fc6ee,#9fc6ee)}
+.stil-scrapbook .tape.ecke{width:22%;left:auto;right:-4%;top:2%;transform:rotate(38deg)}
+.stil-scrapbook .film .tape,.stil-scrapbook .HERO .tape{display:none}
+
+/* Überschriften wie Etiketten auf Klebeband */
+.stil-scrapbook header{text-align:left}
+.stil-scrapbook header h3,.stil-scrapbook .HERO .over h3{display:inline-block;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:#3b2340;animation:none!important;
+  font:700 9cqw/1 Caveat,cursive;position:relative;padding:.4cqw 3cqw .8cqw;transform:rotate(-1.6deg);z-index:1}
+.stil-scrapbook header h3::before,.stil-scrapbook .HERO .over h3::before{content:"";position:absolute;inset:18% -2% 4% -2%;z-index:-1;background:repeating-linear-gradient(45deg,#f9c9da 0 1.6cqw,#fde6ee 1.6cqw 3.2cqw);opacity:.9;
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 1cqw,#000 calc(100% - 1cqw),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 1cqw,#000 calc(100% - 1cqw),transparent 100%)}
+.stil-scrapbook header p{font:600 3cqw Nunito,sans-serif;opacity:.75;margin-top:1cqw;padding-left:3cqw}
+.stil-scrapbook .page.in header h3{animation:stamp .5s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(1.4)}}
+
+/* Hero: Notizzettel statt Glitzerkarte */
+.stil-scrapbook .HERO .over{border:0;background:#fffdf6!important;border-radius:1px;transform:rotate(-1.5deg);box-shadow:0 1.4cqw 3cqw -1cqw #3b234066;padding:4cqw 5cqw 4.5cqw;animation:none}
+.stil-scrapbook .page.in.HERO .over{animation:up .8s .35s ease-out both}
+.stil-scrapbook .HERO .over::before{content:"";position:absolute;left:50%;top:-2.2cqw;width:26%;height:4.6cqw;transform:translateX(-50%) rotate(2deg);background:repeating-linear-gradient(90deg,#a8d8c8 0 1cqw,#d9f2ea 1cqw 2cqw);opacity:.9}
+.stil-scrapbook .HERO .over.small{transform:rotate(2deg)}
+.stil-scrapbook .HERO .over .cap{font-size:6.2cqw}
+
+/* Aufkleber */
+.st{position:absolute;inset:0;pointer-events:none;z-index:6}
+.st b{position:absolute;font-size:7cqw;line-height:1;filter:drop-shadow(0 0 .25cqw #fff) drop-shadow(0 0 .25cqw #fff) drop-shadow(0 .5cqw .6cqw #3b234040);opacity:0}
+.page.in .st b{animation:stick .5s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes stick{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1}}
+
+/* Cover & Titelseite */
+.stil-scrapbook .cover{background-color:#d8bc94!important;background-image:radial-gradient(#0000000f 1px,transparent 1.2px),radial-gradient(#ffffff22 1px,transparent 1.2px);background-size:7px 7px,11px 11px}
+.stil-scrapbook .cover .frame{border:0;outline:2.2cqw solid #fff;outline-offset:-2.2cqw;padding:0;transform:rotate(-2deg);box-shadow:0 2cqw 4cqw -1cqw #3b234077}
+.stil-scrapbook .cover h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#3b2340;color:#3b2340;animation:none;font:700 15cqw/1 Caveat,cursive}
+.stil-scrapbook .cover .sub{display:inline-block;background:#fff;padding:1cqw 3cqw;transform:rotate(-1.5deg);box-shadow:0 .8cqw 1.6cqw -.6cqw #3b234055}
+.stil-scrapbook .cover .yr{color:#3b2340}
+.stil-scrapbook .ttl{background-color:#fffdf7!important;background-image:linear-gradient(90deg,transparent 9%,#f2a7b9 9%,#f2a7b9 9.3%,transparent 9.3%),repeating-linear-gradient(transparent 0 5.4cqw,#b9cfe6 5.4cqw calc(5.4cqw + 1px))}
+.stil-scrapbook .ttl blockquote{font:700 9.6cqw/1.12 Caveat,cursive;color:#3b2340}
+.stil-scrapbook .ttl .spark{color:#e86fb0;text-shadow:none}
+.stil-scrapbook .tw{display:none}
