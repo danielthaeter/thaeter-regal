@@ -1,0 +1,26 @@
+/* Startansicht: Buchrücken + Tischplaner */
+.row{gap:clamp(6px,1.6vw,18px)!important}
+.sw{flex:1 1 auto;display:flex;align-items:flex-end;gap:clamp(1px,.3vw,3px);position:relative;min-width:0}
+#tags{position:absolute;left:0;right:0;bottom:100%;height:clamp(50px,7vw,72px);pointer-events:none}
+.zahnrad{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;font-size:20px;padding:0;width:48px}
+.zugang{margin:0;text-align:center;font-size:15px;max-width:34em;background:#fff9;padding:10px 14px;border-radius:16px}
+.zugang button{margin-left:6px;min-height:36px;font-size:14px}
+
+.planer-obj{flex:0 0 clamp(58px,13%,140px);aspect-ratio:.8;position:relative;padding:0;border-radius:6px 6px 4px 4px;
+  background:linear-gradient(170deg,#fff,#fbf1f6);box-shadow:0 8px 18px #6b2a5540,inset 0 -6px 0 #f1dbe8;display:block;cursor:pointer;
+  transform-origin:50% 100%;transition:transform .25s;margin-bottom:0;overflow:visible}
+.planer-obj:hover,.planer-obj:focus-visible{transform:translateY(-8px) rotate(1deg)}
+.planer-obj::before{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:10px;border-radius:50%;background:#6b2a5522;filter:blur(3px);z-index:-1}
+.planer-obj .spirale{position:absolute;left:6%;right:6%;top:-5px;height:12px;
+  background:repeating-linear-gradient(90deg,transparent 0 3px,#a9a3ad 3px 5px,#e9e6ec 5px 6px,transparent 6px 9px);
+  border-radius:3px;filter:drop-shadow(0 1px 0 #0002)}
+.planer-obj .band{position:absolute;right:5%;top:2px;width:8%;min-width:5px;height:calc(100% + 14px);background:linear-gradient(#e86fb0,#b0366f);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 94%,0 100%);z-index:2}
+.planer-obj .blatt{position:absolute;left:10%;right:22%;top:14%;aspect-ratio:.9;background:#fff;border-radius:4px;box-shadow:0 2px 6px #3b234026;display:flex;flex-direction:column;overflow:hidden}
+.planer-obj .mon{background:#e0567f;color:#fff;font:800 clamp(7px,1.15vw,12px)/1.5 Nunito,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.planer-obj .tg{flex:1;display:grid;place-items:center;font:700 clamp(14px,3vw,34px)/1 Quicksand,sans-serif;color:var(--ink)}
+.planer-obj .punkt{position:absolute;right:-4px;top:-4px;width:clamp(9px,1.4vw,14px);aspect-ratio:1;border-radius:50%;background:#e0567f;box-shadow:0 0 0 2px #fff;animation:puls 2s ease-in-out infinite}
+@keyframes puls{50%{transform:scale(1.25)}}
+.planer-obj .etikett{position:absolute;left:4%;right:15%;bottom:9%;text-align:center;font:800 clamp(10px,1.8vw,19px)/1 Quicksand,sans-serif;color:var(--beere)}
+.planer-obj .etikett small{display:block;font:700 clamp(5.5px,.85vw,10px)/1.2 Nunito,sans-serif;color:var(--ink);opacity:.8;margin-top:2px}
+.laden{text-align:center;font-weight:700;color:var(--beere)}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Julia &amp; Sophia – Regal</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Unser Regal">
+<meta name="theme-color" content="#f6e3ef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/regal.css">
+<link rel="stylesheet" href="css/planer.css">
+<link rel="stylesheet" href="css/kalender.css">
+<link rel="stylesheet" href="css/druck.css">
+</head>
+<body data-view="spines">
+
+<section id="spines">
+ <button class="zahnrad" id="spSet" aria-label="Einstellungen">⚙️</button>
+ <h1>Julia &amp; Sophia</h1>
+ <p class="sub">Tippe auf einen Buchrücken – oder auf den Planer</p>
+ <div class="wall"><div class="row" id="row"></div><div class="plank"></div></div>
+ <p class="zugang" id="spZugang" hidden>🔒 Fotos und Termine erscheinen, sobald auf diesem Gerät der Zugang eingetragen ist. <button id="spZugangBtn">⚙️ Zugang eintragen</button></p>
+ <button class="more" id="toCovers">Alle Bücher mit Cover ansehen ›</button>
+</section>
+<div id="card" role="dialog" aria-modal="true"><div class="c"><div class="ic" id="cic"></div><h3 id="ch"></h3><p id="cp"></p><button id="cok">Okay</button></div></div>
+
+<section id="shelf" class="glitter" style="display:none">
+ <div class="in">
+  <button class="more back2" id="toSpines">‹ Buchrücken</button>
+  <h1>Julia &amp; Sophia</h1>
+  <p class="lead">Unsere Jahre zum Durchblättern. Tippe auf ein Buch, mach die Musik an und wische die Seiten um – wie bei einem echten Fotobuch.</p>
+  <div class="board" id="board"></div>
+  <p class="hint">Am schönsten auf dem iPad quer: dann siehst du immer eine Doppelseite.</p>
+ </div>
+</section>
+
+<section id="reader">
+ <div class="bar">
+  <button id="back" aria-label="Zurück zum Regal">‹ Regal</button>
+  <h2 id="rtitle"></h2>
+  <span class="mus"><button id="mbtn" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span> <span id="mtitle">Musik</span></button><button id="mnext" aria-label="Nächster Song">⏭</button></span>
+ </div>
+ <div id="stage"><div id="book"></div></div>
+ <div class="foot">
+  <button id="prev" aria-label="Vorherige Seite">‹</button>
+  <span id="cnt"></span>
+  <button id="next" aria-label="Nächste Seite">›</button>
+ </div>
+ <audio id="song" preload="auto"></audio>
+ <div id="ythint" role="status"><b>♫ Läuft YouTube noch?</b>Dann kurz zum YouTube-Tab wechseln und dort auf Pause tippen – das Buch kann den anderen Tab nicht stoppen.<small>Antippen zum Schließen</small></div>
+</section>
+
+<section id="planer" style="display:none">
+ <div class="k-heute" id="kHeute"></div>
+ <div id="kWisch">
+  <header class="k-kopf">
+   <button id="kBack">‹ Regal</button>
+   <div class="k-nav"><button id="kPrev" aria-label="Vorheriger Monat">‹</button><h2 id="kMonat"></h2><button id="kNext" aria-label="Nächster Monat">›</button></div>
+   <div class="k-akt">
+    <button id="kHeuteBtn">Heute</button>
+    <button id="kGeb">🎂 <span>Geburtstag eintragen</span></button>
+    <button id="kDruck">🖨️ <span>Monat als A4 drucken</span></button>
+    <button id="kSet" aria-label="Einstellungen">⚙️</button>
+   </div>
+  </header>
+  <div class="k-fotos" id="kFotos"></div>
+ </div>
+ <main class="k-haupt">
+  <div class="k-leiste"><div class="k-filter" id="kFilter" aria-label="Spalten auswählen"></div><span id="kStatus" role="status"></span></div>
+  <div class="k-scroll" id="kScroll"><table id="kTab" class="k-tab"></table></div>
+ </main>
+</section>
+
+<div id="kFokus" hidden></div>
+<div id="kDlg" class="modal" hidden></div>
+<div id="setDlg" class="modal" hidden></div>
+<div id="kLight" hidden></div>
+<div id="druck"></div>
+
+<script src="config.js"></script>
+<script src="lib/page-flip.browser.js"></script>
+<script src="js/store.js"></script>
+<script src="js/system.js"></script>
+<script src="js/einstellungen.js"></script>
+<script src="js/fotobuch.js"></script>
+<script src="js/kalender.js"></script>
+<script>
+{
+ const z = () => { document.getElementById('spZugang').hidden = Store.ready(); };
+ z(); document.getElementById('setDlg').addEventListener('submit', () => setTimeout(z, 100));
+ document.getElementById('spSet').onclick = () => Einstellungen.open();
+ document.getElementById('spZugangBtn').onclick = () => Einstellungen.open();
+ new MutationObserver(z).observe(document.getElementById('setDlg'), { attributes: true });
+}
+</script>
+</body>
+</html>

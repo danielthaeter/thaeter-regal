@@ -1,0 +1,38 @@
+/* A4-Druck eines Monats (quer) */
+#druck{display:none}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  body>*:not(#druck){display:none!important}
+  #druck{display:block!important;color:#3b2340;font-family:Nunito,system-ui,sans-serif}
+  .dr-blatt{display:grid;grid-template-columns:70mm 1fr;gap:7mm;height:193mm;overflow:hidden}
+  .dr-fotos{display:flex;flex-direction:column;justify-content:center;gap:5mm}
+  .dr-fotos figure{margin:0;background:#fff;border:.3mm solid #eadce4;padding:2mm 2mm 0;break-inside:avoid}
+  .dr-fotos img,.dr-fotos .leer{display:block;width:100%;height:46mm;object-fit:cover;background:#f6eef2}
+  .dr-fotos figcaption{font:700 11pt Caveat,cursive;text-align:center;padding:1mm 0 1.5mm}
+  .dr-rechts{display:flex;flex-direction:column;min-width:0}
+  .dr-rechts h1{font:300 25pt/1 Quicksand,sans-serif;text-align:right;margin:0 0 3mm;color:#b0366f}
+  .dr-rechts table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:6.4pt;line-height:1.15}
+  .dr-rechts thead th{font:800 7.5pt Quicksand,sans-serif;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:0 1mm 1mm;border-bottom:.4mm solid #b0366f}
+  .dr-rechts thead th:first-child{width:17mm}
+  .dr-rechts tbody th{text-align:left;font-weight:700;padding:0 1mm;white-space:nowrap;overflow:hidden;vertical-align:top}
+  .dr-rechts tbody th .w{display:inline-block;width:4.5mm;opacity:.7}
+  .dr-rechts tbody th .d{font-weight:800}
+  .dr-rechts tbody th .kw{font-size:5pt;color:#8a5cd6;margin-left:1mm}
+  .dr-rechts tbody th .fn{display:block;font-size:4.8pt;color:#c0392b;line-height:1}
+  .dr-rechts tbody th.ferien{background:#FEF9DB}
+  .dr-rechts tbody tr{height:5.25mm}
+  .dr-rechts tbody td{border-bottom:.2mm solid #cdb9c5;border-left:.2mm solid #e6d6df;padding:.3mm .6mm;vertical-align:top}
+  .dr-rechts tr.we td,.dr-rechts tr.we th:not(.ferien){background:#F2F2F4}
+  .dr-rechts tr.ft td,.dr-rechts tr.ft th:not(.ferien){background:#FDE8E8}
+  .dr-rechts .z{max-height:4.6mm;overflow:hidden}
+  .dr-rechts .ev{display:inline;width:auto;border:0;border-radius:1mm;padding:0 .7mm;margin:0 .4mm 0 0;background:var(--k);font:600 6pt Nunito,sans-serif;box-shadow:none;min-height:0;white-space:normal}
+  .dr-rechts .ev.weiss{box-shadow:inset 0 0 0 .15mm #cdb9c5}
+  .dr-rechts .ev:empty{display:none}
+  .dr-rechts .muell{display:inline;width:auto;background:none;padding:0;margin:0 .6mm 0 0;font-size:6pt;min-height:0;box-shadow:none}
+  .dr-rechts .muell em{display:none}
+  .dr-leg{margin:2mm 0 0;font-size:6pt;opacity:.8;text-align:right}
+  .dr-leg .sw{display:inline-block;width:3mm;height:2mm;vertical-align:middle;margin:0 .6mm 0 2mm;border:.15mm solid #ccc}
+  .dr-leg .sw.we{background:#F2F2F4}.dr-leg .sw.ft{background:#FDE8E8}.dr-leg .sw.fe{background:#FEF9DB}
+}

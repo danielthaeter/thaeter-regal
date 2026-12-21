@@ -1,0 +1,205 @@
+/* Regal (Buchrücken + Cover-Ansicht) und Fotobuch-Leser */
+(() => {
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const BOOKS = [
+ { id: '2020', dir: 'fotobuch/2020', title: 'Ab dem 10. Geburtstag', range: '25.01.2020 – 24.01.2021', cover: 'fotobuch/2020/img/370.jpg',
+   slogan: 'Zehn werden, Masken nähen, Klopapier zählen – 2020 überlebt!', summer: ['Jawsh 685 & Jason Derulo', 'Savage Love', 'gUci-tsiU4I'] },
+];
+const SOON = ['2019', '2021'];
+const HITS = [['Backstreet Boys','I Want It That Way','4fndeDfaWCg'],['Backstreet Boys','Everybody (Backstreet’s Back)','6M6samPEMpM'],['Backstreet Boys','As Long As You Love Me','0Gl2QnHNpkA'],['Backstreet Boys','Show Me the Meaning of Being Lonely','aBt8fN7mJNg'],['Bryan Adams','Summer of ’69','9f06QZCVUHg'],['Bryan Adams','(Everything I Do) I Do It for You','Y0pdQU87dc8'],['Spice Girls','Wannabe','gJLIiF15wjQ'],['Robbie Williams','Angels','luwAMFcc2f8'],['Britney Spears','…Baby One More Time','C-u5WLJ9Yk4']];
+const SONGS = [{f:'music/song1_when_youre_not_around.mp3',t:'When You’re Not Around',a:'kaazoom'},{f:'music/song3_i_heard_it_on_the_radio.mp3',t:'I Heard It on the Radio',a:'melodyayresgriffiths'},{f:'music/song5_blue_skies_only.mp3',t:'Blue Skies Only',a:'VibeMode'},{f:'music/song2_pop_nostalgia.mp3',t:'Pop Nostalgia',a:'Playsound'},{f:'music/song4_endless_eurodance.mp3',t:'Endless (Eurodance)',a:'SoundUniverseStudio'}];
+
+/* ---------- Ansichten ---------- */
+const VIEWS = ['spines', 'shelf', 'reader', 'planer'];
+function show(v) {
+  VIEWS.forEach(x => { const el = document.getElementById(x); if (!el) return; if (x === 'reader') el.classList.toggle('on', v === x); else el.style.display = v === x ? '' : 'none'; });
+  document.body.dataset.view = v;
+}
+
+/* Hintergrundbilder aus dem Daten-Repo nachladen */
+function hydrate(root) {
+  root.querySelectorAll('[data-bg]').forEach(el => {
+    const p = el.dataset.bg; delete el.dataset.bg;
+    Store.url(p).then(u => { el.style.backgroundImage = `url(${u})`; }).catch(() => {});
+  });
+}
+
+/* ---------- Cover-Regal ---------- */
+$('#board').innerHTML = [
+ ...BOOKS.map(b => `<button class="bk glitter" data-id="${b.id}" aria-label="Buch ${b.id} öffnen"><span class="bph" data-bg="${b.cover}"></span><span class="tt">${b.id}<small>${esc(b.title)}</small></span><span class="shine"></span></button>`),
+ ...SOON.map(y => `<div class="bk soon">${y}<small>kommt bald</small></div>`)
+].join('');
+
+/* ---------- Buchseiten ---------- */
+let F = {}, curDir = '';
+function media(it) {
+  if (typeof it === 'string' && it[0] === 'v') return `<video data-src="${curDir}/vid/${it}.mp4" data-poster="${curDir}/vid/${it}.jpg" muted loop playsinline preload="none"></video>`;
+  const k = typeof it === 'string' ? it : String(it).padStart(3, '0');
+  return `<img data-src="${curDir}/img/${k}.jpg" alt="" decoding="async" data-k="${it}">`;
+}
+const WHOLE = new Set(['180', '327', '474', '475']);
+function fit(img) {
+  const iw = img.naturalWidth, ih = img.naturalHeight, cw = img.clientWidth, ch = img.clientHeight;
+  if (!iw || !cw || !ch) return;
+  const k = img.dataset.k, B = F[k];
+  const sc = Math.max(cw / iw, ch / ih), dw = iw * sc, dh = ih * sc, ox = dw - cw, oy = dh - ch;
+  const box = B || [0.15, 0.04, 0.85, 0.55];
+  let contain = WHOLE.has(k), px = 50, py = 50;
+  if (ox > 1) { const bw = (box[2] - box[0]) * dw; if (bw > cw * 1.12 && B) contain = true; const c = (box[0] + box[2]) / 2 * dw; const L = Math.min(Math.max(c - cw / 2, 0), ox); px = L / ox * 100; }
+  if (oy > 1) { const bh = (box[3] - box[1]) * dh; if (bh > ch * 1.15 && B) contain = true; const top = bh <= ch ? ((box[1] + box[3]) / 2 * dh - ch / 2) : box[1] * dh - ch * .04; const T = Math.min(Math.max(top, 0), oy); py = T / oy * 100; }
+  const ph = img.parentElement;
+  if (contain && !img.closest('.HERO')) { img.style.objectFit = 'contain'; ph.classList.add('blurbg'); ph.style.setProperty('--bg', `url(${img.getAttribute('src')})`); }
+  else { img.style.objectFit = 'cover'; img.style.objectPosition = `${px.toFixed(1)}% ${py.toFixed(1)}%`; }
+}
+function fitAll(root) { root.querySelectorAll('img[data-k]').forEach(im => { if (!im.getAttribute('src')) return; if (im.complete) fit(im); else im.addEventListener('load', () => fit(im), { once: true }); }); }
+const STARS = n => { let h = '<div class="tw">'; for (let i = 0; i < n; i++) h += `<b style="left:${(i * 37 + 11) % 92 + 3}%;top:${(i * 53 + 7) % 88 + 4}%;animation-delay:${(i * 0.43) % 2.6}s;font-size:${2.5 + (i % 3) * 1.4}cqw">✦</b>`; return h + '</div>'; };
+
+function build(b, P) {
+  const html = [];
+  html.push(`<div class="page cover glitter" data-density="hard">${STARS(10)}<div class="pg"><div class="frame" data-bg="${b.cover}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
+  const words = b.slogan.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .12}s">${esc(w)}</span>`).join(' ');
+  html.push(`<div class="page ttl glitter">${STARS(14)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
+  const yt = id => `https://www.youtube.com/watch?v=${id}`;
+  html.push(`<div class="page snd lila anim"><div class="pg"><header><h3>Unser Soundtrack ${esc(b.id)}</h3><p>Mamas Lieblingssongs – antippen und laut aufdrehen! Die Buch-Musik macht dann Pause.</p></header><ul class="hits">${b.summer ? `<li class="sh glitter"><a href="${yt(b.summer[2])}" target="fotobuchmusik" rel="noopener" class="yt"><em>☀ Sommerhit ${esc(b.id)}</em><b>${esc(b.summer[1])}</b><span>${esc(b.summer[0])} · der offizielle Sommerhit des Jahres</span><i>▶</i></a></li>` : ''}<li class="all"><a href="https://www.youtube.com/watch_videos?video_ids=${[...(b.summer ? [b.summer[2]] : []), ...HITS.map(h => h[2])].join(',')}" target="fotobuchmusik" rel="noopener" class="yt"><b>▶ Alle Songs hintereinander abspielen</b><span>Öffnet YouTube – einmal auf Play tippen, dann läuft alles durch</span><i>♫</i></a></li>${HITS.map(h => `<li><a href="${yt(h[2])}" target="fotobuchmusik" rel="noopener" class="yt"><b>${esc(h[1])}</b><span>${esc(h[0])}</span><i>▶</i></a></li>`).join('')}</ul><p class="credit">Im Buch läuft lizenzfreie Musik von Pixabay: ${SONGS.map(x => esc(x.t) + ' (' + esc(x.a) + ')').join(' · ')}</p></div></div>`);
+  P.forEach((p, k) => {
+    const bg = p.b === 'glitzer' ? 'glitter' : p.b, odd = k % 2 ? '' : ' odd', no = `<span class="no">${k + 1}</span>`;
+    if (p.l === 'HERO') {
+      const over = p.t ? `<div class="over"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
+                       : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
+      html.push(`<div class="page HERO anim ${bg}${odd}">${STARS(6)}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${no}</div></div>`); return;
+    }
+    const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
+    const fig = p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
+      : `<figure class="${p.l}">${p.i.map((i, j) => `<div class="ph">${media(i)}${p.l === 'VID' && j === 0 ? '<span class="badge">▶ Video</span>' : ''}</div>`).join('')}</figure>`;
+    const hand = ['POL', 'MOS', 'FILM'].includes(p.l) ? ' hand' : '';
+    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${STARS(bg === 'glitter' ? 9 : 4)}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
+  });
+  if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
+  html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
+  return html.join('');
+}
+
+/* ---------- Musik ---------- */
+let pf = null, cur = null;
+const song = $('#song'); song.volume = .6; let si = 0, songDir = BOOKS[0].dir;
+async function load(i) { si = (i + SONGS.length) % SONGS.length; $('#mtitle').textContent = SONGS[si].t; try { song.src = await Store.url(songDir + '/' + SONGS[si].f); } catch {} }
+song.addEventListener('ended', () => { load(si + 1).then(() => song.play().catch(() => {})); });
+$('#mnext').addEventListener('click', () => { load(si + 1).then(() => setMusic(true)); });
+function setMusic(on) {
+  if (on) { const go = () => song.play().then(() => { $('#mbtn').classList.add('on'); $('#mbtn').setAttribute('aria-pressed', 'true'); }).catch(() => {}); if (song.src) go(); else load(si).then(go); }
+  else { song.pause(); $('#mbtn').classList.remove('on'); $('#mbtn').setAttribute('aria-pressed', 'false'); }
+}
+
+/* Speicher schonen: nur Seiten in der Nähe laden */
+const NEAR = 4;
+function window_(el) {
+  const c = pf.getCurrentPageIndex();
+  el.querySelectorAll('.page').forEach((pg, i) => {
+    const near = Math.abs(i - c) <= NEAR;
+    pg.querySelectorAll('img[data-src]').forEach(im => {
+      if (near) {
+        if (!im.getAttribute('src') && !im.dataset.busy) {
+          im.dataset.busy = 1;
+          Store.url(im.dataset.src).then(u => { im.addEventListener('load', () => { if (pg.classList.contains('in')) fit(im); }, { once: true }); im.src = u; }).catch(() => {}).finally(() => delete im.dataset.busy);
+        }
+      } else if (im.getAttribute('src')) { im.removeAttribute('src'); const ph = im.parentElement; ph.classList.remove('blurbg'); ph.style.removeProperty('--bg'); }
+    });
+    pg.querySelectorAll('video[data-src]').forEach(v => {
+      if (near) {
+        if (!v.getAttribute('src') && !v.dataset.busy) {
+          v.dataset.busy = 1;
+          Store.url(v.dataset.poster).then(u => v.poster = u).catch(() => {});
+          Store.url(v.dataset.src).then(u => { v.src = u; if (pg.classList.contains('in')) v.play().catch(() => {}); }).catch(() => {}).finally(() => delete v.dataset.busy);
+        }
+      } else if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }
+    });
+  });
+}
+function refresh() {
+  const el = $('#book'); if (!el || !pf) return;
+  window_(el);
+  el.querySelectorAll('.page').forEach(pg => {
+    const vis = pg.style.display !== 'none' && pg.offsetParent !== null && getComputedStyle(pg).visibility !== 'hidden';
+    pg.classList.toggle('in', vis); if (vis) fitAll(pg);
+    pg.querySelectorAll('video').forEach(v => { if (vis) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+  });
+  $('#cnt').textContent = `${pf.getCurrentPageIndex() + 1} / ${pf.getPageCount()}`;
+}
+const BUCH = {};
+async function open(id, startAt) {
+  const b = BOOKS.find(x => x.id === id); if (!b) return;
+  if (!Store.ready()) { window.Einstellungen && Einstellungen.open('Zum Anschauen der Fotobücher bitte einmal den Zugang eintragen.'); return; }
+  cur = b; curDir = b.dir; songDir = b.dir;
+  show('reader'); $('#rtitle').textContent = `${b.id} · ${b.title}`;
+  const host = $('#stage'); host.innerHTML = '<div id="book"><p class="laden">Buch wird geladen …</p></div>';
+  try {
+    if (!BUCH[id]) { const u = await Store.url(b.dir + '/buch.json'); BUCH[id] = await (await fetch(u)).json(); }
+  } catch (e) { host.innerHTML = '<p class="laden">Das Buch konnte nicht geladen werden. Bitte Internet und Zugang prüfen.</p>'; return; }
+  F = BUCH[id].faces || {};
+  host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.innerHTML = build(b, BUCH[id].pages); hydrate(el);
+  const portrait = innerWidth < innerHeight * 1.05;
+  const h = host.clientHeight - 8, w = host.clientWidth - 8;
+  const ph = Math.min(h, (portrait ? w : w / 2) * 4 / 3), pw = ph * 3 / 4;
+  pf = new St.PageFlip(el, { width: Math.round(pw), height: Math.round(ph), size: 'fixed', showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: .35, flippingTime: 850 });
+  pf.loadFromHTML(el.querySelectorAll('.page'));
+  pf.on('flip', () => setTimeout(refresh, 30)); pf.on('changeState', e => { if (e.data === 'read') setTimeout(refresh, 30); }); pf.on('changeOrientation', () => setTimeout(refresh, 30));
+  if (startAt) pf.turnToPage(startAt);
+  setTimeout(refresh, 60);
+  if (location.hash !== '#buch-' + id) history.replaceState(null, '', '#buch-' + id);
+}
+let from = 'spines';
+function close() { if (pf) { pf.destroy(); pf = null; } show(from); setMusic(false); history.replaceState(null, '', location.pathname + location.search); }
+
+/* ---------- Startansicht: Buchrücken + Familienplaner ---------- */
+const YEARS = []; for (let y = 2010; y <= 2026; y++) YEARS.push(y);
+const kind = y => y <= 2015 ? 'orig' : y <= 2019 ? 'late' : BOOKS.some(b => +b.id === y) ? 'dig' : y === 2026 ? 'work' : 'plan';
+const IMG_AR = 1057 / 706;
+(function spines() {
+  const n = YEARS.length;
+  $('#row').innerHTML = '<div class="sw" id="sw">' + YEARS.map((y, i) => {
+    const k = kind(y); const h = [0, 6, 2, 9, 4, 0, 7, 3, 5, 1, 8, 0, 4, 6, 2, 7, 10][i] || 0;
+    return `<button class="sp ${k}" data-y="${y}" style="--x:${(i / (n - 1) * 100).toFixed(3)}%;--ar:${(IMG_AR / n).toFixed(5)};--h:${h}px" aria-label="${y}"><span class="hd"><span class="yr">${y}</span></span><span class="im"></span><span class="ft"></span></button>`;
+  }).join('') + '<div id="tags"></div></div>' + `<button class="planer-obj" id="planerObj" aria-label="2027 Familienplaner öffnen">
+     <span class="spirale" aria-hidden="true"></span>
+     <span class="band" aria-hidden="true"></span>
+     <span class="blatt"><span class="mon" id="poMon"></span><span class="tg" id="poTag"></span><i class="punkt" id="poPunkt" hidden></i></span>
+     <span class="etikett">2027<br><small>Familienplaner</small></span>
+   </button>`;
+  const pos = (a, b) => `left:${(a / n * 100).toFixed(2)}%;width:${((b - a + 1) / n * 100).toFixed(2)}%`;
+  $('#tags').innerHTML = `<div class="tag o" style="${pos(0, 5)}">Greif zum Original📔</div><div class="tag p" style="${pos(6, 9)}">wird nach-<br>geliefert 📦</div><div class="tag w" style="left:${(16 / n * 100).toFixed(2)}%;transform:translateX(-40%) rotate(-4deg);top:clamp(14px,3vw,30px)">in Arbeit ✏️</div>`;
+})();
+function loadRegalBild() { if (Store.ready()) Store.url('regal/regal.jpg').then(u => $('#spines').style.setProperty('--regal', `url(${u})`)).catch(() => {}); }
+const CARDS = { orig: ['📔', 'Greif zum Original!', 'Dieses Album gibt es nur in echt – von dir gemacht, mit ganz viel Liebe. Es steht bei uns im Regal.'],
+  late: ['📦', 'Wird nachgeliefert', 'Papa sortiert schon fleißig. Dieses Jahr kommt bald dazu!'],
+  plan: ['✨', 'Kommt bald', 'Dieses Jahr wird gerade vorbereitet – mit ganz neuen Effekten.'],
+  work: ['✏️', 'In Arbeit', 'Das Jahr läuft noch – hier wird gerade fleißig gesammelt.'] };
+function card(k, y) { const c = CARDS[k]; $('#cic').textContent = c[0]; $('#ch').textContent = `${y} · ${c[1]}`; $('#cp').textContent = c[2]; $('#card').classList.add('on'); $('#cok').focus(); }
+$('#cok').addEventListener('click', () => $('#card').classList.remove('on'));
+$('#card').addEventListener('click', e => { if (e.target.id === 'card') $('#card').classList.remove('on'); });
+$('#row').addEventListener('click', e => {
+  if (e.target.closest('#planerObj')) { window.Kalender && Kalender.open(); return; }
+  const s = e.target.closest('.sp'); if (!s) return;
+  const y = s.dataset.y, k = kind(+y);
+  if (k === 'dig') { from = 'spines'; open(y); setMusic(true); } else card(k, y);
+});
+$('#toCovers').addEventListener('click', () => { show('shelf'); hydrate($('#board')); });
+$('#toSpines').addEventListener('click', () => show('spines'));
+$('#board').addEventListener('click', e => { const b = e.target.closest('.bk[data-id]'); if (b) { from = 'shelf'; open(b.dataset.id); setMusic(true); } });
+$('#back').addEventListener('click', close);
+$('#prev').addEventListener('click', () => pf && pf.flipPrev());
+$('#next').addEventListener('click', () => pf && pf.flipNext());
+$('#mbtn').addEventListener('click', () => { const on = song.paused; setMusic(on); if (on) ytHint(); });
+let ytOpen = false;
+document.addEventListener('click', e => { if (e.target.closest('a.yt')) { ytOpen = true; setMusic(false); } }, true);
+function ytHint() { if (!ytOpen) return; const t = $('#ythint'); t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 6000); }
+$('#ythint').addEventListener('click', e => { e.currentTarget.classList.remove('show'); ytOpen = false; });
+addEventListener('keydown', e => { if (!pf) return; if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (pf && cur) { const i = pf.getCurrentPageIndex(); pf.destroy(); pf = null; open(cur.id, i); } }, 300); });
+
+window.Regal = { show, open, hydrate, loadRegalBild, close: () => { show('spines'); history.replaceState(null, '', location.pathname + location.search); } };
+loadRegalBild();
+const m = location.hash.match(/^#buch-(\d{4})$/);
+if (m) open(m[1]); else if (location.hash === '#planer') setTimeout(() => window.Kalender && Kalender.open(), 0); else show('spines');
+})();
