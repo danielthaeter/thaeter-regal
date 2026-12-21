@@ -10,9 +10,9 @@ function open(hinweis) {
     <h3>⚙️ Einstellungen</h3>
     ${hinweis ? `<p class="hinweis">${esc(hinweis)}</p>` : ''}
     <fieldset><legend>Zugang zu den Familiendaten (GitHub)</legend>
-      <div class="zwei"><label>GitHub-Benutzer<input name="owner" value="${esc(c.owner)}" autocapitalize="off" spellcheck="false"></label>
-      <label>Daten-Repository<input name="repo" value="${esc(c.repo)}" autocapitalize="off" spellcheck="false"></label></div>
-      <label>Persönlicher Zugangsschlüssel (Token)<input name="token" type="password" placeholder="${c.token ? '•••••••• gespeichert – leer lassen zum Behalten' : 'github_pat_…'}" autocapitalize="off" spellcheck="false"></label>
+      <div class="zwei"><label>GitHub-Benutzer<input name="owner" value="${esc(c.owner)}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      <label>Daten-Repository<input name="repo" value="${esc(c.repo)}" autocapitalize="off" autocorrect="off" spellcheck="false"></label></div>
+      <label>Persönlicher Zugangsschlüssel (Token)<input name="token" type="password" placeholder="${c.token ? '•••••••• gespeichert – leer lassen zum Behalten' : 'github_pat_…'}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
       <p class="klein">Bleibt nur auf diesem Gerät gespeichert und steht nie im Programmcode.</p>
       <div class="zeile"><button type="button" class="test">Verbindung testen</button><span class="erg" aria-live="polite"></span></div>
     </fieldset>
@@ -26,7 +26,7 @@ function open(hinweis) {
   </form>`;
   m.hidden = false;
   const f = m.querySelector('form'), erg = f.querySelector('.erg');
-  const werte = () => { const v = Object.fromEntries(new FormData(f)); const o = { owner: v.owner.trim(), repo: v.repo.trim() }; if (v.token.trim()) o.token = v.token.trim(); return o; };
+  const werte = () => { const v = Object.fromEntries(new FormData(f)); const o = { owner: v.owner.trim().toLowerCase(), repo: v.repo.trim().toLowerCase() }; if (v.token.trim()) o.token = v.token.trim(); return o; };
   f.querySelector('.abbr').onclick = () => { m.hidden = true; };
   f.querySelector('.test').onclick = async () => {
     Store.save(werte()); erg.textContent = 'prüfe …';
