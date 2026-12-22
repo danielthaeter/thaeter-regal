@@ -158,7 +158,7 @@ function refresh() {
   $('#cnt').textContent = `${pf.getCurrentPageIndex() + 1} / ${pf.getPageCount()}`;
 }
 const BUCH = {};
-async function open(id, startAt) {
+async function open(id, startAt) { curId = id;
   const b = BOOKS.find(x => x.id === id); if (!b) return;
   if (!Store.ready()) { window.Einstellungen && Einstellungen.open('Zum Anschauen der Fotobücher bitte einmal den Zugang eintragen.'); return; }
   cur = b; curDir = b.dir;
@@ -182,7 +182,8 @@ async function open(id, startAt) {
   if (location.hash !== '#buch-' + id) history.replaceState(null, '', '#buch-' + id);
 }
 let from = 'spines';
-function close() { if (pf) { pf.destroy(); pf = null; } show(from); setMusic(false); history.replaceState(null, '', location.pathname + location.search); }
+let curId = null;
+function close() { if (pf) { pf.destroy(); pf = null; } show('shelf'); hydrate($('#board')); const id = curId; requestAnimationFrame(() => { cfGo(id || BOOKS[BOOKS.length - 2].id, false); cfFlow(); }); setMusic(false); history.replaceState(null, '', location.pathname + location.search); }
 
 /* ---------- Startansicht: Buchrücken + Familienplaner ---------- */
 const YEARS = []; for (let y = 2010; y <= 2026; y++) YEARS.push(y);
