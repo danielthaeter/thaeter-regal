@@ -236,8 +236,6 @@ window.Regal = { show, open, hydrate, loadRegalBild, close: () => { show('spines
 loadRegalBild();
 const m = location.hash.match(/^#buch-(\d{4})$/);
 if (m) open(m[1]); else if (location.hash === '#planer') setTimeout(() => window.Kalender && Kalender.open(), 0); else show('spines');
-})();
-
 /* Mosaik antippen: großes Bild zum Hineinzoomen */
 document.addEventListener('click', e => {
   const ph = e.target.closest('.MOSAIK .ph'); if (!ph) return; const img = ph.querySelector('img'); if (!img || !img.getAttribute('src')) return;
@@ -248,3 +246,4 @@ document.addEventListener('click', e => {
   Store.url(curDir + '/img/mosaik_gross.jpg').then(u => { big.src = u; }).catch(() => {});
   z.querySelector('button').onclick = ev => { ev.stopPropagation(); z.remove(); }; document.body.appendChild(z);
 }, true);
+})();
