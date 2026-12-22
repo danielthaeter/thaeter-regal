@@ -9,7 +9,7 @@ const BOOKS = [
    slogan: 'Zehn werden, Masken nähen, Klopapier zählen – 2020 überlebt!', summer: ['Jawsh 685 & Jason Derulo', 'Savage Love', 'gUci-tsiU4I'] },
  { id: '2021', dir: 'fotobuch/2021', title: 'Ab dem 11. Geburtstag', range: '25.01.2021 – 24.01.2022', cover: 'fotobuch/2021/img/687.jpg', stil: 'scrapbook',
    slogan: 'Kopfüber durchs Jahr: Schneeengel machen, Heide-Park-Jahreskarte, Pool einweihen, Wohnmobil kaufen – 2021 war ein Abenteuer!', summer: ['Ed Sheeran', 'Bad Habits', 'orJSJGHjBLI'] },
- { id: '2022', dir: 'fotobuch/2022', title: 'Ab dem 12. Geburtstag', range: '25.01.2022 – 24.01.2023', cover: 'fotobuch/2022/img/221.jpg', stil: 'postkarte',
+ { id: '2022', dir: 'fotobuch/2022', title: 'Ab dem 12. Geburtstag', range: '25.01.2022 – 24.01.2023', cover: 'fotobuch/2022/img/221.jpg', coverPos: '50% 0%', stil: 'postkarte',
    slogan: 'Grüße aus 2022: Rokoko, Mickey-Ohren, Backstreet Boys und ganz viel Wohnmobil!', summer: SOMMER_2022 },
 ];
 const SOON = ['2019'];
@@ -34,7 +34,7 @@ function hydrate(root) {
 
 /* ---------- Cover-Regal ---------- */
 $('#board').innerHTML = [
- ...BOOKS.map(b => `<button class="bk glitter" data-id="${b.id}" aria-label="Buch ${b.id} öffnen"><span class="bph" data-bg="${b.cover}"></span><span class="tt">${b.id}<small>${esc(b.title)}</small></span><span class="shine"></span></button>`),
+ ...BOOKS.map(b => `<button class="bk glitter" data-id="${b.id}" aria-label="Buch ${b.id} öffnen"><span class="bph" data-bg="${b.cover}" style="background-position:${b.coverPos || '50% 25%'}"></span><span class="tt">${b.id}<small>${esc(b.title)}</small></span><span class="shine"></span></button>`),
  ...SOON.map(y => `<div class="bk soon">${y}<small>kommt bald</small></div>`)
 ].join('');
 
@@ -74,7 +74,7 @@ function build(b, P) {
   const DEKO = (n, k) => post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
   const MARKEN = [['#2f6fb2', '💌'], ['#e0485f', '☀️'], ['#2a9d7f', '🌊'], ['#f0a32b', '🚐'], ['#8a5cc7', '🎡']];
   const MARKE = (k, t) => post ? `<div class="marke" style="--m:${MARKEN[k % 5][0]}"><span>${MARKEN[k % 5][1]}<small>${esc(t || b.id)}</small></span></div>` : '';
-  html.push(`<div class="page cover${scrap ? '' : ' glitter'}" data-density="hard">${DEKO(10, 1)}<div class="pg"><div class="frame" data-bg="${b.cover}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
+  html.push(`<div class="page cover${scrap ? '' : ' glitter'}" data-density="hard">${DEKO(10, 1)}<div class="pg"><div class="frame" data-bg="${b.cover}" style="background-position:${b.coverPos || '50% 25%'}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
   const words = b.slogan.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .12}s">${esc(w)}</span>`).join(' ');
   html.push(`<div class="page ttl${scrap ? '' : ' glitter'}">${DEKO(14, 2)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote${b.slogan.length > 90 ? ' style="font-size:6.6cqw"' : ''}>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
   const yt = id => `https://www.youtube.com/watch?v=${id}`;
