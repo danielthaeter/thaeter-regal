@@ -93,3 +93,8 @@
 .stil-kino .HERO .over.weg ~ .brief{opacity:1;pointer-events:auto}
 /* Umlaut-Punkte (Ä, Ö, Ü) liegen über der Zeilenbox – Platz schaffen, sonst schneidet background-clip:text sie ab */
 .stil-kino header h3,.stil-kino .HERO .over h3{padding-top:.22em;margin-top:-.12em}
+/* Wenn der Plakat-Text wegfliegt, verschwindet auch die Kopfzeile oben – damit Gesichter frei sind */
+.stil-kino .plakat{transition:opacity .6s,transform .6s}
+.stil-kino .page.HERO:has(.over.weg) .plakat{opacity:0;transform:translateY(-120%)}
+.stil-kino .page.HERO .full::after{transition:opacity .6s}
+.stil-kino .page.HERO:has(.over.weg) .full::after{opacity:.25}
