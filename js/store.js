@@ -3,8 +3,8 @@
 (() => {
   const LS = 'regal.github';
   const API = 'https://api.github.com';
-  const CACHE = 'regal-medien-v2';
-  try { caches.delete('regal-medien-v1'); } catch {}
+  const CACHE = 'regal-medien-v3';
+  try { caches.delete('regal-medien-v1'); caches.delete('regal-medien-v2'); } catch {}
 
   const ls = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
