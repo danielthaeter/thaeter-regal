@@ -98,3 +98,26 @@
   .k-akt{flex-wrap:wrap}
 }
 .pille.lgp .lg i{font:400 .84em/1 Yellowtail,'Dancing Script',cursive;color:#4a1430}.pille.lgp .lg{font-size:19px}.pille.lgp{padding:4px 40px 0 16px}
+
+/* Einheitliche Seitenlogos: überall gleich groß, zentriert, oben */
+.tm-logo b,.tm-logo.klein b{font-size:clamp(38px,min(6.6vw,9vh),78px)}
+#spines .tm-logo{margin-top:clamp(0px,1vh,12px)}
+.cf-top{align-items:flex-start}
+/* Kalender: Logo oben zentriert, darunter die Heute-Zeile */
+#planer .k-heute{flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:max(14px,env(safe-area-inset-top)) 14px 0;text-align:center}
+#planer .k-heute .hinfo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;font-size:14px}
+#planer .k-heute .ht{flex:0 1 auto}
+#planer .k-kopf::before{display:none}
+/* Radio-Schrift wie „moments“ */
+.radio .rl,.kradio .radio-lbl{font:400 1.45em/1 Yellowtail,'Dancing Script',cursive}
+/* THAETER less auf blauem Zettel */
+.zettel.blau2{background:#d6e4f7;transform:rotate(-3deg)}
+.lg.less{color:#5f8fca}
+@media (max-width:700px){
+  #planer .k-heute .hinfo{font-size:12px;gap:0 10px}
+  #planer .k-heute .ht{white-space:normal}
+  .k-kopf .k-akt{margin:0 auto!important;flex-wrap:nowrap;gap:5px;justify-content:center;width:100%}
+  .k-akt .k-pillen.kopf{gap:5px}
+  .k-akt .k-pillen.kopf .pille{padding:0 10px!important;font-size:14px}
+  .k-akt button{width:42px}
+}

@@ -196,7 +196,7 @@ async function bilder() {
   const box = $('#kFotos'); const m = pad(monat);
   if (!bilderText && Store.ready()) { try { bilderText = await (await fetch(await Store.url('kalender/bilder.json'))).json(); } catch { bilderText = {}; } }
   const caps = (bilderText && bilderText[m]) || ['', '', ''];
-  box.innerHTML = [1, 2, 3].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${JAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('') + `<div class="k-pillen"><button class="pille" data-act="moments">‹ <i>moments</i></button><button class="pille kradio" data-act="radio" aria-pressed="${$('#radioBtn') ? $('#radioBtn').getAttribute('aria-pressed') : 'false'}"><span class="radio-lbl">${$('#radioLbl') ? esc($('#radioLbl').textContent) : '90s Radio'}</span></button></div>`;
+  box.innerHTML = [1, 2, 3].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${JAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('') + `<div class="k-pillen"><button class="pille" data-act="moments">‹ zurück</button><button class="pille kradio" data-act="radio" aria-pressed="${$('#radioBtn') ? $('#radioBtn').getAttribute('aria-pressed') : 'false'}"><span class="radio-lbl">${$('#radioLbl') ? esc($('#radioLbl').textContent.replace('90s Radio', 'Radio')) : 'Radio'}</span></button></div>`;
   if (!Store.ready()) return;
   $$('[data-bild]', box).forEach(el => Store.url(el.dataset.bild).then(u => { el.style.backgroundImage = `url(${u})`; el.dataset.url = u; }).catch(() => {}));
 }
@@ -228,9 +228,9 @@ function heuteLeiste() {
   const heuteT = doc.termine.filter(e => t >= e.datum && t <= (e.bis || e.datum));
   const next = Object.keys(S.abfall).find(k => k >= t);
   const muell = next ? `${next === t ? 'Heute' : kurz(next)}: ${abfall(next).codes.map(c => S.tonnen[c].e + ' ' + S.tonnen[c].n).join(', ')}` : '–';
-  $('#kHeute').innerHTML = `<span class="hd">Heute · ${WT[h.getDay()]} ${h.getDate()}. ${MON[h.getMonth()]} ${h.getFullYear()}</span>
-    <span class="ht">${heuteT.length ? heuteT.map(e => `<b>${esc(e.person === 'Alle' ? '' : e.person + ': ')}</b>${e.zeit ? esc(e.zeit) + ' ' : ''}${esc(e.text)}${e.typ === 'geburtstag' ? ' ❤️' : ''}`).join(' · ') : 'Keine Termine'}</span>
-    <span class="hm">Nächste Abfuhr: ${esc(muell)}</span>`;
+  $('#kHeute').innerHTML = `<div class="tm-logo"><b>THAETER<i>calendar</i></b></div><div class="hinfo"><span class="hd">Heute · ${WT[h.getDay()]} ${h.getDate()}. ${MON[h.getMonth()]} ${h.getFullYear()}</span>
+    ${heuteT.length ? `<span class="ht">${heuteT.map(e => `<b>${esc(e.person === 'Alle' ? '' : e.person + ': ')}</b>${e.zeit ? esc(e.zeit) + ' ' : ''}${esc(e.text)}${e.typ === 'geburtstag' ? ' ❤️' : ''}`).join(' · ')}</span>` : ''}
+    <span class="hm">Nächste Abfuhr: ${esc(muell)}</span></div>`;
 }
 
 function zuHeute(sanft) {

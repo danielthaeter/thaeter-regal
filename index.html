@@ -15,17 +15,17 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&family=Anton&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@700&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/regal.css?v=202612221630">
-<link rel="stylesheet" href="css/planer.css?v=202612221630">
-<link rel="stylesheet" href="css/kalender.css?v=202612221630">
-<link rel="stylesheet" href="css/druck.css?v=202612221630">
-<link rel="stylesheet" href="css/scrapbook.css?v=202612221630">
-<link rel="stylesheet" href="css/postkarte.css?v=202612221630">
-<link rel="stylesheet" href="css/magazin.css?v=202612221630">
-<link rel="stylesheet" href="css/kino.css?v=202612221630">
-<link rel="stylesheet" href="css/ganz.css?v=202612221630">
-<link rel="stylesheet" href="css/arbeit.css?v=202612221630">
-<link rel="stylesheet" href="css/start.css?v=202612221630">
+<link rel="stylesheet" href="css/regal.css?v=202612221650">
+<link rel="stylesheet" href="css/planer.css?v=202612221650">
+<link rel="stylesheet" href="css/kalender.css?v=202612221650">
+<link rel="stylesheet" href="css/druck.css?v=202612221650">
+<link rel="stylesheet" href="css/scrapbook.css?v=202612221650">
+<link rel="stylesheet" href="css/postkarte.css?v=202612221650">
+<link rel="stylesheet" href="css/magazin.css?v=202612221650">
+<link rel="stylesheet" href="css/kino.css?v=202612221650">
+<link rel="stylesheet" href="css/ganz.css?v=202612221650">
+<link rel="stylesheet" href="css/arbeit.css?v=202612221650">
+<link rel="stylesheet" href="css/start.css?v=202612221650">
 </head>
 <body data-view="spines">
 
@@ -36,7 +36,7 @@
  <div class="tm-main">
   <aside class="kork" aria-label="Pinnwand">
    <button class="pin pol" id="toCovers"><span class="nadel"></span><span class="pbild" id="polBild"></span><span class="ptxt">Alben</span></button>
-   <a class="pin zettel gelb" id="toLess" href="https://danielthaeter.github.io/tatort-archiv/" target="_blank" rel="noopener"><span class="nadel"></span><b class="lg less">THAETER<i>less</i></b><span>Rechnungen, Verträge &amp; Akten</span></a>
+   <a class="pin zettel blau2" id="toLess" href="https://danielthaeter.github.io/tatort-archiv/" target="_blank" rel="noopener"><span class="nadel"></span><b class="lg less">THAETER<i>less</i></b><span>Rechnungen, Verträge &amp; Akten</span></a>
    <button class="pin zettel blau" id="toKal"><span class="nadel"></span><b class="lg">THAETER<i>calendar</i></b><span>Familienkalender &amp; Termine</span></button>
    <div class="kork-kn">
     <button class="knopf" id="neuTermin"><span>📅</span>+ Termin<br>erstellen</button>
@@ -81,11 +81,10 @@
  <div class="k-heute" id="kHeute"></div>
  <div id="kWisch">
   <header class="k-kopf">
-   <button id="kBack" class="pille">‹ <i>moments</i></button>
-   <div class="tm-logo kal"><b>THAETER<i>calendar</i></b></div>
+   <button id="kBack" class="pille">‹ zurück</button>
    <div class="k-nav"><button id="kPrev" aria-label="Vorheriger Monat">‹</button><h2 id="kMonat"></h2><button id="kNext" aria-label="Nächster Monat">›</button></div>
    <div class="k-akt">
-    <span class="k-pillen kopf"><button class="pille" data-act="moments">‹ <i>moments</i></button><button class="pille kradio" data-act="radio" aria-pressed="false"><span class="radio-lbl">90s Radio</span></button></span>
+    <span class="k-pillen kopf"><button class="pille" data-act="moments">‹ zurück</button><button class="pille kradio" data-act="radio" aria-pressed="false"><span class="radio-lbl">Radio</span></button></span>
     <button id="kHeuteBtn">Heute</button>
     <button id="kGeb">🎂 <span>Geburtstag eintragen</span></button>
     <button id="kDruck">🖨️ <span>Monat als A4 drucken</span></button>
@@ -106,13 +105,13 @@
 <div id="kLight" hidden></div>
 <div id="druck"></div>
 
-<script src="config.js?v=202612221630"></script>
-<script src="lib/page-flip.browser.js?v=202612221630"></script>
-<script src="js/store.js?v=202612221630"></script>
-<script src="js/system.js?v=202612221630"></script>
-<script src="js/einstellungen.js?v=202612221630"></script>
-<script src="js/fotobuch.js?v=202612221630"></script>
-<script src="js/kalender.js?v=202612221630"></script>
+<script src="config.js?v=202612221650"></script>
+<script src="lib/page-flip.browser.js?v=202612221650"></script>
+<script src="js/store.js?v=202612221650"></script>
+<script src="js/system.js?v=202612221650"></script>
+<script src="js/einstellungen.js?v=202612221650"></script>
+<script src="js/fotobuch.js?v=202612221650"></script>
+<script src="js/kalender.js?v=202612221650"></script>
 <script>
 {
  const z = () => { document.getElementById('spZugang').hidden = Store.ready(); };
