@@ -41,10 +41,8 @@ function hydrate(root) {
 }
 
 /* ---------- Cover-Regal ---------- */
-$('#board').innerHTML = [
- ...BOOKS.map(b => `<button class="bk glitter" data-id="${b.id}" aria-label="Buch ${b.id} öffnen"><span class="bph" data-bg="${b.cover}" style="background-position:${b.coverPos || '50% 25%'}"></span><span class="tt">${b.id}<small>${esc(b.title)}</small></span><span class="shine"></span></button>`),
- ...SOON.map(y => `<div class="bk soon">${y}<small>kommt bald</small></div>`)
-].join('');
+$('#board').innerHTML = '<div class="cf-track" id="cfTrack">' + BOOKS.map(b => `<button class="cfb" data-id="${b.id}" aria-label="Buch ${b.id} öffnen"><span class="bph" data-bg="${b.cover}" style="background-position:${b.coverPos || '50% 25%'}"></span><span class="tt">${b.id}<small>${esc(b.title)}${b.stil === 'arbeit' ? ' · in Arbeit ✏️' : ''}</small></span></button>`).join('') + '</div>';
+$('#cfJahre').innerHTML = BOOKS.map(b => `<button data-j="${b.id}">${b.id}</button>`).join('');
 
 /* ---------- Buchseiten ---------- */
 let F = {}, WH = new Set(), curDir = '';
@@ -193,18 +191,11 @@ const IMG_AR = 1057 / 706;
 (function spines() {
   const n = YEARS.length;
   $('#row').innerHTML = '<div class="sw" id="sw">' + YEARS.map((y, i) => {
-    const k = kind(y); const h = [0, 6, 2, 9, 4, 0, 7, 3, 5, 1, 8, 0, 4, 6, 2, 7, 10][i] || 0;
+    const k = kind(y) + (y === 2026 && kind(y) === 'dig' ? ' work' : ''); const h = [0, 6, 2, 9, 4, 0, 7, 3, 5, 1, 8, 0, 4, 6, 2, 7, 10][i] || 0;
     return `<button class="sp ${k}" data-y="${y}" style="--x:${(i / (n - 1) * 100).toFixed(3)}%;--ar:${(IMG_AR / n).toFixed(5)};--h:${h}px" aria-label="${y}"><span class="hd"><span class="yr">${y}</span></span><span class="im"></span><span class="ft"></span></button>`;
-  }).join('') + '<div id="tags"></div></div>' + `<button class="planer-obj" id="planerObj" aria-label="2027 Familienplaner öffnen">
-     <span class="spirale" aria-hidden="true"></span>
-     <span class="band" aria-hidden="true"></span>
-     <span class="blatt"><span class="mon" id="poMon"></span><span class="tg" id="poTag"></span><i class="punkt" id="poPunkt" hidden></i></span>
-     <span class="etikett">2027<br><small>Familienplaner</small></span>
-   </button>`;
-  const pos = (a, b) => `left:${(a / n * 100).toFixed(2)}%;width:${((b - a + 1) / n * 100).toFixed(2)}%`;
-  $('#tags').innerHTML = `<div class="tag o" style="${pos(0, 5)}">Greif zum Original📔</div><div class="tag p" style="${pos(6, 9)}">wird nach-<br>geliefert 📦</div><div class="tag w" style="left:${(16 / n * 100).toFixed(2)}%;transform:translateX(-40%) rotate(-4deg);top:clamp(14px,3vw,30px)">in Arbeit ✏️</div>`;
+  }).join('') + '</div>';
 })();
-function loadRegalBild() { if (Store.ready()) Store.url('regal/regal.jpg').then(u => $('#spines').style.setProperty('--regal', `url(${u})`)).catch(() => {}); }
+function loadRegalBild() { if (Store.ready()) { Store.url('regal/regal.jpg').then(u => $('#spines').style.setProperty('--regal', `url(${u})`)).catch(() => {}); const b = BOOKS[BOOKS.length - 2]; Store.url(b.cover).then(u => $('#polBild').style.backgroundImage = `url(${u})`).catch(() => {}); } }
 const CARDS = { orig: ['📔', 'Greif zum Original!', 'Dieses Album gibt es nur in echt – von dir gemacht, mit ganz viel Liebe. Es steht bei uns im Regal.'],
   late: ['📦', 'Wird nachgeliefert', 'Papa sortiert schon fleißig. Dieses Jahr kommt bald dazu!'],
   plan: ['✨', 'Kommt bald', 'Dieses Jahr wird gerade vorbereitet – mit ganz neuen Effekten.'],
@@ -213,14 +204,42 @@ function card(k, y) { const c = CARDS[k]; $('#cic').textContent = c[0]; $('#ch')
 $('#cok').addEventListener('click', () => $('#card').classList.remove('on'));
 $('#card').addEventListener('click', e => { if (e.target.id === 'card') $('#card').classList.remove('on'); });
 $('#row').addEventListener('click', e => {
-  if (e.target.closest('#planerObj')) { window.Kalender && Kalender.open(); return; }
   const s = e.target.closest('.sp'); if (!s) return;
   const y = s.dataset.y, k = kind(+y);
-  if (k === 'dig') { from = 'spines'; open(y); setMusic(true); } else card(k, y);
+  if (k === 'dig') { from = 'spines'; radioAus(); open(y); setMusic(true); } else card(k, y);
 });
-$('#toCovers').addEventListener('click', () => { show('shelf'); hydrate($('#board')); });
+$('#toCovers').addEventListener('click', () => { show('shelf'); hydrate($('#board')); requestAnimationFrame(() => { cfGo(BOOKS[BOOKS.length - 2].id, false); cfFlow(); }); });
+$('#toKal').addEventListener('click', () => window.Kalender && Kalender.open());
+$('#cfKal').addEventListener('click', () => window.Kalender && Kalender.open());
+$('#neuTermin').addEventListener('click', () => window.Kalender && Kalender.neu());
+/* Cover-Flow */
+const cfT = () => $('#cfTrack');
+function cfFlow() {
+  const t = cfT(); if (!t) return; const mid = t.scrollLeft + t.clientWidth / 2; let best = null, bd = 1e9;
+  t.querySelectorAll('.cfb').forEach(el => {
+    const c = el.offsetLeft + el.offsetWidth / 2, d = (c - mid) / el.offsetWidth, a = Math.max(-1.6, Math.min(1.6, d));
+    el.style.transform = `perspective(1400px) translateZ(${-Math.abs(a) * 160}px) rotateY(${-a * 38}deg) scale(${1 - Math.min(Math.abs(a), 1.6) * .12})`;
+    el.style.zIndex = 100 - Math.round(Math.abs(d) * 10); el.style.opacity = Math.abs(d) > 2.6 ? .5 : 1;
+    if (Math.abs(d) < bd) { bd = Math.abs(d); best = el.dataset.id; }
+  });
+  document.querySelectorAll('#cfJahre button').forEach(b => b.classList.toggle('on', b.dataset.j === best));
+}
+function cfGo(id, smooth = true) { const t = cfT(), el = t && t.querySelector(`.cfb[data-id="${id}"]`); if (el) t.scrollTo({ left: el.offsetLeft + el.offsetWidth / 2 - t.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' }); }
+cfT().addEventListener('scroll', () => requestAnimationFrame(cfFlow), { passive: true });
+addEventListener('resize', () => requestAnimationFrame(cfFlow));
+$('#cfJahre').addEventListener('click', e => { const b = e.target.closest('[data-j]'); if (b) cfGo(b.dataset.j); });
+/* 90s Radio: 1. Tipp bigFM 2000er, 2. Tipp bigFM Throwback, 3. Tipp aus */
+const SENDER = [['bigFM 2000er', 'https://stream.bigfm.de/2000er/mp3-128'], ['bigFM Throwback', 'https://stream.bigfm.de/throwback/mp3-128']];
+let rIdx = -1; const radio = $('#radio');
+function radioSet(i) {
+  rIdx = i; const btn = $('#radioBtn');
+  if (i < 0) { radio.pause(); radio.removeAttribute('src'); radio.load(); btn.setAttribute('aria-pressed', 'false'); $('#radioLbl').textContent = '90s Radio'; return; }
+  setMusic(false); radio.src = SENDER[i][1]; radio.play().catch(() => {}); btn.setAttribute('aria-pressed', 'true'); $('#radioLbl').textContent = SENDER[i][0] + (i < SENDER.length - 1 ? ' ›' : ' ■');
+}
+function radioAus() { if (rIdx >= 0) radioSet(-1); }
+$('#radioBtn').addEventListener('click', () => radioSet(rIdx + 1 < SENDER.length ? rIdx + 1 : -1));
 $('#toSpines').addEventListener('click', () => show('spines'));
-$('#board').addEventListener('click', e => { const b = e.target.closest('.bk[data-id]'); if (b) { from = 'shelf'; open(b.dataset.id); setMusic(true); } });
+$('#board').addEventListener('click', e => { const b = e.target.closest('.cfb[data-id]'); if (!b) return; const t = cfT(), mid = t.scrollLeft + t.clientWidth / 2, c = b.offsetLeft + b.offsetWidth / 2; if (Math.abs(c - mid) > b.offsetWidth * .5) { cfGo(b.dataset.id); return; } from = 'shelf'; radioAus(); open(b.dataset.id); setMusic(true); });
 $('#back').addEventListener('click', close);
 $('#stage').addEventListener('click', e => { const b = e.target.closest('.brief'); if (!b) return; e.stopPropagation(); e.preventDefault(); const pg = b.closest('.page'); const ov = pg.querySelector('.over'); clearTimeout(pg._kt); ov.classList.toggle('weg'); if (!ov.classList.contains('weg')) pg._kt = setTimeout(() => ov.classList.add("weg"), 3000); }, true);
 ['pointerdown', 'mousedown', 'touchstart'].forEach(t => $('#stage').addEventListener(t, e => { if (e.target.closest('.brief')) e.stopPropagation(); }, true));

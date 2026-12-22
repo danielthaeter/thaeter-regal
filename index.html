@@ -3,49 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Julia &amp; Sophia – Regal</title>
+<title>THAETER moments</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Unser Regal">
+<meta name="apple-mobile-web-app-title" content="THAETER moments">
 <meta name="theme-color" content="#f6e3ef">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&family=Anton&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/regal.css?v=202612221330">
-<link rel="stylesheet" href="css/planer.css?v=202612221330">
-<link rel="stylesheet" href="css/kalender.css?v=202612221330">
-<link rel="stylesheet" href="css/druck.css?v=202612221330">
-<link rel="stylesheet" href="css/scrapbook.css?v=202612221330">
-<link rel="stylesheet" href="css/postkarte.css?v=202612221330">
-<link rel="stylesheet" href="css/magazin.css?v=202612221330">
-<link rel="stylesheet" href="css/kino.css?v=202612221330">
-<link rel="stylesheet" href="css/ganz.css?v=202612221330">
-<link rel="stylesheet" href="css/arbeit.css?v=202612221330">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&family=Anton&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/regal.css?v=202612221400">
+<link rel="stylesheet" href="css/planer.css?v=202612221400">
+<link rel="stylesheet" href="css/kalender.css?v=202612221400">
+<link rel="stylesheet" href="css/druck.css?v=202612221400">
+<link rel="stylesheet" href="css/scrapbook.css?v=202612221400">
+<link rel="stylesheet" href="css/postkarte.css?v=202612221400">
+<link rel="stylesheet" href="css/magazin.css?v=202612221400">
+<link rel="stylesheet" href="css/kino.css?v=202612221400">
+<link rel="stylesheet" href="css/ganz.css?v=202612221400">
+<link rel="stylesheet" href="css/arbeit.css?v=202612221400">
+<link rel="stylesheet" href="css/start.css?v=202612221400">
 </head>
 <body data-view="spines">
 
 <section id="spines">
  <button class="zahnrad" id="spSet" aria-label="Einstellungen">⚙️</button>
- <h1>Julia &amp; Sophia</h1>
- <p class="sub">Tippe auf einen Buchrücken – oder auf den Planer</p>
- <div class="wall"><div class="row" id="row"></div><div class="plank"></div></div>
+ <header class="tm-logo"><b>THAETER</b><i>moments</i></header>
+ <p class="sub">Unsere Familien-Bibliothek • 2010 bis heute</p>
+ <div class="tm-main">
+  <aside class="kork" aria-label="Pinnwand">
+   <button class="pin pol" id="toCovers"><span class="nadel"></span><span class="pbild" id="polBild"></span><span class="ptxt">Alle Cover</span></button>
+   <a class="pin zettel gelb" id="toLess" href="https://danielthaeter.github.io/tatort-archiv/" target="_blank" rel="noopener"><span class="nadel"></span><b>THAETER<i>less</i></b><span>Rechnungen, Verträge &amp; Akten</span></a>
+   <button class="pin zettel blau" id="toKal"><span class="nadel"></span><b>THAETER<i>calendar</i></b><span>Familienkalender &amp; Termine</span></button>
+   <div class="kork-kn">
+    <button class="knopf" id="neuTermin"><span>📅</span>+ Termin<br>erstellen</button>
+    <button class="knopf radio" id="radioBtn" aria-pressed="false"><span class="eq"><i></i><i></i><i></i></span><span class="rl" id="radioLbl">90s Radio</span></button>
+   </div>
+  </aside>
+  <div class="wall"><div class="row" id="row"></div><div class="plank"></div></div>
+ </div>
  <p class="zugang" id="spZugang" hidden>🔒 Fotos und Termine erscheinen, sobald auf diesem Gerät der Zugang eingetragen ist. <button id="spZugangBtn">⚙️ Zugang eintragen</button></p>
- <button class="more" id="toCovers">Alle Bücher mit Cover ansehen ›</button>
+ <audio id="radio" preload="none"></audio>
 </section>
 <div id="card" role="dialog" aria-modal="true"><div class="c"><div class="ic" id="cic"></div><h3 id="ch"></h3><p id="cp"></p><button id="cok">Okay</button></div></div>
 
-<section id="shelf" class="glitter" style="display:none">
- <div class="in">
-  <button class="more back2" id="toSpines">‹ Buchrücken</button>
-  <h1>Julia &amp; Sophia</h1>
-  <p class="lead">Unsere Jahre zum Durchblättern. Tippe auf ein Buch, mach die Musik an und wische die Seiten um – wie bei einem echten Fotobuch.</p>
-  <div class="board" id="board"></div>
-  <p class="hint">Am schönsten auf dem iPad quer: dann siehst du immer eine Doppelseite.</p>
+<section id="shelf" style="display:none">
+ <div class="cf-top">
+  <button class="pille" id="toSpines">‹ <i>moments</i></button>
+  <header class="tm-logo klein"><b>THAETER</b><i>moments</i></header>
+  <button class="pille" id="cfKal">📅 THAETER <i>calendar</i></button>
  </div>
+ <p class="cf-sub">Alle Cover · wischen zum Blättern, antippen zum Öffnen</p>
+ <div class="cf" id="board"></div>
+ <nav class="cf-jahre" id="cfJahre"></nav>
 </section>
 
 <section id="reader">
@@ -68,7 +81,8 @@
  <div class="k-heute" id="kHeute"></div>
  <div id="kWisch">
   <header class="k-kopf">
-   <button id="kBack">‹ Regal</button>
+   <button id="kBack" class="pille">‹ <i>moments</i></button>
+   <div class="tm-logo kal"><b>THAETER</b><i>calendar</i></div>
    <div class="k-nav"><button id="kPrev" aria-label="Vorheriger Monat">‹</button><h2 id="kMonat"></h2><button id="kNext" aria-label="Nächster Monat">›</button></div>
    <div class="k-akt">
     <button id="kHeuteBtn">Heute</button>
@@ -91,13 +105,13 @@
 <div id="kLight" hidden></div>
 <div id="druck"></div>
 
-<script src="config.js?v=202612221330"></script>
-<script src="lib/page-flip.browser.js?v=202612221330"></script>
-<script src="js/store.js?v=202612221330"></script>
-<script src="js/system.js?v=202612221330"></script>
-<script src="js/einstellungen.js?v=202612221330"></script>
-<script src="js/fotobuch.js?v=202612221330"></script>
-<script src="js/kalender.js?v=202612221330"></script>
+<script src="config.js?v=202612221400"></script>
+<script src="lib/page-flip.browser.js?v=202612221400"></script>
+<script src="js/store.js?v=202612221400"></script>
+<script src="js/system.js?v=202612221400"></script>
+<script src="js/einstellungen.js?v=202612221400"></script>
+<script src="js/fotobuch.js?v=202612221400"></script>
+<script src="js/kalender.js?v=202612221400"></script>
 <script>
 {
  const z = () => { document.getElementById('spZugang').hidden = Store.ready(); };

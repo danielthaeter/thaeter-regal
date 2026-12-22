@@ -402,6 +402,6 @@ function init() {
   badge(); setInterval(badge, 60000);
 }
 
-window.Kalender = { open: oeffnen, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
+window.Kalender = { open: oeffnen, neu: () => { oeffnen(); const t = iso(heute()); setTimeout(() => dialog(null, { person: 'Alle', datum: t.startsWith(String(JAHR)) ? t : `${JAHR}-${pad(monat)}-01` }), 350); }, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
 init();
 })();

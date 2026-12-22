@@ -1,0 +1,80 @@
+/* THAETER moments – Startseite, Cover-Flow, Kalender-Kopf */
+:root{--tm-mauve:#c47a9b;--tm-wein:#5e1a3c}
+
+/* Logo: THAETER + Schreibschrift */
+.tm-logo{position:relative;text-align:center;line-height:1;margin:0;user-select:none}
+.tm-logo b{display:inline-block;font:700 clamp(44px,min(8vw,11vh),96px)/1 Quicksand,Nunito,sans-serif;letter-spacing:.04em;
+  background:linear-gradient(180deg,#d58aab,#b8678c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tm-logo i{position:absolute;right:calc(50% - .1em);bottom:-.36em;transform:translateX(100%) rotate(-5deg);margin-right:-2.15em;
+  font:700 clamp(34px,min(6vw,8.4vh),72px)/1 'Dancing Script',Caveat,cursive;font-style:normal;color:var(--tm-wein);white-space:nowrap}
+.tm-logo.klein b{font-size:clamp(34px,5vw,58px)}.tm-logo.klein i{font-size:clamp(26px,3.6vw,44px)}
+.tm-logo.kal{flex:0 0 auto;text-align:left;padding:0 3em .5em 0}
+.tm-logo.kal b{font-size:clamp(26px,3.4vw,40px)}.tm-logo.kal i{font-size:clamp(22px,2.8vw,32px);right:auto;left:58%;top:.62em;bottom:auto;transform:rotate(-5deg);margin:0}
+
+/* Pillen */
+.pille{border:0;background:#fff;color:var(--beere);font:700 16px Nunito,sans-serif;padding:0 18px;min-height:44px;border-radius:999px;box-shadow:0 4px 14px #b0366f26;cursor:pointer;white-space:nowrap}
+.pille i{font:700 1.3em 'Dancing Script',Caveat,cursive;font-style:normal;color:var(--tm-wein)}
+
+/* Startseite */
+#spines{background:radial-gradient(circle at 50% 30%,#fdf1f7,#f6e2ee 60%,#efd8ea);justify-content:flex-start;padding-top:max(28px,env(safe-area-inset-top))}
+#spines .tm-logo{margin-top:clamp(4px,2vh,24px)}
+#spines .sub{margin:clamp(18px,2.6vh,34px) 0 0;font:600 clamp(14px,1.8vw,19px) Nunito,sans-serif;color:#5a4552;opacity:1}
+.tm-main{display:flex;align-items:stretch;gap:clamp(8px,1.2vw,16px);width:min(100%,1180px,calc((100dvh - 250px)*1.55));margin-top:clamp(10px,2vh,24px)}
+.tm-main .wall{flex:1;width:auto;padding-top:0;display:flex;flex-direction:column;justify-content:flex-end}
+.kork{flex:0 0 18%;min-width:130px;margin-bottom:calc(clamp(14px,2.2vw,22px) + 2px);border:clamp(5px,.8vw,9px) solid #c8955c;border-radius:6px;padding:clamp(10px,1.6vw,20px) clamp(8px,1.2vw,14px);
+  background:#c98f55 radial-gradient(#0000 0 1px,#7a4a1c33 1.2px) 0 0/5px 5px;box-shadow:inset 0 0 18px #5a3412aa,0 10px 24px #6b2a5533;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:clamp(8px,1.4vh,16px)}
+.pin{position:relative;border:0;border-radius:1px!important;cursor:pointer;text-decoration:none;color:#3b2a2a;display:block;width:100%;font:inherit;transition:transform .2s}
+.kork .pin{min-height:0;height:auto}
+.pin:hover,.pin:focus-visible{transform:scale(1.04) rotate(0deg)!important}
+.nadel{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9aa8,#c2384f 60%,#7c1e30);box-shadow:0 3px 4px #0006;z-index:2}
+.pol{background:#fff;padding:8px 8px 4px;box-shadow:0 8px 14px #0005;transform:rotate(-4deg)}
+.pol .pbild{display:block;aspect-ratio:4/3;background:#eee center/cover}
+.pol .ptxt{display:block;font:700 clamp(15px,1.8vw,22px)/1.3 Caveat,cursive;text-align:center;padding:4px 0 2px}
+.zettel{padding:clamp(10px,1.3vw,16px) clamp(6px,1vw,10px) clamp(8px,1.1vw,12px);box-shadow:0 8px 14px #0004;text-align:center}
+.zettel.gelb{background:#fff0a0;transform:rotate(-3deg)}.zettel.blau{background:#cfe6f7;transform:rotate(2deg)}
+.zettel b{display:block;position:relative;font:700 clamp(15px,1.75vw,24px)/1 Quicksand,sans-serif;color:var(--tm-mauve);padding-bottom:.55em}
+.zettel b i{position:absolute;right:4%;bottom:0;font:700 .62em/1 'Dancing Script',Caveat,cursive;font-style:normal;color:var(--tm-wein);transform:rotate(-4deg)}
+.zettel>span:last-child{display:block;font:700 clamp(12px,1.35vw,16px)/1.2 Caveat,cursive;color:#3b2a2a;margin-top:4px}
+.kork-kn{display:flex;flex-direction:column;gap:6px;width:100%}
+.knopf{display:flex;align-items:center;gap:8px;justify-content:center;border:0;border-radius:999px;background:#fff;color:#3b2340;font:800 clamp(11px,1.15vw,14px)/1.15 Nunito,sans-serif;padding:8px 10px;min-height:44px;box-shadow:0 4px 10px #0003;cursor:pointer;text-align:left}
+.knopf>span:first-child{font-size:1.4em}
+.radio .eq{display:inline-flex;gap:2px;align-items:flex-end;height:16px}
+.radio .eq i{width:3px;height:40%;background:var(--beere);border-radius:2px}
+.radio[aria-pressed="true"]{background:var(--tm-wein);color:#fff}
+.radio[aria-pressed="true"] .eq i{background:#ffd1e3;animation:eq .9s ease-in-out infinite}.radio .eq i:nth-child(2){animation-delay:.2s}.radio .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.radio .rl{font-family:'Dancing Script',Caveat,cursive;font-size:1.35em}
+.radio[aria-pressed="true"] .rl{font-family:Nunito,sans-serif;font-size:1em}
+/* 2026 in Arbeit, aber schon zum Blättern: mint */
+.sp.dig.work .hd{background:linear-gradient(160deg,#cdeee0,#a9dcc8)}.sp.dig.work .ft{background:#a9dcc8}.sp.dig.work .yr{color:#2f6d55;text-shadow:none}
+@media (max-width:700px),(orientation:portrait) and (max-width:900px){
+  .tm-main{flex-direction:column-reverse;width:100%}
+  .kork{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;margin:0}
+  .kork .pin{width:30%}.kork-kn{flex-direction:row;width:100%}.knopf{flex:1}
+  .tm-logo i{margin-right:-2.6em}
+}
+
+/* Cover-Flow */
+#shelf{background:radial-gradient(circle at 50% 30%,#fdf1f7,#f6e2ee 60%,#efd8ea);display:flex;flex-direction:column;overflow:hidden}
+#shelf[style*="display: none"]{display:none!important}
+.cf-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px}
+.cf-top .tm-logo{flex:1}
+.cf-sub{text-align:center;margin:clamp(16px,2.4vw,28px) 0 0;font:600 15px Nunito,sans-serif;color:#5a4552}
+.cf{flex:1;min-height:0;display:flex;align-items:center}
+.cf-track{width:100%;display:flex;align-items:center;gap:clamp(10px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px calc(50% - clamp(110px,15vw,160px));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cf-track::-webkit-scrollbar{display:none}
+.cfb{flex:0 0 clamp(220px,30vw,320px);aspect-ratio:3/4.1;scroll-snap-align:center;border:0;padding:0;cursor:pointer;background:#fff;border-radius:6px 14px 14px 6px;overflow:hidden;position:relative;
+  box-shadow:0 30px 50px -20px #6b234877,-8px 0 0 #e8c3d6 inset;text-align:left;transition:transform .15s ease-out,opacity .2s;will-change:transform}
+.cfb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#0002,#0000);z-index:2}
+.cfb .bph{position:absolute;left:0;right:0;top:0;height:76%;background:#eee center/cover}
+.cfb .tt{position:absolute;left:16px;right:12px;bottom:4%;font:400 clamp(24px,3vw,34px)/1 'DM Serif Display',Georgia,serif;color:var(--ink)}
+.cfb .tt small{display:block;font:600 13px Nunito,sans-serif;color:#8a7080;margin-top:6px}
+.cf-jahre{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 10px max(10px,env(safe-area-inset-bottom))}
+.cf-jahre button{border:0;background:none;font:800 15px Nunito,sans-serif;color:#b892a6;padding:8px 8px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent}
+.cf-jahre button.on{color:var(--tm-wein);border-color:var(--tm-wein)}
+@media (max-width:700px){.cf-top{flex-wrap:wrap}.cf-top .tm-logo{order:-1;flex-basis:100%;margin-bottom:14px}}
+
+/* Kalender-Kopf */
+#kBack.pille{padding:0 16px}
+@media (max-width:900px){#planer .tm-logo.kal{order:1}#planer #kBack{order:0}}
