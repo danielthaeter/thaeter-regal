@@ -39,7 +39,7 @@ $('#board').innerHTML = [
 ].join('');
 
 /* ---------- Buchseiten ---------- */
-let F = {}, curDir = '';
+let F = {}, WH = new Set(), curDir = '';
 function media(it) {
   if (typeof it === 'string' && it[0] === 'v') return `<video data-src="${curDir}/vid/${it}.mp4" data-poster="${curDir}/vid/${it}.jpg" muted loop playsinline preload="none"></video>`;
   const k = typeof it === 'string' ? it : String(it).padStart(3, '0');
@@ -52,7 +52,7 @@ function fit(img) {
   const k = img.dataset.k, B = F[k];
   const sc = Math.max(cw / iw, ch / ih), dw = iw * sc, dh = ih * sc, ox = dw - cw, oy = dh - ch;
   const box = B || [0.15, 0.04, 0.85, 0.55];
-  let contain = WHOLE.has(k), px = 50, py = 50;
+  let contain = WHOLE.has(k) || WH.has(k), px = 50, py = 50;
   if (ox > 1) { const bw = (box[2] - box[0]) * dw; if (bw > cw * 1.12 && B) contain = true; const c = (box[0] + box[2]) / 2 * dw; const L = Math.min(Math.max(c - cw / 2, 0), ox); px = L / ox * 100; }
   if (oy > 1) { const bh = (box[3] - box[1]) * dh; if (bh > ch * 1.15 && B) contain = true; const top = bh <= ch ? ((box[1] + box[3]) / 2 * dh - ch / 2) : box[1] * dh - ch * .04; const T = Math.min(Math.max(top, 0), oy); py = T / oy * 100; }
   if (!B) { px = 50; py = 50; }
@@ -153,7 +153,7 @@ async function open(id, startAt) {
   try {
     if (!BUCH[id]) { const u = await Store.url(b.dir + '/buch.json'); BUCH[id] = await (await fetch(u)).json(); }
   } catch (e) { host.innerHTML = '<p class="laden">Das Buch konnte nicht geladen werden. Bitte Internet und Zugang prüfen.</p>'; return; }
-  F = BUCH[id].faces || {};
+  F = BUCH[id].faces || {}; WH = new Set((BUCH[id].whole || []).map(String));
   host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.className = 'stil-' + (b.stil || 'glitzer'); el.innerHTML = build(b, BUCH[id].pages); hydrate(el);
   if (b.stil === 'postkarte') el.querySelectorAll('.POL .ph').forEach(ph => { const k = document.createElement('i'); k.className = 'klammer'; ph.appendChild(k); });
   if (b.stil === 'scrapbook') el.querySelectorAll('.page:not(.HERO) .ph').forEach((ph, i) => { if (ph.closest('.film')) return; const t = document.createElement('i'); t.className = `tape t${i % 5 + 1}${i % 4 === 3 ? ' ecke' : ''}`; t.style.setProperty('--r', `${((i * 47) % 14) - 7}deg`); ph.appendChild(t); });
