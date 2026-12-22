@@ -196,7 +196,7 @@ async function bilder() {
   const box = $('#kFotos'); const m = pad(monat);
   if (!bilderText && Store.ready()) { try { bilderText = await (await fetch(await Store.url('kalender/bilder.json'))).json(); } catch { bilderText = {}; } }
   const caps = (bilderText && bilderText[m]) || ['', '', ''];
-  box.innerHTML = [1, 2, 3].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${JAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('');
+  box.innerHTML = [1, 2, 3].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${JAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('') + `<div class="k-pillen"><button class="pille" data-act="moments">‹ <i>moments</i></button><button class="pille kradio" data-act="radio" aria-pressed="${$('#radioBtn') ? $('#radioBtn').getAttribute('aria-pressed') : 'false'}"><span class="eq"><i></i><i></i><i></i></span> <span class="radio-lbl">${$('#radioLbl') ? esc($('#radioLbl').textContent) : '90s Radio'}</span></button></div>`;
   if (!Store.ready()) return;
   $$('[data-bild]', box).forEach(el => Store.url(el.dataset.bild).then(u => { el.style.backgroundImage = `url(${u})`; el.dataset.url = u; }).catch(() => {}));
 }
@@ -376,6 +376,7 @@ function init() {
   });
   /* Fotos: Lightbox */
   $('#kFotos').addEventListener('click', e => {
+    const a = e.target.closest('[data-act]'); if (a) { if (a.dataset.act === 'moments') $('#kBack').click(); else $('#radioBtn') && $('#radioBtn').click(); return; }
     const p = e.target.closest('.pol'); if (!p) return; const im = p.querySelector('.img');
     if (!im.dataset.url) return;
     $('#kLight').innerHTML = `<figure><img src="${im.dataset.url}" alt=""><figcaption>${esc(p.querySelector('.cap').textContent)}</figcaption></figure>`; $('#kLight').hidden = false;

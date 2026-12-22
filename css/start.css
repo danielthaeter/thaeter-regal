@@ -78,3 +78,13 @@
 /* Kalender-Kopf */
 #kBack.pille{padding:0 16px}
 @media (max-width:900px){#planer .tm-logo.kal{order:1}#planer #kBack{order:0}}
+#planer #kBack{display:none}
+.k-pillen{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(14px,2.4vh,26px)}
+.k-pillen .pille{min-width:150px}
+.kradio .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px;vertical-align:middle}
+.kradio .eq i{width:3px;height:40%;background:var(--beere);border-radius:2px}
+.kradio .radio-lbl{font:700 1.25em 'Dancing Script',Caveat,cursive}
+.kradio[aria-pressed="true"]{background:var(--tm-wein);color:#fff}
+.kradio[aria-pressed="true"] .radio-lbl{font:700 1em Nunito,sans-serif}
+.kradio[aria-pressed="true"] .eq i{background:#ffd1e3;animation:eq .9s ease-in-out infinite}.kradio .eq i:nth-child(2){animation-delay:.2s}.kradio .eq i:nth-child(3){animation-delay:.4s}
+@media (max-width:900px){.k-pillen{flex-direction:row;margin:0;align-self:center}.k-pillen .pille{min-width:0}}
