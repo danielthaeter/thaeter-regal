@@ -1,3 +1,5 @@
+/* Token aus WhatsApp & Co. säubern: unsichtbare Zeichen, Leerzeichen, Zeilenumbrüche, Anführungszeichen entfernen */
+function putzen(t) { t = String(t || '').normalize('NFKC'); const m = t.match(/github_pat_[A-Za-z0-9_]+|gh[pousr]_[A-Za-z0-9]+/); return m ? m[0] : t.replace(/[^A-Za-z0-9_]/g, ''); }
 /* Zahnrad-Menü: Zugang zum privaten Daten-Repo (nur auf diesem Gerät) und Reserve-Farben */
 (() => {
 const $ = s => document.querySelector(s);
@@ -26,7 +28,7 @@ function open(hinweis) {
   </form>`;
   m.hidden = false;
   const f = m.querySelector('form'), erg = f.querySelector('.erg');
-  const werte = () => { const v = Object.fromEntries(new FormData(f)); const o = { owner: v.owner.trim().toLowerCase(), repo: v.repo.trim().toLowerCase() }; if (v.token.trim()) o.token = v.token.trim(); return o; };
+  const werte = () => { const v = Object.fromEntries(new FormData(f)); const o = { owner: v.owner.trim().toLowerCase(), repo: v.repo.trim().toLowerCase() }; const tk = putzen(v.token); if (tk) o.token = tk; return o; };
   f.querySelector('.abbr').onclick = () => { m.hidden = true; };
   f.querySelector('.test').onclick = async () => {
     Store.save(werte()); erg.textContent = 'prüfe …';
