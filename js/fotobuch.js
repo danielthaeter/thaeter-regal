@@ -17,6 +17,8 @@ const BOOKS = [
    slogan: 'J&S Pictures präsentiert: Vierzehn. Ein Jahr wie ein Blockbuster. Konfirmation, Paris, Tanzschulball und ein Sommer auf dem Wasser – 2024!', summer: ['Shirin David', 'Bauch Beine Po', 'U5R9dA9EeB8'] },
  { id: '2025', dir: 'fotobuch/2025', title: 'Ab dem 15. Geburtstag', range: '25.01.2025 – 24.01.2026', cover: 'fotobuch/2025/img/1310.jpg', coverPos: '50% 30%', stil: 'ganz',
    slogan: 'Tausend kleine Momente, ein großes Bild: Sonne, Sternenhimmel – Parasailing in der Türkei, Berlin, Ostsee-Sommer und ganz viel Emmy – 2025!', summer: ['HUNTR/X (KPop Demon Hunters)', 'Golden', 'yebNIHKAC4A'] },
+ { id: '2026', dir: 'fotobuch/2026', title: 'Ab dem 16. Geburtstag', range: '25.01.2026 – … (in Arbeit)', cover: 'fotobuch/2026/img/048.jpg', coverPos: '50% 30%', stil: 'arbeit',
+   slogan: 'Sechzehn werden, allein nach Spanien, Backstreet Boys live – und das Jahr ist noch nicht fertig. Dieses Buch wird gerade geklebt …', summer: ['Shakira & Burna Boy', 'Dai Dai', 'fcnDmrtj6Sk'] },
 ];
 const SOON = ['2019'];
 const MUSIK = 'fotobuch/2020';
@@ -80,8 +82,8 @@ const STARS = n => { let h = '<div class="tw">'; for (let i = 0; i < n; i++) h +
 
 function build(b, P) {
   const html = [];
-  const scrap = b.stil === 'scrapbook', post = b.stil === 'postkarte', mag = b.stil === 'magazin', kino = b.stil === 'kino', ganz = b.stil === 'ganz';
-  const DEKO = (n, k) => ganz ? (k % 4 === 3 ? PUZ(k) : '') : kino ? (k % 4 === 2 ? TICKET(k) : '') : mag ? (k % 4 === 1 ? BADGE(k) : '') : post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
+  const scrap = b.stil === 'scrapbook', post = b.stil === 'postkarte', mag = b.stil === 'magazin', kino = b.stil === 'kino', ganz = b.stil === 'ganz', arbeit = b.stil === 'arbeit';
+  const DEKO = (n, k) => arbeit ? (p => p ? `<div class="postit" style="${k % 2 ? 'right:4%' : 'left:4%'};${k % 3 ? 'bottom:3%' : 'top:3%'}">${esc(p)}</div>` : '')((P[k] || {}).n) : ganz ? (k % 4 === 3 ? PUZ(k) : '') : kino ? (k % 4 === 2 ? TICKET(k) : '') : mag ? (k % 4 === 1 ? BADGE(k) : '') : post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
   const MARKEN = [['#2f6fb2', '💌'], ['#e0485f', '☀️'], ['#2a9d7f', '🌊'], ['#f0a32b', '🚐'], ['#8a5cc7', '🎡']];
   const MARKE = (k, t) => post ? `<div class="marke" style="--m:${MARKEN[k % 5][0]}"><span>${MARKEN[k % 5][1]}<small>${esc(t || b.id)}</small></span></div>` : '';
   html.push(`<div class="page cover${scrap ? '' : ' glitter'}" data-density="hard">${DEKO(10, 1)}<div class="pg"><div class="frame" data-bg="${b.cover}" style="background-position:${b.coverPos || '50% 25%'}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
@@ -94,13 +96,13 @@ function build(b, P) {
     if (p.l === 'HERO') {
       const over = p.t ? `<div class="over${p.o ? ' ' + p.o : ''}"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
-      html.push(`<div class="page HERO anim ${bg}${odd}">${mag || kino || ganz ? '' : DEKO(6, k)}${ganz && p.t ? `<div class="teil"><i></i>Teil ${P.slice(0, k + 1).filter(q => q.l === 'HERO' && q.t).length} · ${esc(b.id)}</div>` : ''}${kino && p.t ? `<div class="plakat">J&amp;S Pictures präsentiert<b>Ein Film von Julia &amp; Sophia</b></div>` : ''}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : kino ? '<button class="brief" aria-label="Text zeigen">🎬</button>' : ganz ? '<button class="brief" aria-label="Text zeigen">🧩</button>' : ''}${no}</div></div>`); return;
+      html.push(`<div class="page HERO anim ${bg}${odd}">${mag || kino || ganz ? '' : arbeit ? DEKO(0, k) : DEKO(6, k)}${ganz && p.t ? `<div class="teil"><i></i>Teil ${P.slice(0, k + 1).filter(q => q.l === 'HERO' && q.t).length} · ${esc(b.id)}</div>` : ''}${kino && p.t ? `<div class="plakat">J&amp;S Pictures präsentiert<b>Ein Film von Julia &amp; Sophia</b></div>` : ''}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : kino ? '<button class="brief" aria-label="Text zeigen">🎬</button>' : ganz ? '<button class="brief" aria-label="Text zeigen">🧩</button>' : ''}${no}</div></div>`); return;
     }
     const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
-    const fig = p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
+    const fig = p.l === 'LEER' ? `<figure class="LEER">${(p.leer || []).map(t => `<div class="leer">${esc(t)}</div>`).join('')}</figure>` : p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
       : `<figure class="${p.l}">${p.i.map((i, j) => `<div class="ph">${media(i)}${p.l === 'VID' && j === 0 ? '<span class="badge">▶ Video</span>' : ''}</div>`).join('')}</figure>`;
     const hand = ['POL', 'MOS', 'FILM'].includes(p.l) ? ' hand' : '';
-    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !(scrap || post || mag || kino || ganz) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${post && p.t ? MARKE(k) : ''}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
+    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !(scrap || post || mag || kino || ganz) || (arbeit && p.n) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${post && p.t ? MARKE(k) : ''}<div class="pg">${p.h ? `<div class="hintertext">${p.h.split('\n').map(z => `<p>${esc(z)}</p>`).join('')}</div>` : ''}${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
   });
   if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
   html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);

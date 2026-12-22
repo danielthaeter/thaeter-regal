@@ -1,0 +1,91 @@
+/* Stil „In Arbeit“ (Fotobuch 2026) – gilt nur für Bücher mit stil:'arbeit'
+   Das Jahr läuft noch: lose Abzüge mit Klebeband, Bleistift-Notizen, Post-its und leere Rahmen,
+   in die noch Fotos kommen. Fühlt sich an wie ein Fotobuch auf dem Küchentisch, mitten in der Arbeit. */
+.stil-arbeit{--a-ink:#2b2a33;--a-blei:#6b6b78;--a-tape:#f3d98bcc;--a-tape2:#b9e0d9cc;--a-tape3:#f2b8c6cc;--a-post:#fff27a}
+.stil-arbeit .page{background-color:#f7f4ee;color:var(--a-ink);container-type:size}
+.stil-arbeit .page.raster{background-color:#fbfaf6;background-image:linear-gradient(#5b8fd01c 1px,transparent 1px),linear-gradient(90deg,#5b8fd01c 1px,transparent 1px);background-size:4cqw 4cqw}
+.stil-arbeit .page.kraft{background:radial-gradient(120% 90% at 30% 20%,#d9c29e,#c8ad83)}
+.stil-arbeit .page.karton{background-color:#ece6da;background-image:radial-gradient(#00000010 1px,transparent 1.4px);background-size:1.2cqw 1.2cqw}
+.stil-arbeit .page.linien{background-color:#fbfaf6;background-image:linear-gradient(transparent 96%,#5b8fd030 96%);background-size:100% 5.4cqw}
+.stil-arbeit .page.snd{background-color:#ece6da}
+.stil-arbeit .tw,.stil-arbeit .st,.stil-arbeit .bl{display:none}
+
+/* Lose Abzüge mit Klebeband */
+.stil-arbeit .ph{background:#fff;padding:1.1cqw 1.1cqw 1.1cqw;border-radius:.2cqw;box-shadow:0 .8cqw 1.8cqw -.6cqw #0005,0 0 0 .15cqw #0000000a;overflow:visible}
+.stil-arbeit .ph::after{content:"";position:absolute;z-index:3;top:-1.6cqw;left:50%;width:13cqw;height:3.6cqw;translate:-50% 0;rotate:-4deg;background:var(--a-tape);
+  -webkit-mask:linear-gradient(90deg,transparent 0 2%,#000 2% 98%,transparent 98%);mask:linear-gradient(90deg,transparent 0 2%,#000 2% 98%,transparent 98%);box-shadow:0 .2cqw .4cqw #0001}
+.stil-arbeit .ph:nth-child(2)::after{background:var(--a-tape2);rotate:5deg;left:30%}
+.stil-arbeit .ph:nth-child(3)::after{background:var(--a-tape3);rotate:-7deg;left:68%}
+.stil-arbeit .ph:nth-child(4)::after{rotate:3deg;left:40%}
+.stil-arbeit .blurbg::after{content:none}
+.stil-arbeit .L2 .ph:nth-child(1),.stil-arbeit .L4 .ph:nth-child(1){rotate:-2deg}.stil-arbeit .L2 .ph:nth-child(2),.stil-arbeit .L4 .ph:nth-child(4){rotate:2.5deg}
+.stil-arbeit .L4 .ph:nth-child(2){rotate:1.5deg}.stil-arbeit .L4 .ph:nth-child(3){rotate:-1.8deg}
+.stil-arbeit .L3 .ph:nth-child(1){rotate:-1deg}.stil-arbeit .L3 .ph:nth-child(2){rotate:2.5deg}.stil-arbeit .L3 .ph:nth-child(3){rotate:-2.5deg}
+.stil-arbeit .L1 .ph{rotate:-1.5deg}
+.stil-arbeit .page.in .ph{animation:hinlegen .7s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes hinlegen{from{opacity:0;translate:2cqw -5cqw;scale:1.06}to{opacity:1;translate:0 0;scale:1}}
+
+/* Bleistift-Überschriften & Notizen */
+.stil-arbeit header{text-align:left}
+.stil-arbeit header h3,.stil-arbeit .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor;animation:none!important;
+  font:700 10.5cqw/1 Caveat,cursive;color:var(--a-ink);text-transform:none;letter-spacing:0;padding-top:.1em;display:inline;background-image:linear-gradient(transparent 62%,#fff27a 62% 90%,transparent 90%)!important}
+.stil-arbeit header p{margin-top:.8cqw;font:600 3.6cqw Caveat,cursive;color:var(--a-blei)}
+.stil-arbeit .cap,.stil-arbeit .page:not(.HERO) .cap.hand{font:700 4.6cqw/1.15 Caveat,cursive;color:var(--a-ink);text-align:left}
+.stil-arbeit .no{font:700 3cqw Caveat,cursive;color:var(--a-blei)}
+
+/* Post-it als Deko */
+.stil-arbeit .postit{position:absolute;z-index:7;width:19cqw;min-height:15cqw;padding:2.2cqw 1.8cqw;background:var(--a-post);color:#3b3510;font:700 3.6cqw/1.05 Caveat,cursive;box-shadow:0 1.2cqw 1.8cqw -1cqw #0006;rotate:4deg;text-align:center}
+.stil-arbeit .postit::before{content:"";position:absolute;top:-1.2cqw;left:50%;width:8cqw;height:2.6cqw;translate:-50% 0;background:#ffffff99}
+.stil-arbeit .page.in .postit{animation:kleben .6s .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes kleben{from{opacity:0;scale:1.4;rotate:-10deg}}
+
+/* Leere Rahmen: hier kommen noch Fotos hin */
+.stil-arbeit .LEER{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-content:center;padding:2cqw 1cqw}
+.stil-arbeit .LEER .leer{aspect-ratio:4/2.4;border:.5cqw dashed #8a8a96;border-radius:.6cqw;display:flex;align-items:center;justify-content:center;text-align:center;padding:2cqw;font:700 3.8cqw/1.1 Caveat,cursive;color:var(--a-blei);background:#ffffff70}
+.stil-arbeit .LEER .leer:nth-child(odd){rotate:-1.5deg}.stil-arbeit .LEER .leer:nth-child(even){rotate:1.8deg}
+.stil-arbeit .LEER .leer:first-child{grid-column:1/-1;aspect-ratio:16/6}
+
+/* Kapitel-Seite (HERO): großer Abzug auf Karton, Bleistift-Titel auf einem Zettel */
+.stil-arbeit .page.HERO .pg{padding:7% 7% 8%}
+.stil-arbeit .page.HERO .full{inset:7% 7% 22%!important;background:#fff;padding:1.4cqw;box-shadow:0 1.6cqw 3cqw -1cqw #0006;rotate:-1.2deg;overflow:visible}
+.stil-arbeit .page.HERO .full img{border-radius:0}
+.stil-arbeit .page.HERO .full::before{content:"";position:absolute;z-index:3;top:-1.8cqw;left:6%;width:15cqw;height:4cqw;rotate:-12deg;background:var(--a-tape2)}
+.stil-arbeit .page.HERO .full::after{content:"";position:absolute;z-index:3;top:-1.8cqw;right:6%;width:15cqw;height:4cqw;rotate:10deg;background:var(--a-tape3)}
+.stil-arbeit .HERO .over{border:0;left:9%;right:9%;bottom:4%;padding:2cqw 3cqw;background:#fffef6!important;box-shadow:0 1cqw 2cqw -1cqw #0005;rotate:1.2deg;text-align:left;animation:none;
+  background-image:linear-gradient(transparent 95%,#5b8fd033 95%)!important;background-size:100% 4.6cqw!important}
+.stil-arbeit .HERO .over h3{font-size:9cqw;display:inline}
+.stil-arbeit .HERO .over p{font:600 3.6cqw Caveat,cursive;color:var(--a-blei);margin-top:.4cqw}
+.stil-arbeit .HERO .over .cap{font:700 4.4cqw/1.1 Caveat,cursive;color:var(--a-ink);margin-top:.6cqw}
+.stil-arbeit .HERO .over.small{left:auto;right:8%;max-width:70%}
+.stil-arbeit .page.in.HERO .over{animation:hoch2 .7s .3s ease-out both}
+@keyframes hoch2{from{opacity:0;translate:0 4cqw}}
+
+/* Video */
+.stil-arbeit .badge{background:var(--a-ink)!important;color:#fff!important;font-family:Caveat,cursive!important;font-size:3.4cqw!important}
+
+/* Cover & Titelseite: Bastel-Look, Baustellenband */
+.stil-arbeit .cover{background:radial-gradient(120% 90% at 30% 20%,#d9c29e,#c2a57a)!important}
+.stil-arbeit .cover .pg{padding:7% 7% 8%}
+.stil-arbeit .cover .frame{border:0;outline:1.4cqw solid #fff;outline-offset:-1.4cqw;box-shadow:0 2cqw 4cqw -1cqw #0007;rotate:-2deg;max-height:58%}
+.stil-arbeit .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--a-ink);color:var(--a-ink);animation:none!important;font:700 15cqw/1 Caveat,cursive;padding-top:.1em}
+.stil-arbeit .cover .sub{display:inline-block;margin-top:1cqw;padding:.8cqw 2.4cqw;font:800 3.2cqw Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1d1d1d;
+  background:#ffd23f;border-top:1cqw solid;border-bottom:1cqw solid;border-image:repeating-linear-gradient(-45deg,#1d1d1d 0 1.6cqw,#ffd23f 1.6cqw 3.2cqw) 10}
+.stil-arbeit .cover .yr{color:var(--a-ink);font:700 4.6cqw Caveat,cursive}
+.stil-arbeit .ttl{background-color:#fbfaf6!important;background-image:linear-gradient(transparent 96%,#5b8fd030 96%)!important;background-size:100% 5.4cqw!important}
+.stil-arbeit .ttl blockquote{font:700 8cqw/1.12 Caveat,cursive;color:var(--a-ink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-arbeit .ttl blockquote span:nth-child(5n+2){background:linear-gradient(transparent 60%,#fff27a 60% 92%,transparent 92%)}
+.stil-arbeit .ttl .spark{color:var(--a-blei)}
+
+/* Stille Erinnerungsseite: kein Klebeband, keine Post-its, ruhige Farben */
+.stil-arbeit .page.still{background:#f3f1ec}
+.stil-arbeit .page.still .ph{rotate:0deg!important;box-shadow:0 .6cqw 1.6cqw -.6cqw #0004;filter:saturate(.85)}
+.stil-arbeit .page.still .ph::after,.stil-arbeit .page.still .postit{display:none}
+.stil-arbeit .page.still header{text-align:center}
+.stil-arbeit .page.still header h3{background-image:none!important;font:400 9cqw/1.1 'DM Serif Display',Georgia,serif}
+.stil-arbeit .page.still header p{font:600 3.4cqw Nunito,sans-serif;letter-spacing:.06em;color:#6a6a74}
+.stil-arbeit .page.still .cap{text-align:center;font:italic 400 3.8cqw/1.35 'DM Serif Display',Georgia,serif;color:#45444e}
+.stil-arbeit .page.still .L1{display:flex!important;justify-content:center}
+.stil-arbeit .page.still .L1 .ph{width:auto!important;height:78%;aspect-ratio:2/3;transform:none!important;margin:auto}
+.stil-arbeit .page.still .hintertext{position:absolute;inset:6% 7%;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:2.4cqw;pointer-events:none;
+  font:italic 400 3.9cqw/1.45 'DM Serif Display',Georgia,serif;color:#0000002e;text-align:justify}
+.stil-arbeit .page.still .pg>*:not(.hintertext){position:relative;z-index:1}
