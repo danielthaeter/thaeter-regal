@@ -1,0 +1,89 @@
+/* Stil „Das große Ganze“ (Fotobuch 2025) – gilt nur für Bücher mit stil:'ganz'
+   Ruhig, edel, erwachsen: Creme + Nachtblau + Koralle · Serifen-Titel · Puzzleteile als Leitmotiv
+   „Tausend kleine Momente, ein großes Bild“ */
+.stil-ganz{--g-ink:#1d2540;--g-creme:#f6f1e8;--g-koralle:#ef7b62;--g-gold:#c9a25b;--g-sand:#e9dfcf;
+  --g-puzzle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h38a12 12 0 1 0 24 0h38v38a12 12 0 1 1 0 24v38H62a12 12 0 1 0-24 0H0V62a12 12 0 1 1 0-24z' fill='none' stroke='%231d2540' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E")}
+.stil-ganz .page{background-color:var(--g-creme);color:var(--g-ink);container-type:size}
+.stil-ganz .page.creme{background-color:var(--g-creme)}
+.stil-ganz .page.papier{background-color:var(--g-creme);background-image:var(--g-puzzle);background-size:12cqw 12cqw}
+.stil-ganz .page.sand{background-color:var(--g-sand)}
+.stil-ganz .page.nacht{background-color:var(--g-ink);color:#f3efe6}
+.stil-ganz .page.koralle{background:linear-gradient(160deg,#f8d9cc,#f3b9a6)}
+.stil-ganz .page.snd{background-color:var(--g-sand)}
+
+/* Fotos: feiner weißer Rand, weicher Schatten, ganz leicht gedreht */
+.stil-ganz .ph{background:#fff;padding:.7cqw;border-radius:.4cqw;box-shadow:0 1.4cqw 3cqw -1cqw #1d254055}
+.stil-ganz .page.nacht .ph{box-shadow:0 1.6cqw 3.4cqw -1cqw #000a}
+.stil-ganz .page.in .L2 .ph,.stil-ganz .page.in .L3 .ph,.stil-ganz .page.in .L4 .ph,.stil-ganz .page.in .L1 .ph,.stil-ganz .page.in .MOS .ph,.stil-ganz .page.in .MOSAIK .ph,.stil-ganz .page.in .VID .ph{animation:legen .8s cubic-bezier(.2,1.2,.4,1) both}
+.stil-ganz .page.in .ph:nth-child(2){animation-delay:.15s}.stil-ganz .page.in .ph:nth-child(3){animation-delay:.3s}.stil-ganz .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes legen{from{opacity:0;translate:0 4cqw;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+
+/* Titel: große Serifenschrift, Koralle-Akzent, Puzzle-Nummer */
+.stil-ganz header{text-align:left;padding-left:1cqw}
+.stil-ganz header h3,.stil-ganz .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor;animation:none!important;
+  font:400 9.4cqw/1.02 'DM Serif Display',Georgia,'Times New Roman',serif;letter-spacing:-.01em;color:var(--g-ink);text-transform:none;padding-top:.1em}
+.stil-ganz .page.nacht header h3{color:#f6f1e8}
+.stil-ganz header h3::after{content:"";display:block;width:12cqw;height:.7cqw;margin-top:1.4cqw;background:var(--g-koralle);border-radius:1cqw}
+.stil-ganz header p{margin-top:1.2cqw;font:700 2.5cqw Nunito,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--g-koralle)}
+.stil-ganz .page.nacht header p{color:var(--g-gold)}
+.stil-ganz .page.in header h3{animation:hoch .7s ease-out both!important}
+@keyframes hoch{from{opacity:0;translate:0 3cqw}}
+.stil-ganz .cap,.stil-ganz .page:not(.HERO) .cap.hand{font:italic 400 3.9cqw/1.3 'DM Serif Display',Georgia,serif;text-align:left;color:var(--g-ink)}
+.stil-ganz .page.nacht .cap{color:#f3efe6}
+.stil-ganz .no{color:var(--g-ink);opacity:.35}
+.stil-ganz .page.nacht .no{color:#fff}
+
+/* Puzzleteile als Deko */
+.stil-ganz .pz{position:absolute;z-index:6;width:10cqw;height:10cqw;pointer-events:none;
+  -webkit-mask:var(--pzm) center/contain no-repeat;mask:var(--pzm) center/contain no-repeat;background:var(--g-koralle);opacity:.9;
+  --pzm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 22h22a10 10 0 1 1 20 0h22v22a10 10 0 1 1 0 20v22H52a10 10 0 1 0-20 0H10V64a10 10 0 1 0 0-20z'/%3E%3C/svg%3E")}
+.stil-ganz .pz.g{background:var(--g-gold)}.stil-ganz .pz.n{background:var(--g-ink)}
+.stil-ganz .page.nacht .pz.n{background:#f6f1e8}
+.stil-ganz .page.in .pz{animation:pzein 1s .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pzein{from{opacity:0;transform:translate(6cqw,-6cqw) rotate(60deg) scale(.6)}}
+.stil-ganz .tw,.stil-ganz .st,.stil-ganz .bl{display:none}
+
+/* Kapitel-Seite (HERO mit Titel): Foto vollflächig, Titel unten links auf weißer Karte, „Teil n von 2025“ */
+.stil-ganz .page.HERO .full::after{content:"";position:absolute;inset:0;background:linear-gradient(#1d254000 55%,#1d2540aa 100%);pointer-events:none}
+.stil-ganz .teil{position:absolute;z-index:6;right:4%;top:3.6%;padding:1cqw 2cqw 1cqw 1.4cqw;background:#fffffff0;color:var(--g-ink);border-radius:5cqw;font:800 2.2cqw Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:1cqw;box-shadow:0 1cqw 2.4cqw -1cqw #0006}
+.stil-ganz .teil i{display:inline-block;width:3.4cqw;height:3.4cqw;background:var(--g-koralle);-webkit-mask:var(--pzm) center/contain no-repeat;mask:var(--pzm) center/contain no-repeat;
+  --pzm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M10 22h22a10 10 0 1 1 20 0h22v22a10 10 0 1 1 0 20v22H52a10 10 0 1 0-20 0H10V64a10 10 0 1 0 0-20z'/%3E%3C/svg%3E")}
+.stil-ganz .HERO .over{border:0;left:5%;right:auto;bottom:5%;max-width:74%;padding:3cqw 3.6cqw 3.2cqw;background:#fffffff2!important;border-radius:.6cqw;box-shadow:0 2cqw 4cqw -1.4cqw #000a;text-align:left;animation:none;transition:transform .7s ease,opacity .7s}
+.stil-ganz .HERO .over h3{font-size:9.6cqw;line-height:1}
+.stil-ganz .HERO .over p{color:var(--g-koralle);font:700 2.4cqw Nunito,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-top:1.2cqw}
+.stil-ganz .HERO .over .cap{font:italic 400 3.8cqw/1.3 'DM Serif Display',Georgia,serif;margin-top:1.2cqw;color:var(--g-ink)}
+.stil-ganz .HERO .over.small{left:auto;right:5%;max-width:66%}
+.stil-ganz .page.in.HERO .over{animation:hoch .8s .3s ease-out both}
+.stil-ganz .page.in.HERO .full img{animation:ganzkb 12s ease-out both}
+@keyframes ganzkb{from{transform:scale(1.1)}to{transform:scale(1)}}
+.stil-ganz .HERO .over.weg{transform:translateY(130%)!important;opacity:0;pointer-events:none}
+.stil-ganz .page.HERO:has(.over.weg) .teil,.stil-ganz .page.HERO:has(.over.weg) .full::after{opacity:0;transition:opacity .6s}
+.stil-ganz .brief{position:absolute;z-index:8;right:4%;bottom:4%;width:9cqw;height:9cqw;border-radius:50%;border:0;background:var(--g-koralle);color:#fff;font-size:4.4cqw;box-shadow:0 1cqw 2cqw -.6cqw #0008;opacity:0;pointer-events:none;transition:opacity .4s}
+.stil-ganz .HERO .over.weg ~ .brief{opacity:1;pointer-events:auto}
+
+/* Film & Video */
+.stil-ganz .film{background:var(--g-ink);border-radius:.6cqw}
+.stil-ganz .badge{background:var(--g-koralle)!important;color:#fff!important}
+
+/* Mosaik: das große Bild aus allen kleinen Fotos */
+.stil-ganz .MOSAIK{display:block}
+.stil-ganz .MOSAIK .ph{height:100%;padding:.6cqw;cursor:zoom-in}
+.stil-ganz .MOSAIK .ph img{object-fit:contain!important;background:var(--g-ink)}
+.stil-ganz figure.MOSAIK{position:relative}
+.stil-ganz figure.MOSAIK::after{content:"🔍 antippen & hineinzoomen";position:absolute;z-index:3;pointer-events:none;right:3%;bottom:3%;padding:.8cqw 1.8cqw;border-radius:4cqw;background:#fffffff0;color:var(--g-ink);font:800 2.2cqw Nunito,sans-serif}
+#mosaikzoom{position:fixed;inset:0;z-index:9999;background:#0d1020;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#mosaikzoom img{display:block;width:320vw;max-width:none;height:auto}
+#mosaikzoom button{position:fixed;top:14px;right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:22px;box-shadow:0 4px 14px #0008}
+
+/* Cover & Titelseite */
+.stil-ganz .cover{background-color:var(--g-ink)!important;background-image:var(--g-puzzle)!important;background-size:14cqw 14cqw!important}
+.stil-ganz .cover .pg{padding:7% 7% 8%}
+.stil-ganz .cover .frame{border:0;outline:1cqw solid #fff;outline-offset:-1cqw;border-radius:.4cqw;box-shadow:0 2cqw 5cqw -1cqw #000c;max-height:60%}
+.stil-ganz .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#f6f1e8;color:#f6f1e8;animation:none!important;font:400 13cqw/1 'DM Serif Display',Georgia,serif;padding-top:.1em}
+.stil-ganz .cover .sub{color:var(--g-koralle);font:800 3.6cqw Nunito,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.stil-ganz .cover .yr{color:#f6f1e8cc}
+.stil-ganz .ttl{background-color:var(--g-creme)!important;background-image:var(--g-puzzle)!important;background-size:12cqw 12cqw!important}
+.stil-ganz .ttl blockquote{font:400 7.4cqw/1.18 'DM Serif Display',Georgia,serif;color:var(--g-ink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-ganz .ttl blockquote span:nth-child(4n+3){color:var(--g-koralle)}
+.stil-ganz .ttl .spark{color:var(--g-gold)}
+.stil-ganz .ttl p{color:var(--g-ink)}
