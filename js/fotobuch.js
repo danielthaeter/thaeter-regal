@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-const SOMMER_2022 = null; /* offizieller Sommerhit 2022 – Entscheidung steht noch aus */
+const SOMMER_2022 = ['DJ Robin & Schürze', 'Layla', 'KWiQzFmYe4A'];
 const BOOKS = [
  { id: '2020', dir: 'fotobuch/2020', title: 'Ab dem 10. Geburtstag', range: '25.01.2020 – 24.01.2021', cover: 'fotobuch/2020/img/370.jpg',
    slogan: 'Zehn werden, Masken nähen, Klopapier zählen – 2020 überlebt!', summer: ['Jawsh 685 & Jason Derulo', 'Savage Love', 'gUci-tsiU4I'] },
