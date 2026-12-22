@@ -113,7 +113,9 @@ const song = $('#song'); song.volume = .6; let si = 0, songDir = MUSIK;
 async function load(i) { si = (i + SONGS.length) % SONGS.length; $('#mtitle').textContent = SONGS[si].t; try { song.src = await Store.url(songDir + '/' + SONGS[si].f); } catch {} }
 song.addEventListener('ended', () => { load(si + 1).then(() => song.play().catch(() => {})); });
 $('#mnext').addEventListener('click', () => { load(si + 1).then(() => setMusic(true)); });
+let wantMusic = false;
 function setMusic(on) {
+  wantMusic = on;
   if (on) { const go = () => song.play().then(() => { $('#mbtn').classList.add('on'); $('#mbtn').setAttribute('aria-pressed', 'true'); }).catch(() => {}); if (song.src) go(); else load(si).then(go); }
   else { song.pause(); $('#mbtn').classList.remove('on'); $('#mbtn').setAttribute('aria-pressed', 'false'); }
 }
@@ -243,7 +245,9 @@ $('#toSpines').addEventListener('click', () => show('spines'));
 $('#board').addEventListener('click', e => { const b = e.target.closest('.cfb[data-id]'); if (!b) return; const t = cfT(), mid = t.scrollLeft + t.clientWidth / 2, c = b.offsetLeft + b.offsetWidth / 2; if (Math.abs(c - mid) > b.offsetWidth * .5) { cfGo(b.dataset.id); return; } from = 'shelf'; radioAus(); open(b.dataset.id); setMusic(true); });
 $('#back').addEventListener('click', close);
 $('#stage').addEventListener('click', e => { const b = e.target.closest('.brief'); if (!b) return; e.stopPropagation(); e.preventDefault(); const pg = b.closest('.page'); const ov = pg.querySelector('.over'); clearTimeout(pg._kt); ov.classList.toggle('weg'); if (!ov.classList.contains('weg')) pg._kt = setTimeout(() => ov.classList.add("weg"), 3000); }, true);
-['pointerdown', 'mousedown', 'touchstart'].forEach(t => $('#stage').addEventListener(t, e => { if (e.target.closest('.brief')) e.stopPropagation(); }, true));
+['pointerdown', 'mousedown', 'touchstart', 'touchend', 'pointerup', 'mouseup'].forEach(t => $('#stage').addEventListener(t, e => { if (e.target.closest('.brief, a.yt')) e.stopPropagation(); }, true));
+/* iPhone/iPad: Musik darf erst nach einer Berührung starten – beim ersten Tippen im Buch nachholen */
+['touchend', 'pointerup', 'click'].forEach(t => document.addEventListener(t, e => { if (wantMusic && song.paused && song.src && !e.target.closest('a.yt, #mbtn')) song.play().then(() => { $('#mbtn').classList.add('on'); $('#mbtn').setAttribute('aria-pressed', 'true'); }).catch(() => {}); }, true));
 $('#prev').addEventListener('click', () => pf && pf.flipPrev());
 $('#next').addEventListener('click', () => pf && pf.flipNext());
 $('#mbtn').addEventListener('click', () => { const on = song.paused; setMusic(on); if (on) ytHint(); });
