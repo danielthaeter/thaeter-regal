@@ -3,13 +3,6 @@
 
 /* Logo: THAETER + Schreibschrift */
 .tm-logo{position:relative;text-align:center;line-height:1;margin:0;user-select:none}
-.tm-logo b{display:inline-block;font:700 clamp(44px,min(8vw,11vh),96px)/1 Quicksand,Nunito,sans-serif;letter-spacing:.04em;
-  background:linear-gradient(180deg,#d58aab,#b8678c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tm-logo i{position:absolute;right:calc(50% - .1em);bottom:-.36em;transform:translateX(100%) rotate(-5deg);margin-right:-2.15em;
-  font:700 clamp(34px,min(6vw,8.4vh),72px)/1 'Dancing Script',Caveat,cursive;font-style:normal;color:var(--tm-wein);white-space:nowrap}
-.tm-logo.klein b{font-size:clamp(34px,5vw,58px)}.tm-logo.klein i{font-size:clamp(26px,3.6vw,44px)}
-.tm-logo.kal{flex:0 0 auto;text-align:left;padding:0 3em .5em 0}
-.tm-logo.kal b{font-size:clamp(26px,3.4vw,40px)}.tm-logo.kal i{font-size:clamp(22px,2.8vw,32px);right:auto;left:58%;top:.62em;bottom:auto;transform:rotate(-5deg);margin:0}
 
 /* Pillen */
 .pille{border:0;background:#fff;color:var(--beere);font:700 16px Nunito,sans-serif;padding:0 18px;min-height:44px;border-radius:999px;box-shadow:0 4px 14px #b0366f26;cursor:pointer;white-space:nowrap}
@@ -33,8 +26,6 @@
 .pol .ptxt{display:block;font:700 clamp(15px,1.8vw,22px)/1.3 Caveat,cursive;text-align:center;padding:4px 0 2px}
 .zettel{padding:clamp(10px,1.3vw,16px) clamp(6px,1vw,10px) clamp(8px,1.1vw,12px);box-shadow:0 8px 14px #0004;text-align:center}
 .zettel.gelb{background:#fff0a0;transform:rotate(-3deg)}.zettel.blau{background:#cfe6f7;transform:rotate(2deg)}
-.zettel b{display:block;position:relative;font:700 clamp(15px,1.75vw,24px)/1 Quicksand,sans-serif;color:var(--tm-mauve);padding-bottom:.55em}
-.zettel b i{position:absolute;right:4%;bottom:0;font:700 .62em/1 'Dancing Script',Caveat,cursive;font-style:normal;color:var(--tm-wein);transform:rotate(-4deg)}
 .zettel>span:last-child{display:block;font:700 clamp(12px,1.35vw,16px)/1.2 Caveat,cursive;color:#3b2a2a;margin-top:4px}
 .kork-kn{display:flex;flex-direction:column;gap:6px;width:100%}
 .knopf{display:flex;align-items:center;gap:8px;justify-content:center;border:0;border-radius:999px;background:#fff;color:#3b2340;font:800 clamp(11px,1.15vw,14px)/1.15 Nunito,sans-serif;padding:8px 10px;min-height:44px;box-shadow:0 4px 10px #0003;cursor:pointer;text-align:left}
@@ -52,7 +43,6 @@
   .tm-main{flex-direction:column-reverse;width:100%}
   .kork{flex:none;flex-direction:row;flex-wrap:wrap;justify-content:center;margin:0}
   .kork .pin{width:30%}.kork-kn{flex-direction:row;width:100%}.knopf{flex:1}
-  .tm-logo i{margin-right:-2.6em}
 }
 
 /* Cover-Flow */
@@ -88,3 +78,23 @@
 .kradio[aria-pressed="true"] .radio-lbl{font:700 1em Nunito,sans-serif}
 .kradio[aria-pressed="true"] .eq i{background:#ffd1e3;animation:eq .9s ease-in-out infinite}.kradio .eq i:nth-child(2){animation-delay:.2s}.kradio .eq i:nth-child(3){animation-delay:.4s}
 @media (max-width:900px){.k-pillen{flex-direction:row;margin:0;align-self:center}.k-pillen .pille{min-width:0}}
+
+/* Logos (nachgebaut): THAETER kräftig gerundet, Schreibschrift schräg unten rechts überlappend */
+.tm-logo b,.lg{position:relative;display:inline-block;font:900 clamp(46px,min(8.4vw,11.5vh),100px)/1 Nunito,Quicksand,sans-serif;letter-spacing:.005em;color:#b8728f;padding-bottom:.5em;white-space:nowrap}
+.tm-logo b i,.lg i{position:absolute;left:50%;top:.42em;font:400 .84em/1 Yellowtail,'Dancing Script',cursive;font-style:normal;color:#4a1430;transform:rotate(-5deg);letter-spacing:0;white-space:nowrap}
+.lg.less{color:#9db9dc}.lg.less i{color:#1e2f54;left:62%}
+.tm-logo.klein b{font-size:clamp(34px,5vw,60px)}
+.tm-logo.kal{flex:0 0 auto;text-align:left;margin-right:.6em}.tm-logo.kal b{font-size:clamp(26px,3.4vw,40px)}
+.zettel .lg{font-size:clamp(16px,1.9vw,26px);display:block;text-align:left;width:max-content;margin:0 auto}
+.zettel .lg i{left:46%}
+.pille.lgp{padding:2px 34px 0 14px;height:48px}.pille.lgp .lg{font-size:17px}
+#spines .sub{margin-top:clamp(8px,1.4vh,18px)}
+.k-pillen.kopf{display:none}
+@media (max-width:700px){
+  .k-pillen.kopf{display:flex;flex-direction:row;gap:6px;margin:0}
+  .k-akt .k-pillen.kopf .pille{min-height:44px;padding:0 12px;font-size:14px;width:auto!important}
+  .k-akt .k-pillen.kopf .pille span{display:inline!important}
+  #kFotos .k-pillen{display:none}
+  .k-akt{flex-wrap:wrap}
+}
+.pille.lgp .lg i{font:400 .84em/1 Yellowtail,'Dancing Script',cursive;color:#4a1430}.pille.lgp .lg{font-size:19px}.pille.lgp{padding:4px 40px 0 16px}
