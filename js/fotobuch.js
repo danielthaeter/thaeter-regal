@@ -13,6 +13,8 @@ const BOOKS = [
    slogan: 'Grüße aus 2022: Rokoko, Mickey-Ohren, Backstreet Boys und ganz viel Wohnmobil!', summer: SOMMER_2022 },
  { id: '2023', dir: 'fotobuch/2023', title: 'Ab dem 13. Geburtstag', range: '25.01.2023 – 24.01.2024', cover: 'fotobuch/2023/img/013.jpg', coverPos: '50% 20%', stil: 'magazin',
    slogan: 'Exklusiv: 13 werden, SUP-Sommer, Tante Kristinas Hochzeit und Rothenburg bei Nacht – 2023, das Jahr in Schlagzeilen!', summer: ['Luca-Dante Spadafora, Niklas Dee & Octavian', 'Mädchen auf dem Pferd', 'pt5-IYqp3tM'] },
+ { id: '2024', dir: 'fotobuch/2024', title: 'Ab dem 14. Geburtstag', range: '25.01.2024 – 24.01.2025', cover: 'fotobuch/2024/img/1398.jpg', coverPos: '50% 25%', stil: 'kino',
+   slogan: 'J&S Pictures präsentiert: Vierzehn. Ein Jahr wie ein Blockbuster. Konfirmation, Paris, Tanzschulball und ein Sommer auf dem Wasser – 2024!', summer: ['Shirin David', 'Bauch Beine Po', 'U5R9dA9EeB8'] },
 ];
 const SOON = ['2019'];
 const MUSIK = 'fotobuch/2020';
@@ -70,17 +72,18 @@ const STICK = (n, k) => { let h = '<div class="st">'; for (let i = 0; i < n; i++
 const BLASEN = (n, k) => { let h = '<div class="bl">'; for (let i = 0; i < n; i++) { const s = 6 + ((k * 7 + i * 5) % 9); h += `<b style="left:${(k * 23 + i * 31) % 86 + 4}%;width:${s}cqw;height:${s}cqw;--d:${8 + (i * 3 + k) % 6}s;--w:${(i * 1.7 + k * .3) % 7}s;--x:${((i * 13 + k) % 9) - 4}cqw"></b>`; } return h + '</div>'; };
 const BADGES = ['Neu!', 'OMG!', 'Exklusiv', 'Top 10', 'Must-see', 'Wow!', 'Hot!', 'Story'];
 const BADGE = k => `<div class="badge2" style="${k % 2 ? 'right:4%' : 'left:4%'};top:${k % 3 ? 4 : 40}%">${BADGES[k % BADGES.length]}</div>`;
+const TICKET = k => `<div class="ticket" style="${k % 2 ? 'right:5%' : 'left:5%'}">Admit One<small>Szene ${k + 1}</small></div>`;
 const STARS = n => { let h = '<div class="tw">'; for (let i = 0; i < n; i++) h += `<b style="left:${(i * 37 + 11) % 92 + 3}%;top:${(i * 53 + 7) % 88 + 4}%;animation-delay:${(i * 0.43) % 2.6}s;font-size:${2.5 + (i % 3) * 1.4}cqw">✦</b>`; return h + '</div>'; };
 
 function build(b, P) {
   const html = [];
-  const scrap = b.stil === 'scrapbook', post = b.stil === 'postkarte', mag = b.stil === 'magazin';
-  const DEKO = (n, k) => mag ? (k % 4 === 1 ? BADGE(k) : '') : post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
+  const scrap = b.stil === 'scrapbook', post = b.stil === 'postkarte', mag = b.stil === 'magazin', kino = b.stil === 'kino';
+  const DEKO = (n, k) => kino ? (k % 4 === 2 ? TICKET(k) : '') : mag ? (k % 4 === 1 ? BADGE(k) : '') : post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
   const MARKEN = [['#2f6fb2', '💌'], ['#e0485f', '☀️'], ['#2a9d7f', '🌊'], ['#f0a32b', '🚐'], ['#8a5cc7', '🎡']];
   const MARKE = (k, t) => post ? `<div class="marke" style="--m:${MARKEN[k % 5][0]}"><span>${MARKEN[k % 5][1]}<small>${esc(t || b.id)}</small></span></div>` : '';
   html.push(`<div class="page cover${scrap ? '' : ' glitter'}" data-density="hard">${DEKO(10, 1)}<div class="pg"><div class="frame" data-bg="${b.cover}" style="background-position:${b.coverPos || '50% 25%'}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
   const words = b.slogan.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .12}s">${esc(w)}</span>`).join(' ');
-  html.push(`<div class="page ttl${scrap ? '' : ' glitter'}">${DEKO(14, 2)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote${b.slogan.length > 90 ? ' style="font-size:6.6cqw"' : ''}>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
+  html.push(`<div class="page ttl${scrap ? '' : ' glitter'}">${DEKO(14, 2)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote${b.slogan.length > 120 ? ' style="font-size:5.6cqw"' : b.slogan.length > 90 ? ' style="font-size:6.6cqw"' : ''}>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
   const yt = id => `https://www.youtube.com/watch?v=${id}`;
   html.push(`<div class="page snd lila anim"><div class="pg"><header><h3>Unser Soundtrack ${esc(b.id)}</h3><p>Mamas Lieblingssongs – antippen und laut aufdrehen! Die Buch-Musik macht dann Pause.</p></header><ul class="hits">${b.summer ? `<li class="sh glitter"><a href="${yt(b.summer[2])}" target="fotobuchmusik" rel="noopener" class="yt"><em>☀ Sommerhit ${esc(b.id)}</em><b>${esc(b.summer[1])}</b><span>${esc(b.summer[0])} · der offizielle Sommerhit des Jahres</span><i>▶</i></a></li>` : ''}<li class="all"><a href="https://www.youtube.com/watch_videos?video_ids=${[...(b.summer ? [b.summer[2]] : []), ...HITS.map(h => h[2])].join(',')}" target="fotobuchmusik" rel="noopener" class="yt"><b>▶ Alle Songs hintereinander abspielen</b><span>Öffnet YouTube – einmal auf Play tippen, dann läuft alles durch</span><i>♫</i></a></li>${HITS.map(h => `<li><a href="${yt(h[2])}" target="fotobuchmusik" rel="noopener" class="yt"><b>${esc(h[1])}</b><span>${esc(h[0])}</span><i>▶</i></a></li>`).join('')}</ul><p class="credit">Im Buch läuft lizenzfreie Musik von Pixabay: ${SONGS.map(x => esc(x.t) + ' (' + esc(x.a) + ')').join(' · ')}</p></div></div>`);
   P.forEach((p, k) => {
@@ -88,13 +91,13 @@ function build(b, P) {
     if (p.l === 'HERO') {
       const over = p.t ? `<div class="over${p.o ? ' ' + p.o : ''}"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
-      html.push(`<div class="page HERO anim ${bg}${odd}">${mag ? '' : DEKO(6, k)}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : ''}${no}</div></div>`); return;
+      html.push(`<div class="page HERO anim ${bg}${odd}">${mag || kino ? '' : DEKO(6, k)}${kino && p.t ? `<div class="plakat">J&amp;S Pictures präsentiert<b>Ein Film von Julia &amp; Sophia</b></div>` : ''}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : kino ? '<button class="brief" aria-label="Text zeigen">🎬</button>' : ''}${no}</div></div>`); return;
     }
     const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
     const fig = p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
       : `<figure class="${p.l}">${p.i.map((i, j) => `<div class="ph">${media(i)}${p.l === 'VID' && j === 0 ? '<span class="badge">▶ Video</span>' : ''}</div>`).join('')}</figure>`;
     const hand = ['POL', 'MOS', 'FILM'].includes(p.l) ? ' hand' : '';
-    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !(scrap || post || mag) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${post && p.t ? MARKE(k) : ''}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
+    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !(scrap || post || mag || kino) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${post && p.t ? MARKE(k) : ''}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
   });
   if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
   html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
@@ -143,7 +146,7 @@ function refresh() {
   el.querySelectorAll('.page').forEach(pg => {
     const vis = pg.style.display !== 'none' && pg.offsetParent !== null && getComputedStyle(pg).visibility !== 'hidden';
     pg.classList.toggle('in', vis); if (vis) fitAll(pg);
-    if (pg.classList.contains('HERO') && /stil-(postkarte|magazin)/.test($('#book').className)) {
+    if (pg.classList.contains('HERO') && /stil-(postkarte|magazin|kino)/.test($('#book').className)) {
       const ov = pg.querySelector('.over');
       if (ov) { if (vis) { if (!pg._kv) { clearTimeout(pg._kt); ov.classList.remove('weg'); pg._kt = setTimeout(() => ov.classList.add('weg'), 5200); } } else { clearTimeout(pg._kt); ov.classList.remove('weg'); } pg._kv = vis; }
     }
