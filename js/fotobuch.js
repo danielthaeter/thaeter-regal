@@ -3,11 +3,14 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+const SOMMER_2022 = null; /* offizieller Sommerhit 2022 – Entscheidung steht noch aus */
 const BOOKS = [
  { id: '2020', dir: 'fotobuch/2020', title: 'Ab dem 10. Geburtstag', range: '25.01.2020 – 24.01.2021', cover: 'fotobuch/2020/img/370.jpg',
    slogan: 'Zehn werden, Masken nähen, Klopapier zählen – 2020 überlebt!', summer: ['Jawsh 685 & Jason Derulo', 'Savage Love', 'gUci-tsiU4I'] },
  { id: '2021', dir: 'fotobuch/2021', title: 'Ab dem 11. Geburtstag', range: '25.01.2021 – 24.01.2022', cover: 'fotobuch/2021/img/687.jpg', stil: 'scrapbook',
    slogan: 'Kopfüber durchs Jahr: Schneeengel machen, Heide-Park-Jahreskarte, Pool einweihen, Wohnmobil kaufen – 2021 war ein Abenteuer!', summer: ['Ed Sheeran', 'Bad Habits', 'orJSJGHjBLI'] },
+ { id: '2022', dir: 'fotobuch/2022', title: 'Ab dem 12. Geburtstag', range: '25.01.2022 – 24.01.2023', cover: 'fotobuch/2022/img/221.jpg', stil: 'postkarte',
+   slogan: 'Grüße aus 2022: Rokoko, Mickey-Ohren, Backstreet Boys und ganz viel Wohnmobil!', summer: SOMMER_2022 },
 ];
 const SOON = ['2019'];
 const MUSIK = 'fotobuch/2020';
@@ -42,7 +45,7 @@ function media(it) {
   const k = typeof it === 'string' ? it : String(it).padStart(3, '0');
   return `<img data-src="${curDir}/img/${k}.jpg" alt="" decoding="async" data-k="${it}">`;
 }
-const WHOLE = new Set(['180', '327', '474', '475']);
+const WHOLE = new Set(['180', '327', '474', '475', 'karte']);
 function fit(img) {
   const iw = img.naturalWidth, ih = img.naturalHeight, cw = img.clientWidth, ch = img.clientHeight;
   if (!iw || !cw || !ch) return;
@@ -52,6 +55,8 @@ function fit(img) {
   let contain = WHOLE.has(k), px = 50, py = 50;
   if (ox > 1) { const bw = (box[2] - box[0]) * dw; if (bw > cw * 1.12 && B) contain = true; const c = (box[0] + box[2]) / 2 * dw; const L = Math.min(Math.max(c - cw / 2, 0), ox); px = L / ox * 100; }
   if (oy > 1) { const bh = (box[3] - box[1]) * dh; if (bh > ch * 1.15 && B) contain = true; const top = bh <= ch ? ((box[1] + box[3]) / 2 * dh - ch / 2) : box[1] * dh - ch * .04; const T = Math.min(Math.max(top, 0), oy); py = T / oy * 100; }
+  if (!B) { px = 50; py = 50; }
+  if (img.closest('.film') || (!B && (ox / dw > .25 || oy / dh > .25)) || (B && (ox / dw > .45 || oy / dh > .45))) contain = true;
   const ph = img.parentElement;
   if (contain && !img.closest('.HERO')) { img.style.objectFit = 'contain'; ph.classList.add('blurbg'); ph.style.setProperty('--bg', `url(${img.getAttribute('src')})`); }
   else { img.style.objectFit = 'cover'; img.style.objectPosition = `${px.toFixed(1)}% ${py.toFixed(1)}%`; }
@@ -60,12 +65,15 @@ function fitAll(root) { root.querySelectorAll('img[data-k]').forEach(im => { if 
 const STICKER = ['⭐', '🌸', '💖', '🌈', '✌️', '🦋', '🍓', '☀️', '🎀', '🐾', '🌼', '✨'];
 const SPOTS = [[2, 3], [87, 2], [1, 44], [89, 40], [46, 1], [90, 22]];
 const STICK = (n, k) => { let h = '<div class="st">'; for (let i = 0; i < n; i++) { const [x, y] = SPOTS[(k * 2 + i * 3) % SPOTS.length]; h += `<b style="left:${x}%;top:${y}%;transform:rotate(${((k * 37 + i * 53) % 50) - 25}deg);animation-delay:${.5 + i * .25}s">${STICKER[(k * 5 + i * 7) % STICKER.length]}</b>`; } return h + '</div>'; };
+const BLASEN = (n, k) => { let h = '<div class="bl">'; for (let i = 0; i < n; i++) { const s = 6 + ((k * 7 + i * 5) % 9); h += `<b style="left:${(k * 23 + i * 31) % 86 + 4}%;width:${s}cqw;height:${s}cqw;--d:${8 + (i * 3 + k) % 6}s;--w:${(i * 1.7 + k * .3) % 7}s;--x:${((i * 13 + k) % 9) - 4}cqw"></b>`; } return h + '</div>'; };
 const STARS = n => { let h = '<div class="tw">'; for (let i = 0; i < n; i++) h += `<b style="left:${(i * 37 + 11) % 92 + 3}%;top:${(i * 53 + 7) % 88 + 4}%;animation-delay:${(i * 0.43) % 2.6}s;font-size:${2.5 + (i % 3) * 1.4}cqw">✦</b>`; return h + '</div>'; };
 
 function build(b, P) {
   const html = [];
-  const scrap = b.stil === 'scrapbook';
-  const DEKO = (n, k) => scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
+  const scrap = b.stil === 'scrapbook', post = b.stil === 'postkarte';
+  const DEKO = (n, k) => post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
+  const MARKEN = [['#2f6fb2', '💌'], ['#e0485f', '☀️'], ['#2a9d7f', '🌊'], ['#f0a32b', '🚐'], ['#8a5cc7', '🎡']];
+  const MARKE = (k, t) => post ? `<div class="marke" style="--m:${MARKEN[k % 5][0]}"><span>${MARKEN[k % 5][1]}<small>${esc(t || b.id)}</small></span></div>` : '';
   html.push(`<div class="page cover${scrap ? '' : ' glitter'}" data-density="hard">${DEKO(10, 1)}<div class="pg"><div class="frame" data-bg="${b.cover}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
   const words = b.slogan.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .12}s">${esc(w)}</span>`).join(' ');
   html.push(`<div class="page ttl${scrap ? '' : ' glitter'}">${DEKO(14, 2)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote${b.slogan.length > 90 ? ' style="font-size:6.6cqw"' : ''}>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
@@ -76,13 +84,13 @@ function build(b, P) {
     if (p.l === 'HERO') {
       const over = p.t ? `<div class="over"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
-      html.push(`<div class="page HERO anim ${bg}${odd}">${DEKO(6, k)}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${no}</div></div>`); return;
+      html.push(`<div class="page HERO anim ${bg}${odd}">${DEKO(6, k)}${p.t ? MARKE(k) : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${no}</div></div>`); return;
     }
     const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
     const fig = p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
       : `<figure class="${p.l}">${p.i.map((i, j) => `<div class="ph">${media(i)}${p.l === 'VID' && j === 0 ? '<span class="badge">▶ Video</span>' : ''}</div>`).join('')}</figure>`;
     const hand = ['POL', 'MOS', 'FILM'].includes(p.l) ? ' hand' : '';
-    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !scrap ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
+    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !(scrap || post) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${post && p.t ? MARKE(k) : ''}<div class="pg">${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
   });
   if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
   html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
@@ -147,6 +155,7 @@ async function open(id, startAt) {
   } catch (e) { host.innerHTML = '<p class="laden">Das Buch konnte nicht geladen werden. Bitte Internet und Zugang prüfen.</p>'; return; }
   F = BUCH[id].faces || {};
   host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.className = 'stil-' + (b.stil || 'glitzer'); el.innerHTML = build(b, BUCH[id].pages); hydrate(el);
+  if (b.stil === 'postkarte') el.querySelectorAll('.POL .ph').forEach(ph => { const k = document.createElement('i'); k.className = 'klammer'; ph.appendChild(k); });
   if (b.stil === 'scrapbook') el.querySelectorAll('.page:not(.HERO) .ph').forEach((ph, i) => { if (ph.closest('.film')) return; const t = document.createElement('i'); t.className = `tape t${i % 5 + 1}${i % 4 === 3 ? ' ecke' : ''}`; t.style.setProperty('--r', `${((i * 47) % 14) - 7}deg`); ph.appendChild(t); });
   const portrait = innerWidth < innerHeight * 1.05;
   const h = host.clientHeight - 8, w = host.clientWidth - 8;

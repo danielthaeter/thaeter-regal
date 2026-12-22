@@ -140,7 +140,7 @@ button:focus-visible{outline:3px solid var(--beere);outline-offset:2px}
 
 .blurbg{background:#2b1d2e!important}
 .blurbg::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover;filter:blur(10px) brightness(.85);transform:scale(1.15)}
-.blurbg img{position:relative}
+.blurbg img{position:relative;background:transparent!important}
 .mus{display:inline-flex;gap:6px}#mtitle{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:520px){#mtitle{display:none}}
 .snd .hits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw;flex:1;align-content:start}
