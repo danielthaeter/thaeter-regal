@@ -1,0 +1,90 @@
+/* Stil „Teen-Magazin“ (Fotobuch 2023) – gilt nur für Bücher mit stil:'magazin'
+   Pink + Schwarz-Weiß · Magazin-Cover pro Kapitel, Schlagzeilen, Fotostreifen */
+.stil-magazin{--mg-pink:#ff2d87;--mg-ink:#111;--mg-rosa:#ffd6e8}
+.stil-magazin .page{background-color:#fff;color:var(--mg-ink);container-type:size}
+.stil-magazin .page.pink{background-color:var(--mg-pink);color:#fff}
+.stil-magazin .page.rosa{background-color:var(--mg-rosa)}
+.stil-magazin .page.schwarz{background-color:#111;color:#fff}
+.stil-magazin .page.raster{background-color:#fff;background-image:radial-gradient(#ff2d8740 1.3px,transparent 1.6px);background-size:2.6cqw 2.6cqw}
+.stil-magazin .page.zeitung{background-color:#f4f1ea;background-image:repeating-linear-gradient(90deg,transparent 0 31.5%,#11111118 31.5% 31.7%,transparent 31.7% 33.3%)}
+.stil-magazin .page.snd{background-color:var(--mg-rosa)}
+
+/* Fotos: schmaler weißer Rand, harte Schatten wie im Heft */
+.stil-magazin .ph{background:#fff;padding:.9cqw;border-radius:0;box-shadow:1.2cqw 1.2cqw 0 #111}
+.stil-magazin .page.schwarz .ph{box-shadow:1.2cqw 1.2cqw 0 var(--mg-pink)}
+.stil-magazin .page.pink .ph{box-shadow:1.2cqw 1.2cqw 0 #111}
+.stil-magazin .L4 .ph:nth-child(2) img,.stil-magazin .L4 .ph:nth-child(3) img,.stil-magazin .L3 .ph:nth-child(3) img,.stil-magazin .MOS .ph:nth-child(3) img{filter:grayscale(1) contrast(1.12)}
+.stil-magazin .page.in .L4 .ph:nth-child(2) img,.stil-magazin .page.in .L4 .ph:nth-child(3) img{animation:sw2farbe 2.2s 1.4s ease-in-out both}
+@keyframes sw2farbe{to{filter:grayscale(0) contrast(1)}}
+
+/* Schlagzeilen */
+.stil-magazin header{text-align:left}
+.stil-magazin header h3,.stil-magazin .HERO .over h3{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;animation:none!important;
+  font:900 9.6cqw/.92 'Anton','Impact','Arial Narrow Bold',sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:var(--mg-ink)}
+.stil-magazin header h3{display:inline;background:linear-gradient(transparent 55%,var(--mg-pink) 55% 92%,transparent 92%)!important;padding:0 .6cqw}
+.stil-magazin .page.pink header h3{color:#fff;background:linear-gradient(transparent 55%,#111 55% 92%,transparent 92%)!important}
+.stil-magazin .page.schwarz header h3{color:#fff}
+.stil-magazin header p{display:inline-block;margin-top:2cqw;font:800 2.8cqw Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#111;color:#fff;padding:.6cqw 1.6cqw}
+.stil-magazin .page.schwarz header p{background:var(--mg-pink)}
+.stil-magazin .page.in header h3{animation:knall .5s cubic-bezier(.2,1.6,.4,1) both!important}
+@keyframes knall{from{opacity:0;transform:scale(1.5) rotate(-3deg)}}
+.stil-magazin .cap,.stil-magazin .page:not(.HERO) .cap.hand{font:800 3.6cqw/1.2 Nunito,sans-serif;text-align:left}
+.stil-magazin .cap::before{content:"»";color:var(--mg-pink);font-size:5cqw;margin-right:.6cqw;vertical-align:-.3cqw}
+.stil-magazin .page.pink .cap::before{color:#111}
+
+/* Kapitel-Cover (HERO mit Titel): Heftkopf oben, Schlagzeilen unten links */
+.stil-magazin .kopf{position:absolute;z-index:6;left:0;right:0;top:0;padding:3cqw 4cqw 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.stil-magazin .kopf b{font:900 17cqw/.8 'Anton','Impact','Arial Narrow Bold',sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 .6cqw 2cqw #0006;mix-blend-mode:normal}
+.stil-magazin .kopf b em{font-style:normal;color:var(--mg-pink)}
+.stil-magazin .kopf span{font:800 2.4cqw/1.3 Nunito,sans-serif;color:#fff;text-align:right;text-transform:uppercase;letter-spacing:.1em;text-shadow:0 .3cqw 1cqw #0008;margin-top:1cqw}
+.stil-magazin .page.in .kopf b{animation:knall .6s .1s cubic-bezier(.2,1.5,.4,1) both}
+.stil-magazin .HERO .over{border:0;background:transparent!important;box-shadow:none;left:4%;right:auto;bottom:5%;max-width:72%;padding:0;text-align:left;animation:none}
+.stil-magazin .HERO .over h3{display:inline;color:#fff;background:var(--mg-pink)!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.4cqw 1.6cqw;font-size:8.6cqw;line-height:1.18}
+.stil-magazin .HERO .over p{display:inline-block;margin-top:2cqw;background:#111;color:#fff;font:800 2.6cqw Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:.6cqw 1.4cqw}
+.stil-magazin .HERO .over .cap{display:block;margin-top:1.6cqw;background:#fff;color:#111;font:800 4cqw/1.25 Nunito,sans-serif;padding:1cqw 1.6cqw;box-shadow:1cqw 1cqw 0 #111;text-align:left}
+.stil-magazin .HERO .over .cap::before{display:none}
+.stil-magazin .HERO .over.small{right:5%;left:auto;bottom:5%;max-width:70%;transform:rotate(-2deg)}
+.stil-magazin .page.in.HERO .over{animation:up .7s .35s ease-out both}
+
+/* Badges statt Sticker */
+.stil-magazin .badge2{position:absolute;z-index:7;width:17cqw;height:17cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:var(--mg-pink);color:#fff;font:900 3.6cqw/1 'Anton','Impact','Arial Narrow Bold',sans-serif;text-transform:uppercase;transform:rotate(-12deg);box-shadow:.8cqw .8cqw 0 #111;
+  clip-path:polygon(50% 0,61% 12%,76% 6%,80% 22%,96% 25%,90% 40%,100% 50%,90% 60%,96% 75%,80% 78%,76% 94%,61% 88%,50% 100%,39% 88%,24% 94%,20% 78%,4% 75%,10% 60%,0 50%,10% 40%,4% 25%,20% 22%,24% 6%,39% 12%)}
+.stil-magazin .page.pink .badge2{background:#111}
+.stil-magazin .page.in .badge2{animation:knall .5s .6s cubic-bezier(.2,1.6,.4,1) both}
+.stil-magazin .tw,.stil-magazin .st,.stil-magazin .bl{display:none}
+
+/* Fotostreifen statt Film (Fotoautomat) */
+.stil-magazin .film{background:#fff;aspect-ratio:.42;padding:2.6cqw 2.6cqw 9cqw;gap:2cqw;transform:rotate(3deg);box-shadow:1.4cqw 1.4cqw 0 #111;border-radius:0}
+.stil-magazin .film::before,.stil-magazin .film::after{display:none}
+.stil-magazin .film .ph{box-shadow:none;padding:0;background:#111}
+.stil-magazin .film .ph img{filter:grayscale(1) contrast(1.15)}
+.stil-magazin .film .ph:nth-child(2) img{filter:none}
+.stil-magazin .FILM figure,.stil-magazin figure.FILM{position:relative}
+.stil-magazin figure.FILM::after{content:"J&S · 2023";position:absolute;left:50%;bottom:3%;transform:translateX(-50%) rotate(3deg);font:900 3.6cqw 'Anton','Impact',sans-serif;color:var(--mg-pink);letter-spacing:.1em;z-index:3}
+
+/* Jahreskarte */
+.stil-magazin .KARTE{display:block}
+.stil-magazin .KARTE .ph{height:100%;padding:1cqw}
+.stil-magazin .KARTE .ph img{object-fit:contain!important;background:#fff}
+
+/* Cover & Titelseite */
+.stil-magazin .cover{background-color:var(--mg-pink)!important;background-image:none!important}
+.stil-magazin .cover .pg{padding:6% 6% 7%}
+.stil-magazin .cover .frame{border:0;outline:1.2cqw solid #fff;outline-offset:-1.2cqw;box-shadow:1.6cqw 1.6cqw 0 #111;max-height:62%}
+.stil-magazin .cover h1{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:#fff;color:#fff;animation:none;font:900 15cqw/.86 'Anton','Impact','Arial Narrow Bold',sans-serif;text-transform:uppercase}
+.stil-magazin .cover .sub{display:inline-block;background:#111;color:#fff;padding:.8cqw 2cqw;text-transform:uppercase;letter-spacing:.08em;font-size:4cqw}
+.stil-magazin .cover .yr{color:#111;font-weight:900}
+.stil-magazin .ttl{background-color:#111!important;background-image:none!important}
+.stil-magazin .ttl blockquote{font:900 8.4cqw/1.08 'Anton','Impact','Arial Narrow Bold',sans-serif;color:#fff;text-transform:uppercase}
+.stil-magazin .ttl blockquote span:nth-child(3n+1){color:var(--mg-pink)}
+.stil-magazin .ttl p{color:#fff}
+.stil-magazin .ttl .spark{color:var(--mg-pink);text-shadow:none}
+.stil-magazin .no{font-weight:900}
+
+/* Text-Box fliegt aus, damit das Foto frei ist (wie 2022) */
+.stil-magazin .HERO .over{transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .8s}
+.stil-magazin .HERO .over.weg{transform:translate(-120%,0) rotate(-8deg)!important;opacity:0;pointer-events:none}
+.stil-magazin .brief{position:absolute;z-index:8;right:4%;bottom:3%;width:10cqw;height:10cqw;border:0;border-radius:50%;background:var(--mg-pink);color:#fff;font:900 4.4cqw 'Anton','Impact',sans-serif;
+  box-shadow:.6cqw .6cqw 0 #111;cursor:pointer;opacity:0;transition:opacity .5s .6s;pointer-events:none}
+.stil-magazin .HERO .over.weg ~ .brief{opacity:1;pointer-events:auto}
