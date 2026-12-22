@@ -81,3 +81,12 @@
 .stil-postkarte .ttl .spark{color:var(--pk-rot);text-shadow:none}
 .stil-postkarte .tw,.stil-postkarte .st{display:none}
 .stil-postkarte .page.glitter .ph{background:#fff}
+
+/* Postkarte klein oben links (Seitenoption o:'tl') */
+.stil-postkarte .HERO .over.tl{top:4%;bottom:auto;left:4%;right:auto;width:64%;padding:3cqw 13cqw 3.2cqw 4cqw;transform:rotate(-2deg);
+  background-image:linear-gradient(90deg,transparent calc(100% - 11cqw),#c9bba0 calc(100% - 11cqw) calc(100% - 10.8cqw),transparent calc(100% - 10.8cqw))!important}
+.stil-postkarte .HERO .over.tl::after{width:7cqw;right:2cqw}
+.stil-postkarte .HERO .over.tl h3{font-size:7cqw}
+.stil-postkarte .HERO .over.tl p{font-size:2.3cqw}
+.stil-postkarte .HERO .over.tl .cap{font-size:4.6cqw}
+.stil-postkarte .page.HERO:has(.over.tl) .marke{top:auto;bottom:6%}

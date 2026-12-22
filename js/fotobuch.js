@@ -82,7 +82,7 @@ function build(b, P) {
   P.forEach((p, k) => {
     const bg = p.b === 'glitzer' ? 'glitter' : p.b, odd = k % 2 ? '' : ' odd', no = `<span class="no">${k + 1}</span>`;
     if (p.l === 'HERO') {
-      const over = p.t ? `<div class="over"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
+      const over = p.t ? `<div class="over${p.o ? ' ' + p.o : ''}"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
       html.push(`<div class="page HERO anim ${bg}${odd}">${DEKO(6, k)}${p.t ? MARKE(k) : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${no}</div></div>`); return;
     }
