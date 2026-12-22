@@ -38,10 +38,13 @@
     const p = (async () => {
       const key = 'https://medien.regal/' + path;
       let cache = null;
-      try { cache = await caches.open(CACHE); const hit = await cache.match(key); if (hit) return URL.createObjectURL(await hit.blob()); } catch {}
+      const frisch = /\.json$/.test(path);
+      try { cache = await caches.open(CACHE); const hit = await cache.match(key); if (hit && !(frisch && navigator.onLine)) return URL.createObjectURL(await hit.blob()); } catch {}
       if (!ready()) throw new Error('kein Token');
       const c = cfg();
-      const r = await gh(`/repos/${c.owner}/${c.repo}/contents/${enc(path)}?ref=${encodeURIComponent(c.branch)}`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+      let r;
+      try { r = await gh(`/repos/${c.owner}/${c.repo}/contents/${enc(path)}?ref=${encodeURIComponent(c.branch)}`, { headers: { Accept: 'application/vnd.github.raw+json' } }); }
+      catch (e) { const hit = cache && await cache.match(key).catch(() => null); if (hit) return URL.createObjectURL(await hit.blob()); throw e; }
       const b = await r.blob();
       try { if (cache) await cache.put(key, new Response(b, { headers: { 'Content-Type': b.type || 'application/octet-stream' } })); } catch {}
       return URL.createObjectURL(b);

@@ -90,3 +90,13 @@
 .stil-postkarte .HERO .over.tl p{font-size:2.3cqw}
 .stil-postkarte .HERO .over.tl .cap{font-size:4.6cqw}
 .stil-postkarte .page.HERO:has(.over.tl) .marke{top:auto;bottom:6%}
+
+/* Postkarte fliegt ein und wieder aus, damit das Foto frei ist */
+.stil-postkarte .HERO .over{transition:transform .9s cubic-bezier(.5,-.3,.6,1),opacity .9s}
+.stil-postkarte .HERO .over.weg{transform:translate(-115%,-25%) rotate(-18deg)!important;opacity:0;pointer-events:none}
+.stil-postkarte .page.in.HERO .over:not(.weg){animation:einflug .9s .3s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes einflug{from{opacity:0;transform:translate(115%,25%) rotate(14deg)}}
+.stil-postkarte .brief{position:absolute;z-index:8;right:4%;bottom:3%;width:10cqw;height:10cqw;border:0;border-radius:50%;background:#fffdf6;color:var(--pk-rot);font-size:5.4cqw;line-height:1;
+  box-shadow:0 .8cqw 1.8cqw #21405a55;cursor:pointer;opacity:0;transition:opacity .5s .6s;pointer-events:none}
+.stil-postkarte .HERO .over.weg ~ .brief{opacity:1;pointer-events:auto;animation:wackel 2.4s 1.2s ease-in-out infinite}
+@keyframes wackel{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}

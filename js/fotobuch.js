@@ -84,7 +84,7 @@ function build(b, P) {
     if (p.l === 'HERO') {
       const over = p.t ? `<div class="over${p.o ? ' ' + p.o : ''}"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
-      html.push(`<div class="page HERO anim ${bg}${odd}">${DEKO(6, k)}${p.t ? MARKE(k) : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${no}</div></div>`); return;
+      html.push(`<div class="page HERO anim ${bg}${odd}">${DEKO(6, k)}${p.t ? MARKE(k) : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : ''}${no}</div></div>`); return;
     }
     const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
     const fig = p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
@@ -139,6 +139,10 @@ function refresh() {
   el.querySelectorAll('.page').forEach(pg => {
     const vis = pg.style.display !== 'none' && pg.offsetParent !== null && getComputedStyle(pg).visibility !== 'hidden';
     pg.classList.toggle('in', vis); if (vis) fitAll(pg);
+    if (pg.classList.contains('HERO') && $('#book').classList.contains('stil-postkarte')) {
+      const ov = pg.querySelector('.over');
+      if (ov) { if (vis) { if (!pg._kv) { clearTimeout(pg._kt); ov.classList.remove('weg'); pg._kt = setTimeout(() => ov.classList.add('weg'), 5200); } } else { clearTimeout(pg._kt); ov.classList.remove('weg'); } pg._kv = vis; }
+    }
     pg.querySelectorAll('video').forEach(v => { if (vis) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
   });
   $('#cnt').textContent = `${pf.getCurrentPageIndex() + 1} / ${pf.getPageCount()}`;
@@ -206,6 +210,8 @@ $('#toCovers').addEventListener('click', () => { show('shelf'); hydrate($('#boar
 $('#toSpines').addEventListener('click', () => show('spines'));
 $('#board').addEventListener('click', e => { const b = e.target.closest('.bk[data-id]'); if (b) { from = 'shelf'; open(b.dataset.id); setMusic(true); } });
 $('#back').addEventListener('click', close);
+$('#stage').addEventListener('click', e => { const b = e.target.closest('.brief'); if (!b) return; e.stopPropagation(); e.preventDefault(); const pg = b.closest('.page'); const ov = pg.querySelector('.over'); clearTimeout(pg._kt); ov.classList.toggle('weg'); if (!ov.classList.contains('weg')) pg._kt = setTimeout(() => ov.classList.add('weg'), 5200); }, true);
+['pointerdown', 'mousedown', 'touchstart'].forEach(t => $('#stage').addEventListener(t, e => { if (e.target.closest('.brief')) e.stopPropagation(); }, true));
 $('#prev').addEventListener('click', () => pf && pf.flipPrev());
 $('#next').addEventListener('click', () => pf && pf.flipNext());
 $('#mbtn').addEventListener('click', () => { const on = song.paused; setMusic(on); if (on) ytHint(); });
