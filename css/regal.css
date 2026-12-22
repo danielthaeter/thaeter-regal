@@ -110,9 +110,12 @@ button:focus-visible{outline:3px solid var(--beere);outline-offset:2px}
 .film .ph{padding:0;border-radius:2px;background:#000}
 /* Mosaik */
 .MOS .ph{position:absolute}
-.MOS .ph:nth-child(1){inset:0 0 16% 0;transform:rotate(-1deg)}
-.MOS .ph:nth-child(2){width:44%;aspect-ratio:1;left:-2%;bottom:0;transform:rotate(-8deg);z-index:2;padding:1.6cqw}
-.MOS .ph:nth-child(3){width:44%;aspect-ratio:1;right:-2%;bottom:3%;transform:rotate(7deg);z-index:2;padding:1.6cqw}
+.MOS .ph:nth-child(1){inset:0 0 30% 0;transform:rotate(-1deg)}
+.MOS .ph:nth-child(n+2){width:31%;aspect-ratio:1;bottom:0;z-index:2;padding:1.4cqw}
+.MOS .ph:nth-child(2){left:-1%;transform:rotate(-6deg)}
+.MOS .ph:nth-child(3){left:34.5%;bottom:2%;transform:rotate(3deg)}
+.MOS .ph:nth-child(4){right:-1%;transform:rotate(-3deg)}
+.MOS .ph:nth-child(3):last-child{left:auto;right:-1%;transform:rotate(6deg)}
 /* Video */
 .VID .ph:nth-child(1){position:absolute;inset:0 0 22% 0;background:#2b1d2e;padding:2.6cqw}
 .VID .ph:nth-child(2){position:absolute;width:42%;aspect-ratio:1;right:2%;bottom:0;transform:rotate(6deg);z-index:2;padding:1.6cqw}
