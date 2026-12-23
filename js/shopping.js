@@ -146,13 +146,16 @@ async function siriImport() {
   for (const i of list) {
     const f = {}; (i.body || '').split(/\r?\n/).forEach(l => { const m = l.match(/^\s*([A-Za-zäöüÄÖÜ ]+)\s*:\s*(.*)$/); if (m) f[m[1].trim().toLowerCase()] = m[2].trim(); });
     const namen = String(f.produkt || f.was || f.text || i.title.replace(/^einkauf\s*[:\-–]?\s*/i, '')).split(/\s*(?:,|\bund\b)\s*/i).map(s => s.trim()).filter(Boolean);
-    const m = parseInt(f.menge, 10) || 1, wer = PERSONEN.find(p => new RegExp(p, 'i').test(f.person || f.wer || '')) || personAus(f.person || f.wer);
-    namen.forEach(n => ops.push({ t: 'add', it: neuesItem(n, m, wer, f.notiz || '', /ja|dringend|!/i.test(f.dringend || '')) }));
+    const m = parseInt(f.menge, 10) || 1, wer = PERSONEN.find(p => new RegExp(p, 'i').test(f.person || f.wer || '')) || personAus(f.person || f.wer) || '';
+    const ZW = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10 };
+    namen.forEach(n => { let mm = m; const z = n.match(/^(\d+|[a-zäöü]+)\s*(?:x|×|mal|stück|packungen?|flaschen?)?\s+(.+)$/i);
+      if (z && (/^\d+$/.test(z[1]) || ZW[z[1].toLowerCase()])) { mm = /^\d+$/.test(z[1]) ? +z[1] : ZW[z[1].toLowerCase()]; n = z[2]; }
+      ops.push({ t: 'add', it: neuesItem(n, Math.min(99, Math.max(1, mm)), wer, f.notiz || '', /ja|dringend|!/i.test(f.dringend || '')) }); });
     Store.closeIssue(i.number, 'In die Einkaufsliste übernommen ✓').catch(() => {});
   }
   if (ops.length) { ops.forEach(op => anwenden(doc, op)); const o = ls.get(LS_OFFEN, []); o.push(...ops); ls.set(LS_OFFEN, o); await offeneSenden('Einkauf: per Siri ergänzt'); }
 }
-function personAus(s) { s = String(s || '').toLowerCase(); if (/mama/.test(s)) return 'Steffi'; if (/papa/.test(s)) return 'Daniel'; return ''; }
+function personAus(s) { s = String(s || '').toLowerCase(); if (/mama|mami/.test(s)) return 'Steffi'; if (/papa|papi/.test(s)) return 'Daniel'; return ''; }
 function neuesItem(n, m = 1, wer = ich(), notiz = '', dringend = false) {
   const p = findeProdukt(n);
   return { id: uid(), pid: p ? p.id : '', n: p ? p.n : n.charAt(0).toUpperCase() + n.slice(1), k: p ? p.k : 'sonst', m, von: wer ? [wer] : [], notiz, dringend, t: new Date().toISOString() };
