@@ -114,9 +114,9 @@ function datumAus(s) {
 }
 function personAus(s) {
   s = String(s || '').toLowerCase();
-  if (/mama|steffi|stefanie/.test(s)) return 'Steffi';
-  if (/papa|daniel/.test(s)) return 'Daniel';
-  if (/julia/.test(s) && /sophia/.test(s)) return 'J&S';
+  if (/mama|mami|steffi|stefanie|stephanie/.test(s)) return 'Steffi';
+  if (/papa|papi|daniel/.test(s)) return 'Daniel';
+  if ((/julia/.test(s) && /sophia/.test(s)) || /beide|mädels|maedels|mädchen|kinder|zwillinge|töchter/.test(s)) return 'J&S';
   if (/julia/.test(s)) return 'Julia';
   if (/sophia/.test(s)) return 'Sophia';
   return 'Alle';
