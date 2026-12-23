@@ -144,3 +144,21 @@
 #planer .kradio .radio-lbl{font:inherit!important}
 
 .dlg label.wand{display:flex;gap:10px;align-items:flex-start;font-weight:600;line-height:1.35;margin-bottom:10px}.dlg label.wand input{width:22px;height:22px;flex:none;margin-top:1px}
+
+/* Uhr + Wetter: nur iPad/Computer im Querformat, Startseite und Kalender */
+#tmUhr,#tmWetter{display:none;position:fixed;top:max(26px,env(safe-area-inset-top));z-index:40;pointer-events:none;color:#7a2d55;font-family:Nunito,sans-serif}
+@media (min-width:900px) and (orientation:landscape){
+  body[data-view=spines] #tmUhr,body[data-view=planer] #tmUhr,body[data-view=spines] #tmWetter,body[data-view=planer] #tmWetter{display:flex}
+}
+#tmUhr{right:max(96px,calc(env(safe-area-inset-right) + 96px));flex-direction:column;align-items:flex-end;line-height:1}
+body[data-view=planer] #tmUhr{right:max(40px,env(safe-area-inset-right))}
+#tmUhr b{font:900 58px/1 Nunito,sans-serif;color:#b8728f;letter-spacing:.01em}
+#tmUhr b i{font-style:normal;animation:tmblink 2s steps(1) infinite}
+@keyframes tmblink{50%{opacity:.25}}
+#tmUhr span{font:400 26px/1.1 Yellowtail,cursive;color:#4a1430;margin-top:2px}
+#tmWetter{left:max(40px,env(safe-area-inset-left));align-items:center;gap:12px}
+#tmWetter em{font-style:normal;font-size:50px;line-height:1}
+#tmWetter div{display:flex;flex-direction:column;line-height:1.05}
+#tmWetter b{font:900 44px/1 Nunito,sans-serif;color:#b8728f}
+#tmWetter span{font:400 22px/1.15 Yellowtail,cursive;color:#4a1430}
+#tmWetter small{font:700 14px Nunito,sans-serif;opacity:.75;margin-top:2px}
