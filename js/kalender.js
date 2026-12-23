@@ -426,6 +426,25 @@ function init() {
   badge(); setInterval(badge, 60000);
 }
 
-window.Kalender = { open: oeffnen, neu: () => { oeffnen(); const t = iso(heute()); setTimeout(() => dialog(null, { person: 'Alle', datum: t.startsWith(String(JAHR)) ? t : `${JAHR}-${pad(monat)}-01` }), 350); }, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
+/* Wandmodus: Bildschirm anlassen, nach 2 Min. ohne Bedienung zurück zu „Heute“, um Mitternacht neuer Tag */
+let wandLock = null, wandIdle = 0, wandTag = iso(heute());
+async function wand() {
+  const an = localStorage.getItem('regal.wand') === '1' && document.body.dataset.view === 'planer' && !document.hidden;
+  try {
+    if (an && !wandLock && navigator.wakeLock) { wandLock = await navigator.wakeLock.request('screen'); wandLock.addEventListener('release', () => { wandLock = null; }); }
+    else if (!an && wandLock && !(window.Shopping && document.body.dataset.view === 'shopping')) { await wandLock.release(); wandLock = null; }
+  } catch { wandLock = null; }
+}
+function wandRuhe() {
+  clearTimeout(wandIdle);
+  if (localStorage.getItem('regal.wand') !== '1') return;
+  wandIdle = setTimeout(() => { if (document.body.dataset.view === 'planer' && $('#kDlg').hidden) { fokusZu(); if (monat !== startMonat()) { monat = startMonat(); render(); bilder(); } zuHeute(true); } }, 120000);
+}
+['pointerdown', 'keydown', 'scroll'].forEach(t => document.addEventListener(t, wandRuhe, { passive: true, capture: true }));
+document.addEventListener('visibilitychange', wand);
+new MutationObserver(() => { wand(); wandRuhe(); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+setInterval(() => { const t = iso(heute()); if (t !== wandTag) { wandTag = t; if (document.body.dataset.view === 'planer') { monat = startMonat(); render(); bilder(); zuHeute(); } } }, 60000);
+
+window.Kalender = { wand, open: oeffnen, neu: () => { oeffnen(); const t = iso(heute()); setTimeout(() => dialog(null, { person: 'Alle', datum: t.startsWith(String(JAHR)) ? t : `${JAHR}-${pad(monat)}-01` }), 350); }, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
 init();
 })();

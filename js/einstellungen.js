@@ -22,6 +22,7 @@ function open(hinweis) {
       <div class="drei">${res.map((r, i) => `<label class="kat" style="--k:${['#E0E7FF', '#ECFCCB', '#FDF2C4'][i]}"><input name="r${i}" value="${esc(r)}" maxlength="20"></label>`).join('')}</div>
     </fieldset>
     <fieldset><legend>Gerät</legend>
+      <label class="wand"><input type="checkbox" name="wand"${localStorage.getItem('regal.wand') === '1' ? ' checked' : ''}> <b>Wandmodus</b> – Bildschirm bleibt an, solange der Kalender offen ist (ideal für das iPad an der Wand)</label>
       <div class="zeile"><button type="button" class="cache">Fotos neu laden</button><button type="button" class="weg">Zugang von diesem Gerät entfernen</button></div>
     </fieldset>
     <div class="knoepfe"><span></span><button type="button" class="abbr">Schließen</button><button type="submit" class="ok">Speichern</button></div>
@@ -30,6 +31,7 @@ function open(hinweis) {
   const f = m.querySelector('form'), erg = f.querySelector('.erg');
   const werte = () => { const v = Object.fromEntries(new FormData(f)); const o = { owner: v.owner.trim().toLowerCase(), repo: v.repo.trim().toLowerCase() }; const tk = putzen(v.token); if (tk) o.token = tk; return o; };
   f.querySelector('.abbr').onclick = () => { m.hidden = true; };
+  f.wand.onchange = () => { localStorage.setItem('regal.wand', f.wand.checked ? '1' : '0'); window.Kalender && Kalender.wand && Kalender.wand(); };
   f.querySelector('.test').onclick = async () => {
     Store.save(werte()); erg.textContent = 'prüfe …';
     try { const t = await Store.test(); erg.textContent = `✓ ${t.name}${t.privat ? ' (privat)' : ' – Achtung: öffentlich!'}${t.schreiben ? ', Schreiben erlaubt' : ', nur Lesen'}`; erg.dataset.art = t.privat && t.schreiben ? 'ok' : 'warn'; }

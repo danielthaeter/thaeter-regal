@@ -142,3 +142,5 @@
 
 /* Radio-Pille im Kalender: gleiche Schrift wie „zurück“ */
 #planer .kradio .radio-lbl{font:inherit!important}
+
+.dlg label.wand{display:flex;gap:10px;align-items:flex-start;font-weight:600;line-height:1.35;margin-bottom:10px}.dlg label.wand input{width:22px;height:22px;flex:none;margin-top:1px}
