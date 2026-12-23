@@ -159,3 +159,10 @@
   .k-tab .dat .fn{font-size:9px}
   .dlg .zwei{grid-template-columns:1fr}
 }
+/* iPhone: die ganze Seite scrollt (Fotos, Filter und Tage gemeinsam) – so passen mehr Tage auf den Bildschirm */
+@media (max-width:600px){
+  #planer{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+  #planer .k-haupt{display:block}
+  #planer .k-scroll{overflow-x:auto;overflow-y:hidden;flex:none;min-height:0}
+  #planer .k-tab td{--zh:38px}
+}

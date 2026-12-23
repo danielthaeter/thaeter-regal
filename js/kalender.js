@@ -234,13 +234,16 @@ function heuteLeiste() {
     <span class="hm">Nächste Abfuhr: ${esc(muell)}</span></div>`;
 }
 
+/* iPhone: die ganze Seite (#planer) scrollt, sonst nur die Tabelle */
+const ganzeSeite = () => matchMedia('(max-width:600px)').matches;
+const scroller = () => ganzeSeite() ? $('#planer') : $('#kScroll');
 function zuHeute(sanft) {
-  const t = iso(heute()); const tr = $(`#kTab tr[data-tag="${t}"]`); const box = $('#kScroll');
+  const t = iso(heute()); const tr = $(`#kTab tr[data-tag="${t}"]`); const box = scroller();
   if (!tr || !box) { box && (box.scrollTop = 0); return; }
-  const top = tr.offsetTop - box.clientHeight / 2 + tr.offsetHeight / 2;
+  const top = tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + tr.offsetHeight / 2;
   box.scrollTo({ top: Math.max(0, top), behavior: sanft ? 'smooth' : 'auto' });
 }
-function gehe(m, sanft) { monat = Math.min(12, Math.max(1, m)); render(); bilder(); if (monat === startMonat()) zuHeute(sanft); else $('#kScroll').scrollTop = 0; }
+function gehe(m, sanft) { monat = Math.min(12, Math.max(1, m)); render(); bilder(); if (monat === startMonat()) zuHeute(sanft); else { $('#kScroll').scrollTop = 0; if (ganzeSeite()) $('#planer').scrollTop = 0; } }
 
 /* ---------- Fokus-Karte & Bearbeiten ---------- */
 function findE(id) { return doc.termine.find(e => e.id === id); }
@@ -380,7 +383,7 @@ function init() {
     lp = setTimeout(() => { lpFired = true; const x = findE(b.dataset.id); if (x) dialog(x); }, 550);
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => tab.addEventListener(t, () => clearTimeout(lp)));
-  $('#kScroll').addEventListener('scroll', () => { clearTimeout(lp); if (!$('#kFokus').hidden) fokusZu(); }, { passive: true });
+  ['#kScroll', '#planer'].forEach(q => $(q).addEventListener('scroll', () => { clearTimeout(lp); if (!$('#kFokus').hidden) fokusZu(); }, { passive: true }));
   tab.addEventListener('click', e => {
     const plus = e.target.closest('[data-neu]'); if (plus) { const t = iso(heute()); dialog(null, { person: plus.dataset.neu, datum: t.startsWith(String(JAHR)) && +t.slice(5, 7) === monat ? t : `${JAHR}-${pad(monat)}-01` }); return; }
     const b = e.target.closest('.ev'); if (b) { if (lpFired) return; fokus(b); return; }
@@ -413,7 +416,7 @@ function init() {
   /* alle 3 Minuten nachladen, wenn nichts offen ist */
   setInterval(async () => {
     if (!Store.ready() || !$('#kDlg').hidden || document.hidden) return;
-    const box = $('#kScroll'), top = box ? box.scrollTop : 0;
+    const box = scroller(), top = box ? box.scrollTop : 0;
     await laden(true); render(); badge(); if (box) box.scrollTop = top;
   }, 180000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Store.ready()) laden(true).then(() => { render(); badge(); }); });
