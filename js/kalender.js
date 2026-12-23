@@ -237,6 +237,8 @@ function heuteLeiste() {
 /* iPhone: die ganze Seite (#planer) scrollt, sonst nur die Tabelle */
 const ganzeSeite = () => matchMedia('(max-width:600px)').matches;
 const scroller = () => ganzeSeite() ? $('#planer') : $('#kScroll');
+const khMessen = () => { const h = $('#kHeute'); if (h) $('#planer').style.setProperty('--kh', h.offsetHeight + 'px'); };
+if (window.ResizeObserver) new ResizeObserver(khMessen).observe(document.getElementById('kHeute'));
 function zuHeute(sanft) {
   const t = iso(heute()); const tr = $(`#kTab tr[data-tag="${t}"]`); const box = scroller();
   if (!tr || !box) { box && (box.scrollTop = 0); return; }

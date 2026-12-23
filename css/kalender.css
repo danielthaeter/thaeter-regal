@@ -161,7 +161,16 @@
 }
 /* iPhone: die ganze Seite scrollt (Fotos, Filter und Tage gemeinsam) – so passen mehr Tage auf den Bildschirm */
 @media (max-width:600px){
-  #planer{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+  #planer{display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+  #planer>*,#planer .k-kopf>*{flex:none}
+  /* Logo, Heute-Zeile und Knopfreihe bleiben immer sichtbar */
+  #planer .k-kopf{display:contents}
+  #planer .k-heute{order:0;position:sticky;top:0;z-index:20;background:#f8e9f2!important}
+  #planer .k-akt{order:1;position:sticky;top:var(--kh,110px);z-index:20;background:#f8e9f2;margin:0!important;padding:4px 10px 8px;box-shadow:0 8px 10px -8px #6b2a5533}
+  #planer .k-nav{order:2;padding:6px 10px 2px}
+  #planer #kBack{display:none}
+  #planer #kFotos{order:3}
+  #planer .k-haupt{order:4}
   #planer .k-haupt{display:block}
   #planer .k-scroll{overflow-x:auto;overflow-y:hidden;flex:none;min-height:0}
   #planer .k-tab td{--zh:38px}

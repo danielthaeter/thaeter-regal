@@ -139,3 +139,6 @@
 #ytmini .ytk a,#ytmini .ytk button{color:#fff;background:#ffffff22;border:0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;text-decoration:none;font-size:14px;cursor:pointer}
 #ytmini iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 @media (max-width:700px){#ytmini{width:min(260px,calc(100vw - 24px))}}
+
+/* Radio-Pille im Kalender: gleiche Schrift wie „zurück“ */
+#planer .kradio .radio-lbl{font:inherit!important}
