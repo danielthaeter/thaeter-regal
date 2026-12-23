@@ -127,3 +127,16 @@
   .sh-tabs button{font-size:14px}
   .sh-st button{width:34px}
 }
+
+.sh-laeden{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+/* iPhone-Startseite: + Termin / + Einkauf links, Radio rechts neben THAETER shopping */
+@media (max-width:700px),(orientation:portrait) and (max-width:900px){
+  .kork{align-items:stretch}
+  .kork .pol,#toLess,#toKal{order:1}
+  .kork-kn{display:contents}
+  .kn-zwei{order:2;width:28%;flex-direction:column;justify-content:center;gap:6px}
+  .kn-zwei .knopf{flex:none;min-height:40px;font-size:13px}
+  #toShop{order:3;width:30%;align-self:center}
+  .kork-kn .radio{order:4;width:28%;flex:none;align-self:center;min-height:52px}
+  .kork-kn .radio .rl{font:800 13px/1.15 Nunito,sans-serif}
+}

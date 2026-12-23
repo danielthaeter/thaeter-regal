@@ -18,7 +18,8 @@ const katOf = k => KAT.find(x => x.k === k) || KAT[KAT.length - 1];
 const LAEDEN = [
   { id: 'rewe', n: 'REWE', o: 'Holm-Seppensen', c: '#cc071e', start: ['og', 'brot', 'fleisch', 'milch', 'vorrat', 'frueh', 'drog', 'emmy', 'getr', 'tk', 'sonst'] },
   { id: 'lidl', n: 'LIDL', o: 'Seppensen', c: '#0050aa', start: ['brot', 'og', 'milch', 'fleisch', 'vorrat', 'frueh', 'drog', 'emmy', 'getr', 'tk', 'sonst'] },
-  { id: 'aldi', n: 'ALDI', o: '', c: '#00205b', start: ['og', 'brot', 'vorrat', 'frueh', 'milch', 'fleisch', 'drog', 'emmy', 'getr', 'tk', 'sonst'] }
+  { id: 'aldi', n: 'ALDI', o: 'Seppensen', c: '#00205b', start: ['og', 'brot', 'vorrat', 'frueh', 'milch', 'fleisch', 'drog', 'emmy', 'getr', 'tk', 'sonst'] },
+  { id: 'andere', n: 'Andere', o: 'woanders einkaufen', c: '#6b7f76', lernt: false, start: ['og', 'brot', 'milch', 'fleisch', 'vorrat', 'frueh', 'drog', 'emmy', 'getr', 'tk', 'sonst'] }
 ];
 const ladenOf = id => LAEDEN.find(l => l.id === id) || LAEDEN[0];
 const GRUND = {
@@ -74,6 +75,7 @@ function anwenden(d, op) {
     d.verlauf = d.verlauf.slice(0, 200);
     gek.forEach((x, i) => {
       const key = x.pid || slug(x.n); d.haeufig[key] = (d.haeufig[key] || 0) + 1;
+      if (ladenOf(s.laden).lernt === false) return;
       const r = gek.length > 1 ? i / (gek.length - 1) : .5, L = d.lauf[s.laden] = d.lauf[s.laden] || {};
       L[key] = L[key] == null ? r : L[key] * .6 + r * .4;
       const kk = '#' + x.k; L[kk] = L[kk] == null ? r : L[kk] * .7 + r * .3;
@@ -158,7 +160,7 @@ function neuesItem(n, m = 1, wer = ich(), notiz = '', dringend = false) {
 
 /* ---------- Sortierung nach Laufweg ---------- */
 function score(x, laden) {
-  const L = (doc.lauf || {})[laden] || {}, key = x.pid || slug(x.n), st = ladenOf(laden).start;
+  const L = ladenOf(laden).lernt === false ? {} : (doc.lauf || {})[laden] || {}, key = x.pid || slug(x.n), st = ladenOf(laden).start;
   const kpos = (st.indexOf(x.k) + .5) / st.length;
   if (L[key] != null) return L[key];
   if (L['#' + x.k] != null) return L['#' + x.k];
@@ -221,7 +223,7 @@ function einkaufHTML() {
   const sid = meineSid();
   if (!sid) return `<h2 class="sh-h">Wo kaufst du ein?</h2>
     <div class="sh-laeden">${LAEDEN.map(l => `<button class="sh-laden" data-start="${l.id}" style="--c:${l.c}"><b>${l.n}</b><span>${esc(l.o)}</span></button>`).join('')}</div>
-    <p class="sh-leer">${(doc.offen || []).filter(x => !x.w).length} Produkte stehen auf der Liste. Die Reihenfolge lernt die App bei jedem Einkauf dazu.</p>`;
+    <p class="sh-leer">${(doc.offen || []).filter(x => !x.w).length} Produkte stehen auf der Liste. Bei REWE, LIDL und ALDI lernt die App die Reihenfolge bei jedem Einkauf dazu.</p>`;
   const s = doc.laufend[sid], L = ladenOf(s.laden);
   const offen = sortiert((doc.offen || []).filter(x => !x.w), s.laden);
   const meinW = (doc.offen || []).filter(x => x.w && x.w.s === sid).sort((a, b) => (b.w.t || '').localeCompare(a.w.t || ''));
