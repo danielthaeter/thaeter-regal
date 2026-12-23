@@ -147,13 +147,29 @@ async function siriImport() {
     const f = {}; (i.body || '').split(/\r?\n/).forEach(l => { const m = l.match(/^\s*([A-Za-zäöüÄÖÜ ]+)\s*:\s*(.*)$/); if (m) f[m[1].trim().toLowerCase()] = m[2].trim(); });
     const namen = String(f.produkt || f.was || f.text || i.title.replace(/^einkauf\s*[:\-–]?\s*/i, '')).split(/\s*(?:,|\bund\b)\s*/i).map(s => s.trim()).filter(Boolean);
     const m = parseInt(f.menge, 10) || 1, wer = PERSONEN.find(p => new RegExp(p, 'i').test(f.person || f.wer || '')) || personAus(f.person || f.wer) || '';
-    const ZW = { ein: 1, eine: 1, einen: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10 };
-    namen.forEach(n => { let mm = m; const z = n.match(/^(\d+|[a-zäöü]+)\s*(?:x|×|mal|stück|packungen?|flaschen?)?\s+(.+)$/i);
-      if (z && (/^\d+$/.test(z[1]) || ZW[z[1].toLowerCase()])) { mm = /^\d+$/.test(z[1]) ? +z[1] : ZW[z[1].toLowerCase()]; n = z[2]; }
-      ops.push({ t: 'add', it: neuesItem(n, Math.min(99, Math.max(1, mm)), wer, f.notiz || '', /ja|dringend|!/i.test(f.dringend || '')) }); });
+    zerlegen(namen.join(', ')).flatMap(([n, mm]) => { const ws = n.split(/\s+/); return !findeProdukt(n) && ws.length > 1 && ws.every(w => findeProdukt(w)) ? ws.map(w => [w, mm]) : [[n, mm]]; }).forEach(([n, mm]) => ops.push({ t: 'add', it: neuesItem(n, Math.min(99, Math.max(1, mm || m)), wer, f.notiz || '', /ja|dringend|!/i.test(f.dringend || '')) }));
     Store.closeIssue(i.number, 'In die Einkaufsliste übernommen ✓').catch(() => {});
   }
   if (ops.length) { ops.forEach(op => anwenden(doc, op)); const o = ls.get(LS_OFFEN, []); o.push(...ops); ls.set(LS_OFFEN, o); await offeneSenden('Einkauf: per Siri ergänzt'); }
+}
+/* „Einmal Milch zehn Eier“ / „2 Milch und Brot“ → [['Milch',1],['Eier',10],…] */
+const ZW = { ein: 1, eine: 1, einen: 1, einmal: 1, zwei: 2, zweimal: 2, drei: 3, dreimal: 3, vier: 4, viermal: 4, fünf: 5, fünfmal: 5, sechs: 6, sechsmal: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, zwölf: 12, zwanzig: 20 };
+const EINH = /^(x|×|mal|stück|stk|packung|packungen|pck|flasche|flaschen|dose|dosen|beutel|tüte|tüten|kiste|kisten|glas|gläser)$/i;
+function zerlegen(txt) {
+  const out = [];
+  String(txt).split(/\s*(?:,|;|\bund\b|\bsowie\b|\n)\s*/i).map(x => x.trim()).filter(Boolean).forEach(seg => {
+    let cur = null;
+    seg.split(/\s+/).forEach(w => {
+      const lw = w.toLowerCase().replace(/[.!?]$/, ''), d = lw.match(/^(\d+)(x|×)?$/);
+      const q = d ? +d[1] : ZW[lw];
+      if (q) { if (cur && cur[0].length) out.push(cur); cur = [[], q]; return; }
+      if (cur && !cur[0].length && EINH.test(lw)) return;
+      if (!cur) cur = [[], 0];
+      cur[0].push(w.replace(/[.!?]$/, ''));
+    });
+    if (cur && cur[0].length) out.push(cur);
+  });
+  return out.map(([w, q]) => [w.join(' '), q]);
 }
 function personAus(s) { s = String(s || '').toLowerCase(); if (/mama|mami/.test(s)) return 'Steffi'; if (/papa|papi/.test(s)) return 'Daniel'; return ''; }
 function neuesItem(n, m = 1, wer = ich(), notiz = '', dringend = false) {
