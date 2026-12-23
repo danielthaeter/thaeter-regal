@@ -121,3 +121,21 @@
   .k-akt .k-pillen.kopf .pille{padding:0 10px!important;font-size:14px}
   .k-akt button{width:42px}
 }
+
+/* Druck: Hinweis, wenn das Blatt erst gebaut werden musste */
+#kDruck.lädt{animation:drpuls 1s ease-in-out infinite}
+@keyframes drpuls{50%{opacity:.35}}
+#druckBereit{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:#3b234055}
+#druckBereit.show{display:flex}
+#druckBereit>div{background:#fff;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;align-items:stretch;box-shadow:0 10px 40px #0004;font:700 16px Nunito,sans-serif;color:#4a1430;text-align:center}
+#druckBereit .pille{justify-content:center}
+@media print{#druckBereit{display:none!important}}
+
+/* YouTube-Mini-Player im Album */
+#ytmini{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:60;width:min(340px,calc(100vw - 24px));background:#1e1424;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0006;display:none}
+#ytmini.show{display:block}
+#ytmini .ytk{display:flex;align-items:center;gap:10px;padding:6px 10px;color:#fff;font:700 13px Nunito,sans-serif}
+#ytmini .ytk span{flex:1}
+#ytmini .ytk a,#ytmini .ytk button{color:#fff;background:#ffffff22;border:0;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;text-decoration:none;font-size:14px;cursor:pointer}
+#ytmini iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+@media (max-width:700px){#ytmini{width:min(260px,calc(100vw - 24px))}}

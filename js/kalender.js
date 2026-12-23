@@ -221,6 +221,7 @@ function render() {
   $('#kTab').style.setProperty('--n', cols.length);
   $('#kTab').innerHTML = `<thead><tr><th class="ecke">Tag</th>${cols.map(p => `<th class="kopf c-${p}"><button class="plus" data-neu="${p}">+ Termin</button><span class="name">${p}</span></th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
   heuteLeiste();
+  druckVorbereiten();
 }
 
 function heuteLeiste() {
@@ -307,7 +308,24 @@ function dialog(e, vorgabe = {}) {
 }
 
 /* ---------- Druck ---------- */
-async function drucken() {
+/* iPhone/iPad drucken nur, wenn window.print() direkt beim Tippen kommt – deshalb das Blatt vorher fertig bauen */
+let druckKey = '', druckBau = null, druckTimer = 0;
+function druckVorbereiten() { clearTimeout(druckTimer); druckKey = ''; druckTimer = setTimeout(() => { druckBau = druckBauen(); }, 500); }
+function drucken() {
+  const key = JAHR + '-' + monat;
+  if (druckKey === key) { document.body.classList.add('druckt'); window.print(); return; }
+  const b = $('#kDruck'); b.classList.add('lädt');
+  clearTimeout(druckTimer); druckBauen().then(() => { b.classList.remove('lädt'); jetztDrucken(); });
+}
+function jetztDrucken() {
+  let d = $('#druckBereit');
+  if (!d) { d = document.createElement('div'); d.id = 'druckBereit'; d.innerHTML = '<div><b>🖨️ Druckblatt ist fertig</b><button class="pille" id="drJa">Jetzt drucken</button><button class="pille" id="drNein">Abbrechen</button></div>'; document.body.append(d);
+    d.querySelector('#drJa').onclick = () => { d.classList.remove('show'); document.body.classList.add('druckt'); window.print(); };
+    d.querySelector('#drNein').onclick = () => d.classList.remove('show'); }
+  d.classList.add('show');
+}
+async function druckBauen() {
+  const key = JAHR + '-' + monat;
   const tage = new Date(JAHR, monat, 0).getDate(); const m = pad(monat);
   const caps = (bilderText && bilderText[m]) || [];
   const urls = await Promise.all([1, 2, 3].map(i => Store.ready() ? Store.url(`kalender/${JAHR}-${m}-${i}.jpg`).catch(() => '') : ''));
@@ -322,8 +340,7 @@ async function drucken() {
     <div class="dr-rechts"><h1>${MON[monat - 1]} ${JAHR}</h1><table><thead><tr><th></th>${PERS.map(p => `<th>${p}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
     <p class="dr-leg">🟤 Bio · 🟢 Grün · 🟡 Gelb · 🔵 Papier · ⚫ Hausmüll &nbsp; <span class="sw we"></span> Wochenende <span class="sw ft"></span> Feiertag <span class="sw fe"></span> Schulferien</p></div></div>`;
   await Promise.all($$('#druck img').map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
-  document.body.classList.add('druckt');
-  setTimeout(() => { window.print(); }, 50);
+  if (key === JAHR + '-' + monat) druckKey = key;
 }
 addEventListener('afterprint', () => document.body.classList.remove('druckt'));
 

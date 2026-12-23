@@ -88,7 +88,7 @@ function build(b, P) {
   const words = b.slogan.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .12}s">${esc(w)}</span>`).join(' ');
   html.push(`<div class="page ttl${scrap ? '' : ' glitter'}">${DEKO(14, 2)}<div class="pg"><div class="spark">✦ ✦ ✦</div><blockquote${b.slogan.length > 120 ? ' style="font-size:5.6cqw"' : b.slogan.length > 90 ? ' style="font-size:6.6cqw"' : ''}>${words}</blockquote><p>Julia &amp; Sophia · ${esc(b.range)}</p><div class="spark">✦ ✦ ✦</div></div></div>`);
   const yt = id => `https://www.youtube.com/watch?v=${id}`;
-  html.push(`<div class="page snd lila anim"><div class="pg"><header><h3>Unser Soundtrack ${esc(b.id)}</h3><p>Mamas Lieblingssongs – antippen und laut aufdrehen! Die Buch-Musik macht dann Pause.</p></header><ul class="hits">${b.summer ? `<li class="sh glitter"><a href="${yt(b.summer[2])}" target="fotobuchmusik" rel="noopener" class="yt"><em>☀ Sommerhit ${esc(b.id)}</em><b>${esc(b.summer[1])}</b><span>${esc(b.summer[0])} · der offizielle Sommerhit des Jahres</span><i>▶</i></a></li>` : ''}<li class="all"><a href="https://www.youtube.com/watch_videos?video_ids=${[...(b.summer ? [b.summer[2]] : []), ...HITS.map(h => h[2])].join(',')}" target="fotobuchmusik" rel="noopener" class="yt"><b>▶ Alle Songs hintereinander abspielen</b><span>Öffnet YouTube – einmal auf Play tippen, dann läuft alles durch</span><i>♫</i></a></li>${HITS.map(h => `<li><a href="${yt(h[2])}" target="fotobuchmusik" rel="noopener" class="yt"><b>${esc(h[1])}</b><span>${esc(h[0])}</span><i>▶</i></a></li>`).join('')}</ul><p class="credit">Im Buch läuft lizenzfreie Musik von Pixabay: ${SONGS.map(x => esc(x.t) + ' (' + esc(x.a) + ')').join(' · ')}</p></div></div>`);
+  html.push(`<div class="page snd lila anim"><div class="pg"><header><h3>Unser Soundtrack ${esc(b.id)}</h3><p>Mamas Lieblingssongs – antippen und laut aufdrehen! Die Buch-Musik macht dann Pause.</p></header><ul class="hits">${b.summer ? `<li class="sh glitter"><a href="${yt(b.summer[2])}" target="fotobuchmusik" rel="noopener" class="yt"><em>☀ Sommerhit ${esc(b.id)}</em><b>${esc(b.summer[1])}</b><span>${esc(b.summer[0])} · der offizielle Sommerhit des Jahres</span><i>▶</i></a></li>` : ''}<li class="all"><a href="https://www.youtube.com/watch_videos?video_ids=${[...(b.summer ? [b.summer[2]] : []), ...HITS.map(h => h[2])].join(',')}" target="fotobuchmusik" rel="noopener" class="yt"><b>▶ Alle Songs hintereinander abspielen</b><span>Spielt unten im Mini-Player – einmal auf Play tippen, dann läuft alles durch, auch beim Blättern</span><i>♫</i></a></li>${HITS.map(h => `<li><a href="${yt(h[2])}" target="fotobuchmusik" rel="noopener" class="yt"><b>${esc(h[1])}</b><span>${esc(h[0])}</span><i>▶</i></a></li>`).join('')}</ul><p class="credit">Im Buch läuft lizenzfreie Musik von Pixabay: ${SONGS.map(x => esc(x.t) + ' (' + esc(x.a) + ')').join(' · ')}</p></div></div>`);
   P.forEach((p, k) => {
     const bg = p.b === 'glitzer' ? 'glitter' : p.b, odd = k % 2 ? '' : ' odd', no = `<span class="no">${k + 1}</span>`;
     if (p.l === 'HERO') {
@@ -185,7 +185,7 @@ async function open(id, startAt) { curId = id;
 }
 let from = 'spines';
 let curId = null;
-function close() { if (pf) { pf.destroy(); pf = null; } show('shelf'); hydrate($('#board')); const id = curId; requestAnimationFrame(() => { cfGo(id || BOOKS[BOOKS.length - 2].id, false); cfFlow(); }); setMusic(false); history.replaceState(null, '', location.pathname + location.search); }
+function close() { miniZu(); if (pf) { pf.destroy(); pf = null; } show('shelf'); hydrate($('#board')); const id = curId; requestAnimationFrame(() => { cfGo(id || BOOKS[BOOKS.length - 2].id, false); cfFlow(); }); setMusic(false); history.replaceState(null, '', location.pathname + location.search); }
 
 /* ---------- Startansicht: Buchrücken + Familienplaner ---------- */
 const YEARS = []; for (let y = 2010; y <= 2026; y++) YEARS.push(y);
@@ -252,7 +252,20 @@ $('#prev').addEventListener('click', () => pf && pf.flipPrev());
 $('#next').addEventListener('click', () => pf && pf.flipNext());
 $('#mbtn').addEventListener('click', () => { const on = song.paused; setMusic(on); if (on) ytHint(); });
 let ytOpen = false;
-document.addEventListener('click', e => { if (e.target.closest('a.yt')) { ytOpen = true; setMusic(false); } }, true);
+document.addEventListener('click', e => { const a = e.target.closest('a.yt'); if (!a) return; e.preventDefault(); e.stopPropagation(); setMusic(false); miniPlayer(a.href); }, true);
+/* YouTube-Mini-Player im Album: läuft beim Blättern weiter (iPhone/iPad stoppen die YouTube-App im Hintergrund) */
+function miniPlayer(href) {
+  const u = new URL(href), ids = (u.searchParams.get('video_ids') || u.searchParams.get('v') || '').split(',').filter(Boolean);
+  if (!ids.length) return;
+  let m = $('#ytmini');
+  if (!m) { m = document.createElement('div'); m.id = 'ytmini'; $('#reader').append(m); }
+  const q = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0', modestbranding: '1' }); if (ids.length > 1) q.set('playlist', ids.slice(1).join(','));
+  m.innerHTML = `<div class="ytk"><span>♫ Soundtrack</span><a href="${esc(href)}" target="fotobuchmusik" rel="noopener" title="In YouTube öffnen">↗</a><button aria-label="Player schließen">✕</button></div><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ids[0])}?${q}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>`;
+  m.querySelector('button').onclick = miniZu;
+  m.querySelector('.ytk a').onclick = ev => { ev.stopPropagation(); ytOpen = true; miniZu(); };
+  m.classList.add('show');
+}
+function miniZu() { const m = $('#ytmini'); if (m) { m.classList.remove('show'); m.innerHTML = ''; } }
 function ytHint() { if (!ytOpen) return; const t = $('#ythint'); t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 6000); }
 $('#ythint').addEventListener('click', e => { e.currentTarget.classList.remove('show'); ytOpen = false; });
 addEventListener('keydown', e => { if (!pf) return; if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); });
