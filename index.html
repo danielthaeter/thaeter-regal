@@ -15,17 +15,18 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&family=Anton&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@700&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/regal.css?v=202612230910">
-<link rel="stylesheet" href="css/planer.css?v=202612230910">
-<link rel="stylesheet" href="css/kalender.css?v=202612230910">
-<link rel="stylesheet" href="css/druck.css?v=202612230910">
-<link rel="stylesheet" href="css/scrapbook.css?v=202612230910">
-<link rel="stylesheet" href="css/postkarte.css?v=202612230910">
-<link rel="stylesheet" href="css/magazin.css?v=202612230910">
-<link rel="stylesheet" href="css/kino.css?v=202612230910">
-<link rel="stylesheet" href="css/ganz.css?v=202612230910">
-<link rel="stylesheet" href="css/arbeit.css?v=202612230910">
-<link rel="stylesheet" href="css/start.css?v=202612230910">
+<link rel="stylesheet" href="css/regal.css?v=202612231030">
+<link rel="stylesheet" href="css/planer.css?v=202612231030">
+<link rel="stylesheet" href="css/kalender.css?v=202612231030">
+<link rel="stylesheet" href="css/druck.css?v=202612231030">
+<link rel="stylesheet" href="css/scrapbook.css?v=202612231030">
+<link rel="stylesheet" href="css/postkarte.css?v=202612231030">
+<link rel="stylesheet" href="css/magazin.css?v=202612231030">
+<link rel="stylesheet" href="css/kino.css?v=202612231030">
+<link rel="stylesheet" href="css/ganz.css?v=202612231030">
+<link rel="stylesheet" href="css/arbeit.css?v=202612231030">
+<link rel="stylesheet" href="css/start.css?v=202612231030">
+<link rel="stylesheet" href="css/shopping.css?v=202612231030">
 </head>
 <body data-view="spines">
 
@@ -38,8 +39,9 @@
    <button class="pin pol" id="toCovers"><span class="nadel"></span><span class="pbild" id="polBild"></span><span class="ptxt">Alben</span></button>
    <a class="pin zettel blau2" id="toLess" href="https://danielthaeter.github.io/tatort-archiv/" target="_blank" rel="noopener"><span class="nadel"></span><b class="lg less">THAETER<i>less</i></b><span>Rechnungen, Verträge &amp; Akten</span></a>
    <button class="pin zettel gelb" id="toKal"><span class="nadel"></span><b class="lg">THAETER<i>calendar</i></b><span>Familienkalender &amp; Termine</span></button>
+   <button class="pin zettel mint" id="toShop"><em class="sh-badge" id="shBadge" hidden></em><span class="nadel"></span><b class="lg shop">THAETER<i>shopping</i></b><span>Einkaufsliste</span></button>
    <div class="kork-kn">
-    <button class="knopf" id="neuTermin"><span>📅</span>+ Termin<br>erstellen</button>
+    <div class="kn-zwei"><button class="knopf" id="neuTermin"><span>📅</span>+ Termin</button><button class="knopf" id="neuEinkauf"><span>🛒</span>+ Einkauf</button></div>
     <button class="knopf radio" id="radioBtn" aria-pressed="false"><span class="rl" id="radioLbl">90s Radio</span></button>
    </div>
   </aside>
@@ -59,6 +61,20 @@
  <p class="cf-sub">Alle Cover · wischen zum Blättern, antippen zum Öffnen</p>
  <div class="cf" id="board"></div>
  <nav class="cf-jahre" id="cfJahre"></nav>
+</section>
+
+<section id="shopping" style="display:none">
+ <div class="sh-top">
+  <button class="pille" id="shBack">‹ zurück</button>
+  <header class="tm-logo"><b class="shop">THAETER<i>shopping</i></b></header>
+  <button class="pille sh-set" id="shSet" aria-label="Einstellungen">⚙️</button>
+ </div>
+ <nav class="sh-tabs"><button data-tab="liste" class="on">📝 Liste</button><button data-tab="einkauf">🛒 Einkaufen</button><button data-tab="verlauf">🕘 Verlauf</button></nav>
+ <div id="shLaufend"></div>
+ <main id="shMain"></main>
+ <span id="shStatus" role="status"></span>
+ <div id="shToast" role="status"></div>
+ <div id="shDlg" class="modal" hidden></div>
 </section>
 
 <section id="reader">
@@ -105,13 +121,14 @@
 <div id="kLight" hidden></div>
 <div id="druck"></div>
 
-<script src="config.js?v=202612230910"></script>
-<script src="lib/page-flip.browser.js?v=202612230910"></script>
-<script src="js/store.js?v=202612230910"></script>
-<script src="js/system.js?v=202612230910"></script>
-<script src="js/einstellungen.js?v=202612230910"></script>
-<script src="js/fotobuch.js?v=202612230910"></script>
-<script src="js/kalender.js?v=202612230910"></script>
+<script src="config.js?v=202612231030"></script>
+<script src="lib/page-flip.browser.js?v=202612231030"></script>
+<script src="js/store.js?v=202612231030"></script>
+<script src="js/system.js?v=202612231030"></script>
+<script src="js/einstellungen.js?v=202612231030"></script>
+<script src="js/fotobuch.js?v=202612231030"></script>
+<script src="js/kalender.js?v=202612231030"></script>
+<script src="js/shopping.js?v=202612231030"></script>
 <script>
 {
  const z = () => { document.getElementById('spZugang').hidden = Store.ready(); };
@@ -120,6 +137,7 @@
  document.getElementById('spZugangBtn').onclick = () => Einstellungen.open();
  new MutationObserver(z).observe(document.getElementById('setDlg'), { attributes: true });
 }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

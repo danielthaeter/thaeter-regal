@@ -1,0 +1,129 @@
+/* THAETER shopping – mintgrün */
+:root{--mint:#6cbf9d;--mint-d:#1d4a3a;--mint-h:#e3f5ec;--mint-m:#bfe6d4}
+.tm-logo b.shop,.lg.shop{color:var(--mint)}
+.tm-logo b.shop i,.lg.shop i{color:var(--mint-d)}
+.zettel.mint{background:#cdeedf;transform:rotate(2.5deg)}
+.zettel.mint .lg.shop{color:#4fa883}
+.sh-badge{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#c2384f;color:#fff;font:800 13px/24px Nunito,sans-serif;font-style:normal;box-shadow:0 2px 6px #0004}
+.sh-badge[hidden]{display:none}
+.kn-zwei{display:flex;gap:6px}.kn-zwei .knopf{flex:1;padding:6px 4px;gap:3px;min-height:40px;font-size:clamp(10px,1.05vw,13px);justify-content:center}
+.kn-zwei .knopf>span:first-child{font-size:1.2em}
+/* Korkwand mit vier Zetteln: etwas kompakter */
+@media (min-width:701px){
+  .kork{flex-basis:19%;gap:clamp(6px,1vh,12px);padding-top:clamp(12px,1.6vh,20px);padding-bottom:clamp(8px,1.2vh,14px)}
+  .kork .pol .pbild{aspect-ratio:16/10}
+  .kork .pol .ptxt{font-size:clamp(14px,1.6vw,20px);padding:2px 0 0}
+  .kork .zettel{padding:clamp(7px,1vh,12px) 6px clamp(5px,.8vh,9px)}
+  .kork .zettel .lg{font-size:clamp(17px,2vw,26px)!important}
+  .kork .zettel>span:last-child{margin-top:2px;font-size:clamp(11px,1.2vw,15px)}
+  .kork .knopf{min-height:38px}
+}
+
+#shopping{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(circle at 50% 0%,#f4fcf8,#e4f4ec 60%,#d6eee3);color:#23332c;
+  font-family:Nunito,system-ui,sans-serif;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#shopping[style*="display: none"]{display:none!important}
+.sh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;max-width:880px;margin:0 auto}
+.sh-top .tm-logo{flex:1}
+#shopping .pille{color:var(--mint-d);box-shadow:0 4px 14px #1d4a3a22}
+.sh-set{padding:0;width:44px;font-size:20px}
+.sh-tabs{display:flex;gap:6px;justify-content:center;margin:10px auto 6px;max-width:880px}
+.sh-tabs button{flex:1;max-width:220px;border:0;border-radius:999px;background:#ffffffaa;color:var(--mint-d);font:800 15px Nunito,sans-serif;min-height:44px;cursor:pointer}
+.sh-tabs button.on{background:var(--mint-d);color:#fff}
+#shLaufend,#shMain{max-width:880px;margin:0 auto}
+.sh-live{background:#fff7d6;border-radius:14px;padding:10px 14px;margin:6px 0;font-weight:700;box-shadow:0 2px 8px #0001}
+#shStatus{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));font:700 12px Nunito,sans-serif;color:#4c6b5e;opacity:.8}
+#shStatus[data-art=warn]{color:#b45309;opacity:1}
+
+/* Eingabe */
+.sh-add{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;position:sticky;top:-14px;z-index:5;padding:8px 0;background:linear-gradient(#e6f5ee 80%,#e6f5ee00)}
+.sh-add input[name=n]{flex:1;min-width:0;height:50px;border:2px solid var(--mint-m);border-radius:14px;padding:0 14px;font:700 18px Nunito,sans-serif;background:#fff}
+.sh-add input[name=m]{width:64px;height:50px;border:2px solid var(--mint-m);border-radius:14px;text-align:center;font:800 18px Nunito,sans-serif;background:#fff}
+.sh-add .pille{min-width:56px;font-size:26px;padding:0;background:var(--mint-d);color:#fff!important;min-height:50px}
+.sh-neu{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:700 14px Nunito,sans-serif;background:#fff;border-radius:12px;padding:8px 10px}
+.sh-neu[hidden]{display:none}
+.sh-neu select{height:38px;border-radius:10px;border:1px solid var(--mint-m);font:700 15px Nunito,sans-serif;background:#fff}
+.sh-neu label{display:flex;gap:6px;align-items:center}
+
+.sh-h{font:800 20px Nunito,sans-serif;color:var(--mint-d);margin:18px 2px 8px;display:flex;align-items:baseline;gap:10px}
+.sh-h small{font:700 13px Nunito,sans-serif;opacity:.6}
+.sh-leer{text-align:center;opacity:.7;font-weight:700;padding:14px}
+.sh-hin{background:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
+.sh-gr h3,.sh-kat h3{font:800 14px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#4c6b5e;margin:12px 4px 6px}
+
+/* Listen-Zeilen (Planen) – nach links wischen = entfernen */
+.sh-z{position:relative;border-radius:14px;overflow:hidden;margin-bottom:6px;background:#e0553f}
+.sh-zi{position:relative;z-index:1;display:flex;align-items:center;gap:8px;background:#fff;padding:8px 8px 8px 14px;min-height:56px;transition:transform .15s;box-shadow:0 1px 4px #0001}
+.sh-z.dr .sh-zi{box-shadow:inset 4px 0 0 #e0553f}
+.sh-weg{position:absolute;right:0;top:0;bottom:0;width:110px;border:0;background:none;color:#fff;font:800 14px Nunito,sans-serif}
+.sh-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sh-n b{font:800 18px/1.2 Nunito,sans-serif}
+.sh-n .mg{color:var(--mint-d)}
+.sh-n .nz,.sh-n .von,.sh-n .nb{font:700 13px/1.25 Nunito,sans-serif;color:#5d7268}
+.sh-n .nb{color:#b45309}
+.sh-st{display:flex;align-items:center;background:var(--mint-h);border-radius:999px}
+.sh-st button{border:0;background:none;width:40px;height:40px;font:800 22px Nunito,sans-serif;color:var(--mint-d);cursor:pointer}
+.sh-st span{min-width:22px;text-align:center;font:800 17px Nunito,sans-serif}
+.sh-ic{border:0;background:none;width:38px;height:44px;font-size:18px;opacity:.28;cursor:pointer;filter:grayscale(1)}
+.sh-ic.an{opacity:1;filter:none}
+
+/* Produkt-Kacheln */
+.sh-ks{display:flex;flex-wrap:wrap;gap:6px}
+.sh-k{position:relative;border:0;border-radius:12px;background:#ffffffcc;color:#23332c;font:700 15px Nunito,sans-serif;padding:0 14px;min-height:44px;cursor:pointer;box-shadow:0 1px 4px #0001}
+.sh-k.auf{background:var(--mint-m)}
+.sh-k i{position:absolute;top:-6px;right:-6px;font:800 12px/20px Nunito,sans-serif;font-style:normal;min-width:20px;height:20px;border-radius:10px;background:var(--mint-d);color:#fff}
+
+/* Einkaufen */
+.sh-laeden{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.sh-laden{border:0;border-radius:20px;background:#fff;min-height:110px;cursor:pointer;box-shadow:0 6px 18px #1d4a3a22;border-top:8px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sh-laden b{font:900 30px Nunito,sans-serif;color:var(--c)}
+.sh-laden span{font:700 15px Nunito,sans-serif;color:#5d7268}
+.sh-lk{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:10px 14px;margin:10px 0;font-weight:700;border-left:8px solid var(--c);position:sticky;top:-14px;z-index:5}
+.sh-lk b{color:var(--c);font:900 20px Nunito,sans-serif}
+.sh-abbr{margin-left:auto;border:0;background:none;color:#8a9a93;font:700 13px Nunito,sans-serif;text-decoration:underline;cursor:pointer}
+.sh-e{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:6px 8px 6px 6px;margin-bottom:8px;min-height:66px;box-shadow:0 1px 5px #0001;transition:opacity .2s}
+.sh-e .sh-n{cursor:pointer;padding:6px 0}
+.sh-e .sh-n b{font-size:20px}
+.sh-tap{flex:none;width:54px;height:54px;border-radius:50%;border:3px solid var(--mint);background:#fff;color:var(--mint-d);font:900 24px Nunito,sans-serif;cursor:pointer}
+.sh-e.dr{box-shadow:inset 5px 0 0 #e0553f,0 1px 5px #0001}
+.sh-e.wu .sh-n b::after{content:" 💖";font-size:.8em}
+.sh-nicht{flex:none;border:0;border-radius:12px;background:#f3f4f2;color:#8a9a93;font:800 11px/1.15 Nunito,sans-serif;padding:6px 8px;min-height:44px;cursor:pointer}
+.sh-nicht.an{background:#fde7d3;color:#b45309}
+.sh-e.wagen,.sh-e.andere{opacity:.55;background:#f4faf7}
+.sh-e.wagen .sh-tap{background:var(--mint);color:#fff}
+.sh-e.wagen .sh-n b,.sh-e.andere .sh-n b{text-decoration:line-through}
+.sh-e.andere .sh-tap{border-style:dashed}
+.sh-sub{font:800 14px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#4c6b5e;margin:18px 4px 8px}
+.sh-fuss{position:fixed;left:0;right:0;bottom:0;padding:10px 14px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#d6eee300,#d6eee3 35%);display:flex;justify-content:center;z-index:6}
+.sh-fuss .pille{min-height:56px;font-size:19px;padding:0 34px;background:var(--mint-d);color:#fff!important}
+
+/* Erledigt & Verlauf */
+.sh-fertig{padding-top:6px}
+.sh-fk{background:#fff;border-radius:20px;padding:16px 18px;border-top:8px solid var(--c);box-shadow:0 6px 18px #1d4a3a22}
+.sh-fk h2{font:900 24px Nunito,sans-serif;color:var(--mint-d);margin:0 0 6px}
+.sh-fk p{margin:0;font-weight:700}
+.sh-ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.sh-ul li{background:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.sh-ul.off li{background:#fff7d6}
+.sh-mon h3{display:flex;justify-content:space-between;align-items:baseline;font:800 18px Nunito,sans-serif;color:var(--mint-d);margin:16px 4px 8px}
+.sh-mon h3 small{font:800 14px Nunito,sans-serif;color:#4c6b5e}
+.sh-v{background:#fff;border-radius:14px;padding:10px 14px;margin-bottom:6px}
+.sh-v summary{font-weight:700;cursor:pointer}
+.sh-v p{margin:8px 0 0;font-size:14px}.sh-v p.off{color:#b45309}
+
+/* Dialoge & Toast */
+.sh-dlg h3{color:var(--mint-d)!important}
+.sh-dlg h4{margin:6px 0 0;color:var(--mint-d)}
+.sh-dlg input{height:48px;border-radius:12px;border:2px solid var(--mint-m);padding:0 12px;font:700 18px Nunito,sans-serif}
+.sh-wer{display:flex;flex-wrap:wrap;gap:8px}
+.sh-wer .pille{flex:1;min-width:110px}
+.sh-wer .pille.on{background:var(--mint-d);color:#fff!important}
+.sh-dlg .klein{font-size:13px;opacity:.8;margin:0}
+#shToast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.25s;z-index:60;
+  background:#23332c;color:#fff;border-radius:999px;padding:10px 12px 10px 18px;font:700 15px Nunito,sans-serif;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px #0004;white-space:nowrap}
+#shToast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#shToast button{border:0;border-radius:999px;background:var(--mint);color:#fff;font:800 14px Nunito,sans-serif;padding:8px 14px;cursor:pointer}
+@media (max-width:700px){
+  .sh-top{flex-wrap:wrap}.sh-top .tm-logo{order:-1;flex-basis:100%;margin-bottom:6px}
+  .sh-tabs button{font-size:14px}
+  .sh-st button{width:34px}
+}

@@ -26,7 +26,7 @@ const HITS = [['Backstreet Boys','I Want It That Way','4fndeDfaWCg'],['Backstree
 const SONGS = [{f:'music/song1_when_youre_not_around.mp3',t:'When You’re Not Around',a:'kaazoom'},{f:'music/song3_i_heard_it_on_the_radio.mp3',t:'I Heard It on the Radio',a:'melodyayresgriffiths'},{f:'music/song5_blue_skies_only.mp3',t:'Blue Skies Only',a:'VibeMode'},{f:'music/song2_pop_nostalgia.mp3',t:'Pop Nostalgia',a:'Playsound'},{f:'music/song4_endless_eurodance.mp3',t:'Endless (Eurodance)',a:'SoundUniverseStudio'}];
 
 /* ---------- Ansichten ---------- */
-const VIEWS = ['spines', 'shelf', 'reader', 'planer'];
+const VIEWS = ['spines', 'shelf', 'reader', 'planer', 'shopping'];
 function show(v) {
   VIEWS.forEach(x => { const el = document.getElementById(x); if (!el) return; if (x === 'reader') el.classList.toggle('on', v === x); else el.style.display = v === x ? '' : 'none'; });
   document.body.dataset.view = v;
@@ -215,6 +215,8 @@ $('#toCovers').addEventListener('click', () => { show('shelf'); hydrate($('#boar
 $('#toKal').addEventListener('click', () => window.Kalender && Kalender.open());
 $('#cfKal').addEventListener('click', () => window.Kalender && Kalender.open());
 $('#neuTermin').addEventListener('click', () => window.Kalender && Kalender.neu());
+$('#toShop').addEventListener('click', () => window.Shopping && Shopping.open());
+$('#neuEinkauf').addEventListener('click', () => window.Shopping && Shopping.neu());
 /* Cover-Flow */
 const cfT = () => $('#cfTrack');
 function cfFlow() {
@@ -274,7 +276,7 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 window.Regal = { show, open, hydrate, loadRegalBild, close: () => { show('spines'); history.replaceState(null, '', location.pathname + location.search); } };
 loadRegalBild();
 const m = location.hash.match(/^#buch-(\d{4})$/);
-if (m) open(m[1]); else if (location.hash === '#planer') setTimeout(() => window.Kalender && Kalender.open(), 0); else show('spines');
+if (m) open(m[1]); else if (location.hash === '#planer') setTimeout(() => window.Kalender && Kalender.open(), 0); else if (location.hash === '#shopping') setTimeout(() => window.Shopping && Shopping.open(), 0); else show('spines');
 /* Mosaik antippen: großes Bild zum Hineinzoomen */
 document.addEventListener('click', e => {
   const ph = e.target.closest('.MOSAIK .ph'); if (!ph) return; const img = ph.querySelector('img'); if (!img || !img.getAttribute('src')) return;

@@ -1,7 +1,7 @@
 {
-  "name": "Julia & Sophia – Unser Regal",
-  "short_name": "Unser Regal",
-  "description": "Fotobücher und Familienplaner 2027",
+  "name": "THAETER moments",
+  "short_name": "THAETER",
+  "description": "Fotoalben, Familienkalender und Einkaufsliste",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

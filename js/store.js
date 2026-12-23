@@ -88,6 +88,11 @@
     await gh(`/repos/${c.owner}/${c.repo}/issues/${n}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }), headers: { 'Content-Type': 'application/json' } });
   }
 
+  async function issue(title, body) {
+    const c = cfg();
+    await gh(`/repos/${c.owner}/${c.repo}/issues`, { method: 'POST', body: JSON.stringify({ title, body }), headers: { 'Content-Type': 'application/json' } });
+  }
+
   async function test() {
     const c = cfg();
     const r = await gh(`/repos/${c.owner}/${c.repo}`);
@@ -95,7 +100,7 @@
     return { name: j.full_name, privat: j.private, schreiben: !!(j.permissions && j.permissions.push) };
   }
 
-  window.Store = { cfg, ready, url, getJSON, putJSON, issues, closeIssue, test, ls,
+  window.Store = { cfg, ready, url, getJSON, putJSON, issues, issue, closeIssue, test, ls,
     save(c) { ls.set(LS, { ...ls.get(LS, {}), ...c }); urls.clear(); },
     async clearCache() { try { await caches.delete(CACHE); } catch {} urls.clear(); } };
 })();
