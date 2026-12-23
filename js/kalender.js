@@ -130,7 +130,7 @@ function siriParse(issue) {
   const datum = datumAus(f.datum || f.am || f.wann || issue.title);
   if (!datum || !text) return null;
   const bis = datumAus(f.bis);
-  let zeit = f.uhrzeit || f.zeit || ''; const zm = String(zeit).match(/(\d{1,2})[:.](\d{2})/); zeit = zm ? `${pad(zm[1])}:${zm[2]}` : '';
+  let zeit = f.uhrzeit || f.zeit || ''; const zm = String(zeit).match(/(\d{1,2})(?:\s*[:.]\s*(\d{2}))?/); zeit = zm && +zm[1] < 24 ? `${pad(zm[1])}:${zm[2] || '00'}` : '';
   const geb = /geburtstag/i.test(f.art || f.typ || '');
   return { datum, bis: bis && bis > datum ? bis : '', zeit, text: String(text).slice(0, 200), person: geb ? 'Alle' : personAus(f.person || f.für || f.fuer || f.wer), geb };
 }
