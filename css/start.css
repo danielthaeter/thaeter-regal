@@ -162,3 +162,9 @@ body[data-view=planer] #tmUhr{right:max(40px,env(safe-area-inset-right))}
 #tmWetter b{font:900 44px/1 Nunito,sans-serif;color:#b8728f}
 #tmWetter span{font:400 22px/1.15 Yellowtail,cursive;color:#4a1430}
 #tmWetter small{font:700 14px Nunito,sans-serif;opacity:.75;margin-top:2px}
+
+/* Nachtmodus */
+#kNacht{position:fixed;inset:0;z-index:9000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+#kNacht[hidden]{display:none}
+#kNacht b{font:900 120px/1 Nunito,sans-serif;color:#3a2a33}
+#kNacht span{font:700 18px Nunito,sans-serif;color:#2a1f26}

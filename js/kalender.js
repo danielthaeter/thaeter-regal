@@ -445,6 +445,20 @@ document.addEventListener('visibilitychange', wand);
 new MutationObserver(() => { wand(); wandRuhe(); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
 setInterval(() => { const t = iso(heute()); if (t !== wandTag) { wandTag = t; if (document.body.dataset.view === 'planer') { monat = startMonat(); render(); bilder(); zuHeute(); } } }, 60000);
 
-window.Kalender = { wand, open: oeffnen, neu: () => { oeffnen(); const t = iso(heute()); setTimeout(() => dialog(null, { person: 'Alle', datum: t.startsWith(String(JAHR)) ? t : `${JAHR}-${pad(monat)}-01` }), 350); }, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
+/* Nachtmodus im Wandmodus: 20:15–06:45 schwarzer Bildschirm mit schwacher Uhr; Tippen zeigt den Kalender 1 Min. */
+const NACHT_VON = 20 * 60 + 15, NACHT_BIS = 6 * 60 + 45;
+let nachtWach = 0;
+const nachtEl = Object.assign(document.createElement('div'), { id: 'kNacht' }); nachtEl.hidden = true; document.body.append(nachtEl);
+nachtEl.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); nachtWach = Date.now() + 60000; nacht(); }, true);
+function istNacht(d = new Date()) { const m = d.getHours() * 60 + d.getMinutes(); return m >= NACHT_VON || m < NACHT_BIS; }
+function nacht() {
+  const an = localStorage.getItem('regal.wand') === '1' && document.body.dataset.view === 'planer' && istNacht() && Date.now() > nachtWach;
+  if (an) { const d = new Date(); nachtEl.innerHTML = `<b>${pad(d.getHours())}:${pad(d.getMinutes())}</b><span>Gute Nacht · ab 6:45 Uhr geht's weiter</span>`; }
+  if (nachtEl.hidden === an) { nachtEl.hidden = !an; if (!an) { monat = startMonat(); render(); bilder(); zuHeute(); } }
+}
+setInterval(nacht, 20000); document.addEventListener('visibilitychange', nacht);
+new MutationObserver(nacht).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+
+window.Kalender = { wand, nacht, open: oeffnen, neu: () => { oeffnen(); const t = iso(heute()); setTimeout(() => dialog(null, { person: 'Alle', datum: t.startsWith(String(JAHR)) ? t : `${JAHR}-${pad(monat)}-01` }), 350); }, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
 init();
 })();
