@@ -287,4 +287,5 @@ document.addEventListener('click', e => {
   Store.url(curDir + '/img/mosaik_gross.jpg').then(u => { big.src = u; }).catch(() => {});
   z.querySelector('button').onclick = ev => { ev.stopPropagation(); z.remove(); }; document.body.appendChild(z);
 }, true);
+window.Regal = { BOOKS, hydrate, cfFlow };
 })();

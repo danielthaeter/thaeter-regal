@@ -1,0 +1,87 @@
+/* Verstecktes Bonus-Geschenk (Coverseite) */
+#shelf .tm-logo{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cfb.bonus{background:transparent;overflow:visible;box-shadow:none}
+.cfb.bonus::before{display:none}
+.cfb.bonus .bx{position:absolute;inset:0;display:block;border-radius:6px 14px 14px 6px}
+.cfb.bonus .bx.wartet{opacity:0;transform:translateY(-110vh) rotate(-8deg)}
+.cfb.bonus .bx.faellt{animation:bnFall 1s cubic-bezier(.3,1.35,.5,1) both}
+@keyframes bnFall{0%{opacity:1;transform:translateY(-110vh) rotate(-8deg)}70%{transform:translateY(0) rotate(2deg)}85%{transform:translateY(-14px) rotate(-1deg)}100%{opacity:1;transform:none}}
+
+/* ausgepacktes Cover */
+.cfb.bonus .innen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.35em;
+  background:linear-gradient(140deg,#ff8fb8,#c58bf2 55%,#7fd6c0);box-shadow:0 18px 40px #3b234055;color:#fff;padding:12%}
+.cfb.bonus .innen b{font:400 clamp(44px,6vw,66px)/1 Yellowtail,cursive;color:#fff;text-shadow:0 2px 10px #b0366f88}
+.cfb.bonus .innen em{font:900 clamp(22px,2.8vw,30px)/1.1 Nunito,sans-serif;font-style:normal;color:#4a1430}
+.cfb.bonus .innen small{font:400 clamp(22px,2.6vw,28px)/1 Yellowtail,cursive;color:#fff;margin-top:.3em}
+.cfb.bonus .i-glanz{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,#fff7 50%,transparent 58%);animation:bnGlanz 3.5s ease-in-out infinite}
+@keyframes bnGlanz{0%,40%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+
+/* Geschenkpapier: zwei Hälften mit goldenem Band */
+.cfb.bonus .papier{position:absolute;top:0;bottom:0;width:50%;box-shadow:0 18px 40px #3b234044;
+  background:
+   linear-gradient(transparent calc(50% - 14px),#f5c84c calc(50% - 14px),#ffe08a 50%,#d9a63a calc(50% + 14px),transparent calc(50% + 14px)),
+   radial-gradient(circle at 25% 25%,#fff 0 5px,transparent 6px) 0 0/44px 44px,
+   repeating-linear-gradient(45deg,#e0567f 0 18px,#f27ba3 18px 36px);
+  transition:transform .9s cubic-bezier(.5,-.3,.6,1),opacity .9s}
+.cfb.bonus .pl{left:0;border-radius:6px 0 0 6px}
+.cfb.bonus .pr{right:0;border-radius:0 14px 14px 0}
+.cfb.bonus .pl::after,.cfb.bonus .pr::after{content:"";position:absolute;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#d9a63a,#ffe08a)}
+.cfb.bonus .pl::after{right:0}
+.cfb.bonus .pr::after{left:0;background:linear-gradient(90deg,#ffe08a,#d9a63a)}
+.cfb.bonus .schleife{position:absolute;left:50%;top:50%;width:0;height:0;transition:transform .9s cubic-bezier(.5,-.4,.7,1),opacity .9s}
+.cfb.bonus .schleife i{position:absolute;width:62px;height:42px;top:-21px;border:7px solid #d9a63a;background:#ffe08a;border-radius:50%}
+.cfb.bonus .schleife i:first-child{right:6px;transform:rotate(18deg)}
+.cfb.bonus .schleife i:nth-child(2){left:6px;transform:rotate(-18deg)}
+.cfb.bonus .schleife u{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:#f5c84c;border:4px solid #d9a63a;box-shadow:0 3px 8px #0003}
+.cfb.bonus .anh{position:absolute;right:12%;bottom:12%;background:#fffaf3;color:#b0366f;font:400 26px/1 Yellowtail,cursive;padding:10px 16px 8px;border-radius:6px 6px 6px 18px;transform:rotate(-8deg);box-shadow:0 4px 10px #0003;transition:transform .9s,opacity .6s}
+.cfb.bonus .anh::before{content:"";position:absolute;left:-7px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:3px solid #d9a63a}
+
+.cfb.bonus .bx.faellt:not(.auf) .papier{animation:bnWackel 2.8s 1.2s ease-in-out infinite}
+@keyframes bnWackel{0%,86%,100%{transform:none}89%{transform:rotate(-2deg)}93%{transform:rotate(2deg)}97%{transform:rotate(-1deg)}}
+.cfb.bonus .auf .pl{transform:translate(-75%,30px) rotate(-24deg);opacity:0}
+.cfb.bonus .auf .pr{transform:translate(75%,30px) rotate(24deg);opacity:0}
+.cfb.bonus .auf .schleife{transform:translateY(-70vh) rotate(260deg);opacity:0}
+.cfb.bonus .auf .anh{transform:translateY(60vh) rotate(40deg);opacity:0}
+
+/* Konfetti */
+.konfetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
+.konfetti i{position:absolute;top:-20px;width:11px;height:7px;border-radius:2px;animation:bnKonf var(--d) var(--w) cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes bnKonf{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+
+/* Blätterbuch */
+#bonusBuch{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:#2a1a30cc;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+#bonusBuch.da{opacity:1}#bonusBuch.zu{opacity:0}
+.bb-buch{position:relative;width:min(88vw,520px,calc((100dvh - 80px) * .72));aspect-ratio:3/4.15;perspective:2200px;transform:scale(.9);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+#bonusBuch.da .bb-buch{transform:none}
+.bb-s{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:#fffaf3;box-shadow:0 24px 60px #0006;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9% 9% 12%;
+  transform-origin:left center;transition:transform .8s cubic-bezier(.45,.05,.3,1),opacity .8s;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;color:#4a1430}
+.bb-s::before{content:"";position:absolute;left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#0002,#0000)}
+.bb-s.weg{transform:rotateY(-170deg);opacity:0;pointer-events:none}
+.bb-s.s1{background:linear-gradient(160deg,#fff3f8,#f3e8ff)}
+.bb-s.s2{background:linear-gradient(160deg,#fffaf3,#ffeef5)}
+.bb-s.s3{background:linear-gradient(140deg,#ff8fb8,#c58bf2 55%,#7fd6c0);color:#fff}
+.bb-k{margin:0;font:400 clamp(40px,10vw,64px)/1 Yellowtail,cursive;color:#b0366f}
+.s3 .bb-k{color:#fff}
+.bb-s h2{margin:.25em 0 .35em;font:900 clamp(26px,6.6vw,40px)/1.08 Nunito,sans-serif;color:#4a1430}
+.s3 h2{color:#fff;text-shadow:0 2px 12px #6a2a6a66}
+.bb-t{margin:0;font:700 clamp(15px,3.8vw,19px)/1.4 Nunito,sans-serif;color:#6a4a5a}
+.s3 .bb-t{color:#fff;font:400 clamp(30px,8vw,44px)/1 Yellowtail,cursive;margin-top:.2em}
+.bb-jfj{margin:.35em 0 .6em;font:400 clamp(34px,9vw,52px)/1 Yellowtail,cursive;color:#b0366f}
+.bb-herz{margin:.1em 0;font:400 clamp(60px,18vw,110px)/1 sans-serif;color:#fff;animation:bnPuls 1.4s ease-in-out infinite}
+@keyframes bnPuls{50%{transform:scale(1.12)}}
+.bb-nr{position:absolute;bottom:4%;left:0;right:0;font:800 12px Nunito,sans-serif;color:#b892a6;letter-spacing:.1em}
+.s3 .bb-nr{color:#fffc}
+.bb-fan{position:relative;width:100%;height:44%;margin:.2em 0 .9em}
+.bb-fan .bk{position:absolute;left:50%;bottom:24%;width:23%;aspect-ratio:3/4;margin-left:-11.5%;background:#fff;border-radius:4px 8px 8px 4px;box-shadow:0 6px 16px #3b234033;transform-origin:50% 320%;transform:rotate(var(--a));overflow:hidden}
+.bb-fan .bk .bph{position:absolute;left:6%;right:6%;top:5%;height:72%;background:#eee center/cover;border-radius:3px}
+.bb-fan .bk i{position:absolute;left:0;right:0;bottom:6%;font:800 clamp(10px,2.4vw,13px) Nunito,sans-serif;font-style:normal;color:#4a1430}
+.bb-todo{display:flex;gap:12px;align-items:flex-start;text-align:left;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 4px 14px #b0366f22;transform:rotate(-1.5deg);font:400 clamp(18px,4.6vw,24px)/1.15 Caveat,cursive;color:#4a1430;max-width:92%}
+.bb-todo b{display:block;font:800 12px Nunito,sans-serif;color:#b0366f;margin-bottom:4px;letter-spacing:.03em}
+.bb-todo .kh{flex:none;width:22px;height:22px;border:3px solid #b0366f;border-radius:5px;margin-top:2px}
+.bb-x,.bb-pv,.bb-nx{position:absolute;border:0;border-radius:50%;width:48px;height:48px;background:#fffaf3;color:#4a1430;font:700 30px/1 Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 14px #0004}
+.bb-x{top:max(14px,env(safe-area-inset-top));right:14px}
+.bb-pv{left:max(10px,calc(50% - min(44vw,260px,calc((100dvh - 80px) * .36)) - 64px));top:50%;margin-top:-24px}
+.bb-nx{right:max(10px,calc(50% - min(44vw,260px,calc((100dvh - 80px) * .36)) - 64px));top:50%;margin-top:-24px}
+.bb-pv:disabled,.bb-nx:disabled{opacity:0;pointer-events:none}
+@media (max-width:640px){.bb-pv,.bb-nx{top:auto;bottom:max(12px,env(safe-area-inset-bottom));margin:0}.bb-pv{left:calc(50% - 64px)}.bb-nx{right:calc(50% - 64px)}.bb-buch{width:min(88vw,calc((100dvh - 150px) * .72))}}
+@media (prefers-reduced-motion:reduce){.cfb.bonus .bx.faellt,.cfb.bonus .bx.faellt .papier,.cfb.bonus .i-glanz,.bb-herz{animation:none}}
