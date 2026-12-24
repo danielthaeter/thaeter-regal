@@ -121,32 +121,16 @@ function personAus(s) {
   if (/sophia/.test(s)) return 'Sophia';
   return 'Alle';
 }
-
-/* Uhrzeit aus dem gesprochenen Text holen: „Zahnarzt 8:30“, „um 14 Uhr“, „8 Uhr 30“, „acht Uhr dreißig“, „halb neun“ */
-const ZZ = { null: 0, eins: 1, ein: 1, zwei: 2, drei: 3, vier: 4, fünf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, dreizehn: 13, vierzehn: 14, fünfzehn: 15, sechzehn: 16, siebzehn: 17, achtzehn: 18, neunzehn: 19, zwanzig: 20, einundzwanzig: 21, zweiundzwanzig: 22, dreiundzwanzig: 23, dreißig: 30, dreissig: 30, fünfundvierzig: 45, viertel: 15 };
-function zeitAusText(t) {
-  let s = ' ' + String(t).replace(/[A-Za-zäöüß]+/g, w => (ZZ[w.toLowerCase()] !== undefined ? ZZ[w.toLowerCase()] : w)) + ' ';
-  const fertig = (h, m, re) => { h = +h; m = +(m || 0); if (h > 23 || m > 59) return null; return { zeit: `${pad(h)}:${pad(m)}`, text: s.replace(re, ' ').replace(/\s+([,.])/g, '$1').replace(/\s{2,}/g, ' ').replace(/^[\s,.\-–]+|[\s,.\-–]+$/g, '') }; };
-  let re = /\s(?:um\s+)?halb\s+(\d{1,2})(?:\s*uhr)?(?=[\s,.!?])/i, m = s.match(re);
-  if (m) return fertig((+m[1] + 23) % 24, 30, re);
-  re = /\s(?:um\s+)?(\d{1,2})\s*[:.]\s*(\d{2})(?:\s*uhr)?(?=[\s,.!?])/i; m = s.match(re);
-  if (m) return fertig(m[1], m[2], re);
-  re = /\s(?:um\s+)?(\d{1,2})\s*uhr(?:\s+(\d{1,2})(?![.\d]))?(?=[\s,.!?])/i; m = s.match(re);
-  if (m) return fertig(m[1], m[2], re);
-  return null;
-}
-
 function siriParse(issue) {
   const body = (issue.body || '').trim(); let f = {};
   try { const j = JSON.parse(body); if (j && typeof j === 'object') f = Object.fromEntries(Object.entries(j).map(([k, v]) => [k.toLowerCase(), v])); } catch {
     body.split(/\r?\n/).forEach(l => { const m = l.match(/^\s*([A-Za-zäöüÄÖÜ ]+)\s*:\s*(.+)$/); if (m) f[m[1].trim().toLowerCase()] = m[2].trim(); });
   }
-  let text = f.text || f.was || f.termin || issue.title.replace(/^termin\s*[:\-–]?\s*/i, '').trim();
+  const text = f.text || f.was || f.termin || issue.title.replace(/^termin\s*[:\-–]?\s*/i, '').trim();
   const datum = datumAus(f.datum || f.am || f.wann || issue.title);
   if (!datum || !text) return null;
   const bis = datumAus(f.bis);
   let zeit = f.uhrzeit || f.zeit || ''; const zm = String(zeit).match(/(\d{1,2})(?:\s*[:.]\s*(\d{2}))?/); zeit = zm && +zm[1] < 24 ? `${pad(zm[1])}:${zm[2] || '00'}` : '';
-  if (!zeit) { const z = zeitAusText(text); if (z) { zeit = z.zeit; text = z.text || text; } }
   const geb = /geburtstag/i.test(f.art || f.typ || '');
   return { datum, bis: bis && bis > datum ? bis : '', zeit, text: String(text).slice(0, 200), person: geb ? 'Alle' : personAus(f.person || f.für || f.fuer || f.wer), geb };
 }
@@ -348,7 +332,7 @@ function druckStilFuerPdf() {
 async function pdfBauen() {
   const key = JAHR + '-' + monat;
   if (druckKey !== key) await druckBauen();
-  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612242220'), skript('lib/jspdf.umd.min.js?v=202612242220')]);
+  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612242200'), skript('lib/jspdf.umd.min.js?v=202612242200')]);
   await pdfLibs; druckStilFuerPdf();
   const el = $('#druck'); el.classList.add('pdf');
   try {
