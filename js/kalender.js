@@ -314,18 +314,60 @@ function dialog(e, vorgabe = {}) {
 
 /* ---------- Druck ---------- */
 /* iPhone/iPad drucken nur, wenn window.print() direkt beim Tippen kommt – deshalb das Blatt vorher fertig bauen */
+/* Vom Home-Bildschirm gestartet ignoriert iOS window.print() – dort ein PDF bauen und über das Teilen-Menü drucken */
+const HOME_APP = navigator.standalone === true;
+let pdfKey = '', pdfDatei = null, pdfLibs = null;
 let druckKey = '', druckBau = null, druckTimer = 0;
-function druckVorbereiten() { clearTimeout(druckTimer); druckKey = ''; druckTimer = setTimeout(() => { druckBau = druckBauen(); }, 500); }
+function druckVorbereiten() { clearTimeout(druckTimer); druckKey = ''; pdfKey = ''; pdfDatei = null; druckTimer = setTimeout(() => { druckBau = druckBauen().then(() => { if (HOME_APP) return pdfBauen(); }).catch(() => {}); }, 500); }
+function skript(src) { return new Promise((ok, nein) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = nein; document.head.append(t); }); }
+function druckStilFuerPdf() {
+  if ($('#pdfStil')) return;
+  let css = '#druck.pdf{display:block!important;position:fixed;left:-10000px;top:0;width:194mm;background:#fff;color:#3b2340;font-family:Nunito,system-ui,sans-serif}#druck.pdf *{-webkit-print-color-adjust:exact}';
+  for (const sh of document.styleSheets) {
+    let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+    for (const r of rules) if (r.media && r.media.mediaText.trim() === 'print') for (const ir of r.cssRules) if (ir.selectorText && /\.dr-/.test(ir.selectorText)) css += ir.selectorText.split(',').map(x => '#druck.pdf ' + x.trim()).join(',') + '{' + ir.style.cssText + '}';
+  }
+  const st = document.createElement('style'); st.id = 'pdfStil'; st.textContent = css; document.head.append(st);
+}
+async function pdfBauen() {
+  const key = JAHR + '-' + monat;
+  if (druckKey !== key) await druckBauen();
+  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612241445'), skript('lib/jspdf.umd.min.js?v=202612241445')]);
+  await pdfLibs; druckStilFuerPdf();
+  const el = $('#druck'); el.classList.add('pdf');
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const cv = await html2canvas(el, { scale: 2.6, backgroundColor: '#ffffff', useCORS: true, logging: false });
+    const doc = new jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    let w = 194, h = cv.height * w / cv.width; if (h > 281) { w = w * 281 / h; h = 281; }
+    doc.addImage(cv.toDataURL('image/jpeg', .92), 'JPEG', 8 + (194 - w) / 2, 8, w, h);
+    const name = `THAETER_calendar_${MON[monat - 1]}_${JAHR}.pdf`;
+    pdfDatei = new File([doc.output('blob')], name, { type: 'application/pdf' });
+    if (key === JAHR + '-' + monat) pdfKey = key;
+  } finally { el.classList.remove('pdf'); }
+}
+function pdfTeilen() {
+  if (!pdfDatei) return;
+  const daten = { files: [pdfDatei], title: pdfDatei.name };
+  if (navigator.canShare && navigator.canShare(daten)) navigator.share(daten).catch(() => {});
+  else window.open(URL.createObjectURL(pdfDatei), '_blank');
+}
 function drucken() {
   const key = JAHR + '-' + monat;
+  if (HOME_APP) {
+    if (pdfKey === key && pdfDatei) { pdfTeilen(); return; }
+    const b = $('#kDruck'); b.classList.add('lädt');
+    clearTimeout(druckTimer); pdfBauen().then(() => { b.classList.remove('lädt'); jetztDrucken(); }).catch(() => { b.classList.remove('lädt'); alert('Das Druckblatt konnte nicht erstellt werden.'); });
+    return;
+  }
   if (druckKey === key) { document.body.classList.add('druckt'); window.print(); return; }
   const b = $('#kDruck'); b.classList.add('lädt');
   clearTimeout(druckTimer); druckBauen().then(() => { b.classList.remove('lädt'); jetztDrucken(); });
 }
 function jetztDrucken() {
   let d = $('#druckBereit');
-  if (!d) { d = document.createElement('div'); d.id = 'druckBereit'; d.innerHTML = '<div><b>🖨️ Druckblatt ist fertig</b><button class="pille" id="drJa">Jetzt drucken</button><button class="pille" id="drNein">Abbrechen</button></div>'; document.body.append(d);
-    d.querySelector('#drJa').onclick = () => { d.classList.remove('show'); document.body.classList.add('druckt'); window.print(); };
+  if (!d) { d = document.createElement('div'); d.id = 'druckBereit'; d.innerHTML = '<div><b>🖨️ Druckblatt ist fertig</b><button class="pille" id="drJa">' + (HOME_APP ? 'Teilen &amp; drucken' : 'Jetzt drucken') + '</button><button class="pille" id="drNein">Abbrechen</button></div>'; document.body.append(d);
+    d.querySelector('#drJa').onclick = () => { d.classList.remove('show'); if (HOME_APP) { pdfTeilen(); return; } document.body.classList.add('druckt'); window.print(); };
     d.querySelector('#drNein').onclick = () => d.classList.remove('show'); }
   d.classList.add('show');
 }
