@@ -239,7 +239,7 @@ const SENDER = [['bigFM 2000er', 'https://stream.bigfm.de/2000er/mp3-128'], ['bi
 let rIdx = -1; const radio = $('#radio');
 function radioSet(i) {
   rIdx = i; const btn = $('#radioBtn'); setTimeout(() => document.querySelectorAll('.kradio').forEach(k => { k.setAttribute('aria-pressed', btn.getAttribute('aria-pressed')); k.querySelector('.radio-lbl').textContent = $('#radioLbl').textContent.replace('90s Radio', 'Radio'); }), 0);
-  if (i < 0) { radio.pause(); radio.removeAttribute('src'); radio.load(); btn.setAttribute('aria-pressed', 'false'); $('#radioLbl').textContent = '90s Radio'; return; }
+  if (i < 0) { radio.pause(); radio.removeAttribute('src'); radio.load(); btn.setAttribute('aria-pressed', 'false'); $('#radioLbl').textContent = 'Radio'; return; }
   setMusic(false); radio.src = SENDER[i][1]; radio.play().catch(() => {}); btn.setAttribute('aria-pressed', 'true'); $('#radioLbl').textContent = SENDER[i][0] + (i < SENDER.length - 1 ? ' ›' : ' ■');
 }
 function radioAus() { if (rIdx >= 0) radioSet(-1); }

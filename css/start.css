@@ -168,3 +168,6 @@ body[data-view=planer] #tmUhr{right:max(40px,env(safe-area-inset-right))}
 #kNacht[hidden]{display:none}
 #kNacht b{font:900 120px/1 Nunito,sans-serif;color:#3a2a33}
 #kNacht span{font:700 18px Nunito,sans-serif;color:#2a1f26}
+
+/* Radio auf der moments-Seite: gleiche Schrift wie „‹ zurück“ */
+#radioBtn .rl,#radioBtn[aria-pressed="true"] .rl{font:700 16px/1.15 Nunito,sans-serif!important}
