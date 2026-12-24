@@ -33,19 +33,22 @@
 
   /* Medien (Fotos, Videos, Musik): einmal laden, danach aus dem Gerätespeicher */
   const urls = new Map();
+  /* Safari spielt Musik/Videos aus dem Speicher nur mit passendem Dateityp ab – GitHub liefert „octet-stream“ */
+  const TYP = { mp3: 'audio/mpeg', m4a: 'audio/mp4', mp4: 'video/mp4', mov: 'video/quicktime', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', json: 'application/json' };
+  const typisiert = (b, path) => { const t = TYP[(path.split('.').pop() || '').toLowerCase()]; return t && b.type !== t ? new Blob([b], { type: t }) : b; };
   async function url(path) {
     if (urls.has(path)) return urls.get(path);
     const p = (async () => {
       const key = 'https://medien.regal/' + path;
       let cache = null;
       const frisch = /\.json$/.test(path);
-      try { cache = await caches.open(CACHE); const hit = await cache.match(key); if (hit && !(frisch && navigator.onLine)) return URL.createObjectURL(await hit.blob()); } catch {}
+      try { cache = await caches.open(CACHE); const hit = await cache.match(key); if (hit && !(frisch && navigator.onLine)) return URL.createObjectURL(typisiert(await hit.blob(), path)); } catch {}
       if (!ready()) throw new Error('kein Token');
       const c = cfg();
       let r;
       try { r = await gh(`/repos/${c.owner}/${c.repo}/contents/${enc(path)}?ref=${encodeURIComponent(c.branch)}`, { headers: { Accept: 'application/vnd.github.raw+json' } }); }
-      catch (e) { const hit = cache && await cache.match(key).catch(() => null); if (hit) return URL.createObjectURL(await hit.blob()); throw e; }
-      const b = await r.blob();
+      catch (e) { const hit = cache && await cache.match(key).catch(() => null); if (hit) return URL.createObjectURL(typisiert(await hit.blob(), path)); throw e; }
+      const b = typisiert(await r.blob(), path);
       try { if (cache) await cache.put(key, new Response(b, { headers: { 'Content-Type': b.type || 'application/octet-stream' } })); } catch {}
       return URL.createObjectURL(b);
     })();

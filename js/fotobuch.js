@@ -109,7 +109,7 @@ function build(b, P) {
 
 /* ---------- Musik ---------- */
 let pf = null, cur = null;
-const song = $('#song'); song.volume = .6; let si = 0, songDir = MUSIK;
+const song = $('#song'); song.volume = .6; song.preload = 'auto'; let si = 0, songDir = MUSIK;
 async function load(i) { si = (i + SONGS.length) % SONGS.length; $('#mtitle').textContent = SONGS[si].t; try { song.src = await Store.url(songDir + '/' + SONGS[si].f); } catch {} }
 song.addEventListener('ended', () => { load(si + 1).then(() => song.play().catch(() => {})); });
 $('#mnext').addEventListener('click', () => { load(si + 1).then(() => setMusic(true)); });
@@ -164,6 +164,7 @@ async function open(id, startAt) { curId = id;
   const b = BOOKS.find(x => x.id === id); if (!b) return;
   if (!Store.ready()) { window.Einstellungen && Einstellungen.open('Zum Anschauen der Fotobücher bitte einmal den Zugang eintragen.'); return; }
   cur = b; curDir = b.dir;
+  if (!song.src) load(si);   // Musik vorab laden, damit der Musik-Knopf sofort (direkt beim Tippen) abspielen kann – nötig für iPad/iPhone
   show('reader'); $('#rtitle').textContent = `${b.id} · ${b.title}`;
   const host = $('#stage'); host.innerHTML = '<div id="book"><p class="laden">Buch wird geladen …</p></div>';
   try {
