@@ -178,3 +178,21 @@ body[data-view=planer] #tmUhr{right:max(40px,env(safe-area-inset-right))}
   #spines .tm-main .wall{flex:none;width:min(100%,calc((100dvh - 625px) * 1.38));padding-top:clamp(30px,4vw,48px)}
   #spines .kork{width:100%;margin-top:clamp(10px,1.6vh,18px)}
 }
+/* iPad Hochformat: Pinnwand in 3 Spalten – Alben | Zettel untereinander (Shopping-Größe) | Funktionsknöpfe */
+@media (min-width:601px) and (max-width:1100px) and (orientation:portrait){
+  #spines .kork{display:grid;grid-template-columns:1.05fr 1fr .9fr;grid-template-rows:repeat(3,auto);align-items:center;align-content:center;column-gap:clamp(18px,3vw,30px);row-gap:clamp(12px,1.6vh,18px);padding:clamp(18px,2.4vw,26px) clamp(16px,2.4vw,26px)}
+  #spines .kork .pin,#spines .kork .knopf,#spines .kork-kn .radio{width:auto;order:0;align-self:center}
+  #spines .kork .pol{grid-column:1;grid-row:1/4}
+  #spines #toLess{grid-column:2;grid-row:1}
+  #spines #toKal{grid-column:2;grid-row:2}
+  #spines #toShop{grid-column:2;grid-row:3}
+  #spines .kork-kn,#spines .kn-zwei{display:contents}
+  #spines #neuTermin{grid-column:3;grid-row:1}
+  #spines #neuEinkauf{grid-column:3;grid-row:2}
+  #spines #radioBtn{grid-column:3;grid-row:3}
+  #spines .kork .knopf{flex:none;min-height:52px;font-size:15px}
+  #spines .kork .zettel{padding:12px 8px 9px}
+}
+@media (min-width:601px) and (max-width:1100px) and (orientation:portrait){
+  #spines .tm-main .wall{width:min(100%,calc((100dvh - 600px) * 1.38))}
+}
