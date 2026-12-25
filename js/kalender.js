@@ -332,7 +332,7 @@ function druckStilFuerPdf() {
 async function pdfBauen() {
   const key = JAHR + '-' + monat;
   if (druckKey !== key) await druckBauen();
-  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612251100'), skript('lib/jspdf.umd.min.js?v=202612251100')]);
+  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612251115'), skript('lib/jspdf.umd.min.js?v=202612251115')]);
   await pdfLibs; druckStilFuerPdf();
   const el = $('#druck'); el.classList.add('pdf');
   try {
@@ -477,24 +477,29 @@ async function wand() {
     if (an && !wandLock && navigator.wakeLock) { wandLock = await navigator.wakeLock.request('screen'); wandLock.addEventListener('release', () => { wandLock = null; if (localStorage.getItem('regal.wand') === '1' && !document.hidden) setTimeout(wand, 1000); }); }
     else if (!an && wandLock && !(window.Shopping && document.body.dataset.view === 'shopping')) { await wandLock.release(); wandLock = null; }
   } catch { wandLock = null; }
-  wachVideo(an && !wandLock);
+  wachVideo(an && (IOS || !wandLock));   // iOS meldet die Sperre oft, hält sie in Home-Bildschirm-Apps aber nicht – dort immer zusätzlich das Video
 }
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 /* Ersatz, falls iOS die Bildschirmsperre nicht hergibt: winziges stummes Endlos-Video hält das iPad wach */
 let wachV = null;
 function wachVideo(an) {
   if (!an) { if (wachV) wachV.pause(); return; }
   if (!wachV) {
+    // wie NoSleep: kurzes Video mit (stiller) Tonspur, kein loop-Attribut (iOS ignoriert Endlos-Videos), sondern selbst zurückspulen
     wachV = document.createElement('video');
-    Object.assign(wachV, { muted: true, loop: true, playsInline: true, src: 'lib/wach.mp4' });
-    wachV.setAttribute('muted', ''); wachV.setAttribute('playsinline', ''); wachV.setAttribute('aria-hidden', 'true');
+    Object.assign(wachV, { muted: true, playsInline: true, src: 'lib/wach.mp4?v=2' });
+    wachV.setAttribute('muted', ''); wachV.setAttribute('playsinline', ''); wachV.setAttribute('webkit-playsinline', ''); wachV.setAttribute('aria-hidden', 'true'); wachV.title = 'wach';
     wachV.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
+    wachV.addEventListener('timeupdate', () => { if (wachV.currentTime > 2.5) wachV.currentTime = .5; });
+    wachV.addEventListener('ended', () => { wachV.currentTime = 0; wachV.play().catch(() => {}); });
     document.body.appendChild(wachV);
   }
   if (wachV.paused) wachV.play().catch(() => {});
 }
 // Jeder Tipp holt die Sperre zurück, falls iOS sie zwischendurch freigegeben hat
-document.addEventListener('pointerdown', () => { if (localStorage.getItem('regal.wand') === '1' && (!wandLock || (wachV && wachV.paused && !wandLock))) wand(); }, { passive: true, capture: true });
-setInterval(() => { if (localStorage.getItem('regal.wand') === '1' && !wandLock && !document.hidden) wand(); }, 30000);
+document.addEventListener('pointerdown', () => { if (localStorage.getItem('regal.wand') !== '1') return; if (!wandLock || (IOS && (!wachV || wachV.paused))) wand(); }, { passive: true, capture: true });
+document.addEventListener('touchend', () => { if (localStorage.getItem('regal.wand') === '1' && wachV && wachV.paused) wachV.play().catch(() => {}); }, { passive: true, capture: true });
+setInterval(() => { if (localStorage.getItem('regal.wand') === '1' && !document.hidden && (!wandLock || (IOS && (!wachV || wachV.paused)))) wand(); }, 15000);
 function wandRuhe() {
   clearTimeout(wandIdle);
   if (localStorage.getItem('regal.wand') !== '1') return;
