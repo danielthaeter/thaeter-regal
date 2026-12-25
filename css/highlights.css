@@ -1,0 +1,56 @@
+/* Zweites Easter Egg: Brief „100 Highlights von Julia & Sophia“ */
+#shelf .cf-sub{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.cfb.jsbrief{background:transparent;overflow:visible;box-shadow:none}
+.cfb.jsbrief::before{display:none}
+.cfb.jsbrief .br{position:absolute;inset:0;display:block;border-radius:8px;perspective:900px}
+.cfb.jsbrief .br.wartet{opacity:0;transform:translate(-60vw,-80vh) rotate(-25deg)}
+.cfb.jsbrief .br.segelt{animation:jsSegeln 1.5s cubic-bezier(.25,.8,.35,1) both}
+@keyframes jsSegeln{0%{opacity:1;transform:translate(-60vw,-80vh) rotate(-25deg)}35%{transform:translate(-25vw,-30vh) rotate(12deg)}65%{transform:translate(-6vw,-6vh) rotate(-6deg)}85%{transform:translate(0,-8px) rotate(2deg)}100%{opacity:1;transform:none}}
+
+/* Innen: das Album-Cover */
+.cfb.jsbrief .br-innen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;text-align:center;padding:12%;
+  background:radial-gradient(circle at 30% 20%,#fff6 0 2px,transparent 3px) 0 0/26px 26px,linear-gradient(155deg,#ffd6e6,#f2a7c8 45%,#b9a3ef);box-shadow:0 18px 40px #3b234055;color:#4a1430}
+.cfb.jsbrief .br-innen b{font:900 clamp(64px,9vw,104px)/.9 'Baloo 2',Nunito,sans-serif;color:#fff;text-shadow:0 3px 0 #d2558d,0 6px 18px #9b2c6a66}
+.cfb.jsbrief .br-innen em{font:400 clamp(34px,4.6vw,52px)/1 Yellowtail,cursive;font-style:normal;color:#fff;text-shadow:0 2px 8px #b0366f88}
+.cfb.jsbrief .br-innen small{font:800 clamp(15px,1.9vw,20px)/1.2 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-top:.6em}
+.cfb.jsbrief .br-glanz{position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,#fff8 50%,transparent 58%);animation:jsGlanz 4s ease-in-out infinite}
+@keyframes jsGlanz{0%,45%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+
+/* Umschlag mit Adresse, Briefmarke, Klappe und Wachssiegel */
+.cfb.jsbrief .br-umschlag{position:absolute;inset:0;border-radius:inherit;box-shadow:0 18px 40px #3b234044;
+  background:linear-gradient(135deg,transparent 49.6%,#e6d3bf 50%,transparent 50.4%),linear-gradient(225deg,transparent 49.6%,#e6d3bf 50%,transparent 50.4%),linear-gradient(170deg,#fbf3e7,#f1e2cf);
+  transition:transform .8s cubic-bezier(.5,-.3,.6,1) .25s,opacity .6s .45s}
+.cfb.jsbrief .br-adr{position:absolute;left:12%;right:12%;bottom:14%;text-align:center;font:400 clamp(30px,4vw,44px)/1 Kalam,Yellowtail,cursive;color:#7a3f5c;border-bottom:2px dashed #cfae94;padding-bottom:.2em}
+.cfb.jsbrief .br-marke{position:absolute;right:9%;top:46%;width:22%;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f7a8c6;color:#fff;font:900 22px/1 Nunito,sans-serif;
+  outline:3px dotted #fbf3e7;outline-offset:-4px;transform:rotate(6deg);box-shadow:0 2px 5px #0002}
+.cfb.jsbrief .br-marke i{font:800 10px/1.4 Nunito,sans-serif;font-style:normal;letter-spacing:.1em}
+.cfb.jsbrief .br-klappe{position:absolute;left:0;right:0;top:0;height:52%;transform-origin:50% 0;
+  background:linear-gradient(170deg,#f6e8d6,#ead6be);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 3px 3px #0002);transition:transform .6s ease-in}
+.cfb.jsbrief .br-siegel{position:absolute;left:50%;top:52%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50% 46% 52% 48%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%,#ef6f9d,#b8235c 60%,#8d1645);box-shadow:0 3px 8px #6d103955,inset 0 -3px 6px #0003,inset 0 3px 4px #fff4;
+  font:900 clamp(20px,2.8vw,30px)/1 'Cormorant Garamond',serif;color:#ffd6e4;text-shadow:0 -1px 0 #6d1039;transition:transform .45s,opacity .45s}
+.cfb.jsbrief .br-siegel em{font-style:italic;font-size:.75em;margin:0 .05em}
+.cfb.jsbrief .br.segelt .br-siegel{animation:jsPuls 2.4s ease-in-out 1.6s infinite}
+@keyframes jsPuls{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+
+/* öffnen */
+.cfb.jsbrief .br.auf .br-siegel{animation:none;transform:translate(-50%,-50%) scale(1.4) rotate(25deg);opacity:0}
+.cfb.jsbrief .br.auf .br-klappe{transform:rotateX(180deg)}
+.cfb.jsbrief .br.auf .br-umschlag,.cfb.jsbrief .br.auf .br-klappe{opacity:0;transform:translateY(115%) rotate(4deg)}
+.cfb.jsbrief .br.auf .br-klappe{transition:transform .5s ease-in,opacity .4s .5s}
+
+/* Karte, solange das Album noch leer ist */
+#jsKarte{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:#2a102099;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+#jsKarte.an{opacity:1}#jsKarte.weg{opacity:0}
+#jsKarte .jk{width:min(88vw,520px);padding:34px 30px 30px;border-radius:22px;text-align:center;color:#4a1430;transform:translateY(24px) scale(.96);transition:transform .45s cubic-bezier(.3,1.4,.5,1);
+  background:radial-gradient(circle at 30% 20%,#fff8 0 2px,transparent 3px) 0 0/26px 26px,linear-gradient(160deg,#fff1f6,#ffd6e6 50%,#e3d6ff);box-shadow:0 30px 70px #0006}
+#jsKarte.an .jk{transform:none}
+#jsKarte .jk-k{margin:0;font:800 13px/1 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c2427d}
+#jsKarte h2{margin:.35em 0 .4em;font:900 clamp(34px,7vw,52px)/1 'Baloo 2',Nunito,sans-serif;color:#d2558d}
+#jsKarte .jk-rahmen{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:6px auto 18px;width:86%}
+#jsKarte .jk-rahmen i{aspect-ratio:1;border-radius:6px;background:#fff;border:2px dashed #f0a8c6;transform:rotate(var(--r));box-shadow:0 3px 8px #b0366f22;animation:jsWarte 2.2s ease-in-out infinite}
+#jsKarte .jk-rahmen i:nth-child(odd){animation-delay:.4s}
+@keyframes jsWarte{50%{background:#ffe6f0}}
+#jsKarte .jk-t{margin:0 0 .6em;font:600 clamp(16px,2.6vw,19px)/1.45 Nunito,sans-serif}
+#jsKarte .jk-u{margin:0;font:400 clamp(30px,5vw,40px)/1 Yellowtail,cursive;color:#b8235c}
+#jsKarte .jk-x{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#b8235c;font:700 28px/1 Nunito,sans-serif;box-shadow:0 4px 14px #0003}
