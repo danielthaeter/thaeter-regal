@@ -1,0 +1,74 @@
+/* Stil „Schultüten-Bunt“ (Fotobuch 2016) – gilt nur für Bücher mit stil:'schultuete'
+   Konfetti, kräftige Farbrahmen, Schultüten und fröhliche Comic-Schrift – das Einschulungsjahr */
+.stil-schultuete{--st-pink:#ff5fa2;--st-tuerkis:#2ec4d6;--st-gelb:#ffc928;--st-lila:#8f5cf7;--st-ink:#4b2a63}
+.stil-schultuete .page{color:var(--st-ink);container-type:size;
+  background:radial-gradient(circle,#ff5fa28c 0 .65cqw,#0000 .75cqw) 1.3cqw 2.6cqw/18cqw 17cqw,radial-gradient(circle,#2ec4d68c 0 .5cqw,#0000 .6cqw) 9cqw 10cqw/19cqw 15cqw,
+   radial-gradient(circle,#ffc9288c 0 .65cqw,#0000 .75cqw) 14cqw 1.3cqw/15cqw 20cqw,radial-gradient(circle,#8f5cf78c 0 .5cqw,#0000 .6cqw) 5cqw 14cqw/21cqw 18cqw,#fff8ec}
+.stil-schultuete .page::after{content:"";position:absolute;left:0;right:0;top:0;height:2cqw;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(90deg,var(--st-pink) 0 8cqw,var(--st-gelb) 8cqw 16cqw,var(--st-tuerkis) 16cqw 24cqw,var(--st-lila) 24cqw 32cqw)}
+.stil-schultuete .page.pink{background:radial-gradient(circle,#fff9 0 .6cqw,#0000 .7cqw) 2cqw 3cqw/16cqw 15cqw,radial-gradient(circle,#ffc928aa 0 .5cqw,#0000 .6cqw) 9cqw 10cqw/18cqw 16cqw,linear-gradient(160deg,#ffe1ee,#ffc6de)}
+.stil-schultuete .page.tuerkis{background:radial-gradient(circle,#fff9 0 .6cqw,#0000 .7cqw) 2cqw 3cqw/16cqw 15cqw,radial-gradient(circle,#ff5fa288 0 .5cqw,#0000 .6cqw) 9cqw 10cqw/18cqw 16cqw,linear-gradient(160deg,#dff7fa,#bdeef3)}
+.stil-schultuete .page.gelb{background:radial-gradient(circle,#fff9 0 .6cqw,#0000 .7cqw) 2cqw 3cqw/16cqw 15cqw,radial-gradient(circle,#8f5cf777 0 .5cqw,#0000 .6cqw) 9cqw 10cqw/18cqw 16cqw,linear-gradient(160deg,#fff4cc,#ffe48a)}
+.stil-schultuete .page.lila{color:#fff;background:radial-gradient(circle,#ffc928bb 0 .55cqw,#0000 .65cqw) 2cqw 3cqw/16cqw 15cqw,radial-gradient(circle,#2ec4d6bb 0 .5cqw,#0000 .6cqw) 9cqw 10cqw/18cqw 16cqw,radial-gradient(circle,#ff5fa2bb 0 .5cqw,#0000 .6cqw) 13cqw 6cqw/20cqw 19cqw,linear-gradient(160deg,#6b3fd6,#4b2a9e)}
+.stil-schultuete .tw,.stil-schultuete .st,.stil-schultuete .bl{display:none}
+
+/* Fotos mit dicken bunten Rahmen – reihum in vier Farben */
+.stil-schultuete .ph{--c:var(--st-pink);background:var(--c);padding:1.3cqw;border-radius:2.4cqw;box-shadow:0 1.4cqw 2.6cqw -1cqw #4b2a6366}
+.stil-schultuete .ph:nth-child(4n+2){--c:var(--st-tuerkis)}.stil-schultuete .ph:nth-child(4n+3){--c:var(--st-gelb)}.stil-schultuete .ph:nth-child(4n+4){--c:var(--st-lila)}
+.stil-schultuete .page.pink .ph:nth-child(4n+1){--c:var(--st-lila)}.stil-schultuete .page.lila .ph:nth-child(4n+4){--c:var(--st-pink)}
+.stil-schultuete .ph img,.stil-schultuete .ph video{border-radius:1.2cqw}
+.stil-schultuete .page.in .ph{animation:hopser .7s cubic-bezier(.2,1.6,.4,1) both}
+.stil-schultuete .page.in .ph:nth-child(2){animation-delay:.12s}.stil-schultuete .page.in .ph:nth-child(3){animation-delay:.24s}.stil-schultuete .page.in .ph:nth-child(4){animation-delay:.36s}
+@keyframes hopser{from{opacity:0;transform:scale(.6) rotate(6deg)}to{opacity:1;transform:none}}
+
+/* Überschriften: Comic-Schrift mit Konturschatten, Unterzeile als Sticker */
+.stil-schultuete header{text-align:left;padding-left:2cqw}
+.stil-schultuete header h3,.stil-schultuete .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--st-pink);animation:none!important;
+  font:400 8.4cqw/1.05 'Luckiest Guy',sans-serif;color:var(--st-pink);-webkit-text-stroke:.3cqw #fff;text-shadow:.6cqw .6cqw 0 var(--st-tuerkis);padding-top:.1em}
+.stil-schultuete .page.lila header h3{-webkit-text-fill-color:var(--st-gelb);color:var(--st-gelb);text-shadow:.6cqw .6cqw 0 var(--st-pink)}
+.stil-schultuete header p{display:inline-block;margin-top:.8cqw;padding:.5cqw 1.8cqw;border-radius:5cqw;background:var(--st-lila);color:#fff;font:600 2.4cqw Fredoka,sans-serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-2deg)}
+.stil-schultuete .page.lila header p{background:var(--st-pink)}
+.stil-schultuete .cap,.stil-schultuete .page:not(.HERO) .cap.hand{font:600 4cqw/1.25 Fredoka,sans-serif;color:var(--st-ink);text-align:center}
+.stil-schultuete .page.lila .cap{color:#fff}
+.stil-schultuete .no{font:400 3.2cqw 'Luckiest Guy',sans-serif;color:var(--st-lila)}
+.stil-schultuete .page.lila .no{color:var(--st-gelb)}
+
+/* Deko: kleine Schultüte */
+.stil-schultuete .tuete{position:absolute;z-index:5;width:7cqw;height:12cqw;pointer-events:none;transform:rotate(var(--r,14deg))}
+.stil-schultuete .page.in .tuete{animation:wackeln 2.6s ease-in-out infinite}
+@keyframes wackeln{0%,100%{transform:rotate(var(--r,14deg))}50%{transform:rotate(calc(var(--r,14deg) - 10deg))}}
+
+/* Kapitelseite (HERO): großes Foto im dicken Rahmen, Titel auf einem Sticker */
+.stil-schultuete .HERO .full{inset:7% 8% 27% 8%;padding:1.6cqw;border-radius:3cqw;background:var(--st-pink);box-shadow:0 2cqw 4cqw -1cqw #4b2a6388}
+.stil-schultuete .page.pink.HERO .full{background:var(--st-lila)}.stil-schultuete .page.gelb.HERO .full{background:var(--st-tuerkis)}.stil-schultuete .page.lila.HERO .full{background:var(--st-gelb)}
+.stil-schultuete .HERO .full img,.stil-schultuete .HERO .full video{border-radius:1.6cqw}
+.stil-schultuete .HERO .over{left:8%;right:8%;bottom:4%;padding:1.8cqw 3cqw 2cqw;border:0;border-radius:3cqw;background:#fff!important;box-shadow:0 0 0 .6cqw var(--st-gelb),0 1.6cqw 3cqw -1cqw #4b2a6366;animation:none;text-align:center;transform:rotate(-1.5deg);transition:transform .7s,opacity .7s}
+.stil-schultuete .HERO .over h3{font-size:8.6cqw}
+.stil-schultuete .HERO .over p{display:inline-block;margin-top:.4cqw;padding:.4cqw 1.6cqw;border-radius:5cqw;background:var(--st-lila);color:#fff;font:600 2.2cqw Fredoka,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.stil-schultuete .HERO .over .cap{font:600 4.2cqw/1.2 Fredoka,sans-serif;color:var(--st-ink);margin-top:.6cqw}
+.stil-schultuete .HERO .over.small{left:auto;right:8%;max-width:70%}
+.stil-schultuete .HERO .over.weg{transform:rotate(-1.5deg)!important;opacity:1;pointer-events:auto}
+.stil-schultuete .brief{display:none}
+.stil-schultuete .page.in.HERO .full img{animation:stkb 12s ease-out both}
+@keyframes stkb{from{transform:scale(1.1)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-schultuete .cover{background:radial-gradient(circle,#ff5fa2 0 .8cqw,#0000 .9cqw) 2cqw 3cqw/16cqw 15cqw,radial-gradient(circle,#2ec4d6 0 .7cqw,#0000 .8cqw) 9cqw 10cqw/18cqw 16cqw,radial-gradient(circle,#ffc928 0 .8cqw,#0000 .9cqw) 13cqw 2cqw/15cqw 19cqw,radial-gradient(circle,#8f5cf7 0 .7cqw,#0000 .8cqw) 5cqw 13cqw/20cqw 17cqw,#fff8ec!important}
+.stil-schultuete .cover .frame{border:0;padding:1.6cqw;border-radius:3cqw;background:var(--st-pink);box-shadow:0 2cqw 5cqw -1cqw #4b2a6388;max-height:58%}
+.stil-schultuete .cover .frame img{border-radius:1.6cqw}
+.stil-schultuete .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--st-pink);color:var(--st-pink);animation:none!important;font:400 12cqw/1.05 'Luckiest Guy',sans-serif;-webkit-text-stroke:.4cqw #fff;text-shadow:.8cqw .8cqw 0 var(--st-tuerkis)}
+.stil-schultuete .cover h1:not([style])::before{content:"Hurra, Schulkind!";display:block;font:600 3cqw Fredoka,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--st-lila);-webkit-text-stroke:0;text-shadow:none;margin-bottom:.8cqw}
+.stil-schultuete .cover .sub{color:var(--st-lila);font:600 2.8cqw Fredoka,sans-serif;letter-spacing:.1em}
+.stil-schultuete .cover .yr{color:var(--st-ink)}
+.stil-schultuete .ttl{background:radial-gradient(circle,#ff5fa266 0 .6cqw,#0000 .7cqw) 2cqw 3cqw/16cqw 15cqw,radial-gradient(circle,#2ec4d666 0 .5cqw,#0000 .6cqw) 9cqw 10cqw/18cqw 16cqw,#fff8ec!important}
+.stil-schultuete .ttl blockquote{font:600 5.4cqw/1.35 Fredoka,sans-serif;color:var(--st-ink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-schultuete .ttl blockquote span:nth-child(3n){color:var(--st-pink)}
+.stil-schultuete .ttl blockquote span:nth-child(3n+1){color:var(--st-lila)}
+.stil-schultuete .ttl .spark{color:var(--st-gelb)}
+.stil-schultuete .ttl p{color:var(--st-ink)}
+.stil-schultuete .badge{background:var(--st-gelb)!important;color:var(--st-ink)!important}
+.stil-schultuete .film{background:var(--st-ink);border-radius:1.6cqw}
+.stil-schultuete .jjw{border-color:#d0457a;color:#d0457a}
+/* Eingepasste Fotos behalten ihren Farbrahmen */
+.stil-schultuete .ph.blurbg{background:var(--c)!important}
+.stil-schultuete .ph.blurbg::before{inset:1.3cqw;border-radius:1.2cqw;transform:none;clip-path:inset(0 round 1.2cqw)}

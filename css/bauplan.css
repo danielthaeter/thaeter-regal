@@ -1,0 +1,83 @@
+/* Stil „Bauplan & Hausbuch“ (Fotobuch 2014) – gilt nur für Bücher mit stil:'bauplan'
+   Blaupause mit Raster, Fotos mit Klebeband, Umzugskarton-Etiketten – jedes Kapitel ein Raum */
+.stil-bauplan{--bp-blau:#1d4f86;--bp-hell:#cfe4ff;--bp-kraft:#c8955a;--bp-ink:#1d3557}
+.stil-bauplan .page{color:#eaf3ff;container-type:size;
+  background:linear-gradient(#ffffff14 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(90deg,#ffffff14 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,
+   linear-gradient(#ffffff2a 1px,#0000 1px) 0 0/14cqw 14cqw,linear-gradient(90deg,#ffffff2a 1px,#0000 1px) 0 0/14cqw 14cqw,var(--bp-blau)}
+.stil-bauplan .page::after{content:"";position:absolute;inset:2.6cqw;border:.25cqw solid #ffffffa8;outline:1px solid #ffffff50;outline-offset:.8cqw;pointer-events:none;z-index:1}
+.stil-bauplan .page.nacht{background:linear-gradient(#ffffff10 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(90deg,#ffffff10 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,radial-gradient(ellipse at 50% 0,#22406e,#0d1d36 75%)}
+.stil-bauplan .page.weiss{color:var(--bp-ink);background:linear-gradient(#1d4f8618 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(90deg,#1d4f8618 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(#1d4f8630 1px,#0000 1px) 0 0/14cqw 14cqw,linear-gradient(90deg,#1d4f8630 1px,#0000 1px) 0 0/14cqw 14cqw,#f4f8fc}
+.stil-bauplan .page.weiss::after{border-color:#1d4f8680;outline-color:#1d4f8640}
+.stil-bauplan .page.kraft{color:#3b2410;background:radial-gradient(#0000 60%,#6b44201c),repeating-linear-gradient(90deg,#c8955a 0 .6cqw,#c3904f .6cqw 1.1cqw),#c8955a}
+.stil-bauplan .page.kraft::after{border:.35cqw dashed #8b5e30a0;outline:0}
+.stil-bauplan .page.gruen{background:linear-gradient(#ffffff14 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(90deg,#ffffff14 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(160deg,#2f6b4f,#1f4d39)}
+.stil-bauplan .tw,.stil-bauplan .st,.stil-bauplan .bl{display:none}
+
+/* Fotos: weißer Rand, Klebeband an den Ecken */
+.stil-bauplan .ph{background:#fff;padding:1cqw;border-radius:.2cqw;box-shadow:0 1.4cqw 3cqw -1cqw #000a;overflow:visible}
+.stil-bauplan .ph::before,.stil-bauplan .ph::after{content:"";position:absolute;z-index:3;width:9cqw;height:2.6cqw;background:#f4e7b8cc;top:-1.1cqw;box-shadow:0 .1cqw .2cqw #0003;pointer-events:none}
+.stil-bauplan .ph::before{left:-2.2cqw;transform:rotate(-35deg)}
+.stil-bauplan .ph::after{right:-2.2cqw;transform:rotate(35deg)}
+.stil-bauplan .film .ph::before,.stil-bauplan .film .ph::after{display:none}
+.stil-bauplan .page.in .ph{animation:bauen .7s cubic-bezier(.2,1.2,.4,1) both}
+.stil-bauplan .page.in .ph:nth-child(2){animation-delay:.12s}.stil-bauplan .page.in .ph:nth-child(3){animation-delay:.24s}.stil-bauplan .page.in .ph:nth-child(4){animation-delay:.36s}
+@keyframes bauen{from{opacity:0;transform:translateY(3cqw) rotate(-3deg)}to{opacity:1;transform:none}}
+
+/* Überschriften wie mit Bleistift auf dem Plan */
+.stil-bauplan header h3,.stil-bauplan .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#fff;animation:none!important;
+  font:400 8cqw/1.05 'Patrick Hand',cursive;color:#fff;text-shadow:none}
+.stil-bauplan .page.weiss header h3{-webkit-text-fill-color:var(--bp-blau);color:var(--bp-blau)}
+.stil-bauplan .page.kraft header h3{-webkit-text-fill-color:#3b2410;color:#3b2410}
+.stil-bauplan header p{margin-top:.8cqw;font:400 2.4cqw 'Special Elite',monospace;letter-spacing:.22em;text-transform:uppercase;color:#a9cdf5}
+.stil-bauplan .page.weiss header p{color:#4f7fb5}.stil-bauplan .page.kraft header p{color:#6b4420}
+.stil-bauplan header{position:relative}
+.stil-bauplan header::after{content:"";display:block;margin:1.2cqw auto 0;width:60%;height:1.6cqw;
+  background:linear-gradient(currentColor,currentColor) 50% 50%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 0 0/1px 100% no-repeat,linear-gradient(currentColor,currentColor) 100% 0/1px 100% no-repeat;opacity:.6}
+.stil-bauplan .cap,.stil-bauplan .page:not(.HERO) .cap.hand{font:400 4.4cqw/1.25 'Patrick Hand',cursive;color:#eaf3ff;text-align:center}
+.stil-bauplan .page.weiss .cap{color:var(--bp-ink)}.stil-bauplan .page.kraft .cap{color:#3b2410}
+.stil-bauplan .no{font:400 2.2cqw 'Special Elite',monospace;color:#cfe4ff;opacity:.85}
+.stil-bauplan .page.weiss .no{color:var(--bp-blau)}.stil-bauplan .page.kraft .no{color:#6b4420}
+
+/* Deko: Hausskizze und Umzugsetikett */
+.stil-bauplan .skizze{position:absolute;z-index:2;width:16cqw;height:11cqw;opacity:.5;pointer-events:none;color:#fff}
+.stil-bauplan .page.weiss .skizze{color:var(--bp-blau)}.stil-bauplan .page.kraft .skizze{color:#6b4420}
+.stil-bauplan .etikett{position:absolute;z-index:6;background:var(--bp-kraft);color:#3b2410;font:400 1.6cqw/1.25 'Special Elite',monospace;padding:1.2cqw 1.8cqw;transform:rotate(-5deg);box-shadow:0 .6cqw 1.2cqw #0005;border:.25cqw dashed #8b5e30;pointer-events:none}
+.stil-bauplan .etikett b{display:block;font:400 2.8cqw/1 'Patrick Hand',cursive}
+
+/* Kapitelseite (HERO): großes Foto, Plan-Kopf mit Raum-Nummer */
+.stil-bauplan .HERO .full{inset:6% 7% 30% 7%;padding:1.2cqw;background:#fff;box-shadow:0 2cqw 4cqw -1cqw #000b}
+.stil-bauplan .raum{position:absolute;z-index:7;left:7%;top:2.2%;font:400 2.3cqw 'Special Elite',monospace;letter-spacing:.2em;color:#cfe4ff;pointer-events:none}
+.stil-bauplan .page.weiss .raum{color:var(--bp-blau)}.stil-bauplan .page.kraft .raum{color:#6b4420}
+.stil-bauplan .HERO .over{left:7%;right:7%;bottom:5%;padding:2.2cqw 3cqw;border:.3cqw solid #fff;border-radius:0;background:var(--bp-blau)!important;box-shadow:0 0 0 .1cqw #fff8,.8cqw .8cqw 0 #0003;animation:none;text-align:left;transition:transform .7s,opacity .7s}
+.stil-bauplan .page.weiss.HERO .over{background:#f4f8fc!important;border-color:var(--bp-blau)}
+.stil-bauplan .page.kraft.HERO .over{background:#e6c79a!important;border-color:#6b4420}
+.stil-bauplan .page.nacht.HERO .over{background:#12284a!important}
+.stil-bauplan .HERO .over h3{font-size:8.6cqw}
+.stil-bauplan .HERO .over p{color:#a9cdf5;font:400 2.2cqw 'Special Elite',monospace;letter-spacing:.18em;text-transform:uppercase;margin-top:.6cqw}
+.stil-bauplan .page.weiss.HERO .over p{color:#4f7fb5}.stil-bauplan .page.kraft.HERO .over p{color:#6b4420}
+.stil-bauplan .HERO .over .cap{font:400 4.6cqw/1.2 'Patrick Hand',cursive;color:#eaf3ff;margin-top:.6cqw;text-align:left}
+.stil-bauplan .page.weiss.HERO .over .cap{color:var(--bp-ink)}.stil-bauplan .page.kraft.HERO .over .cap{color:#3b2410}
+.stil-bauplan .HERO .over.small{left:auto;right:7%;max-width:70%}
+.stil-bauplan .HERO .over.weg{transform:none!important;opacity:1;pointer-events:auto}
+.stil-bauplan .brief{display:none}
+.stil-bauplan .page.in.HERO .full img{animation:bpkb 12s ease-out both}
+@keyframes bpkb{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-bauplan .cover{background:linear-gradient(#ffffff18 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(90deg,#ffffff18 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(#ffffff30 1px,#0000 1px) 0 0/14cqw 14cqw,linear-gradient(90deg,#ffffff30 1px,#0000 1px) 0 0/14cqw 14cqw,var(--bp-blau)!important}
+.stil-bauplan .cover .frame{border:0;padding:1.2cqw;background:#fff;border-radius:0;box-shadow:0 2cqw 5cqw -1cqw #000c;max-height:58%}
+.stil-bauplan .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#fff;color:#fff;animation:none!important;font:400 11cqw/1.05 'Patrick Hand',cursive;text-shadow:none}
+.stil-bauplan .cover h1:not([style])::before{content:"Bauplan · Hausbuch";display:block;font:400 2.8cqw 'Special Elite',monospace;letter-spacing:.3em;text-transform:uppercase;color:#a9cdf5;margin-bottom:1cqw}
+.stil-bauplan .cover .sub{color:#cfe4ff;font:400 2.6cqw 'Special Elite',monospace;letter-spacing:.14em}
+.stil-bauplan .cover .yr{color:#ffffffcc}
+.stil-bauplan .ttl{background:linear-gradient(#1d4f8618 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,linear-gradient(90deg,#1d4f8618 1px,#0000 1px) 0 0/2.8cqw 2.8cqw,#f4f8fc!important}
+.stil-bauplan .ttl blockquote{font:400 6cqw/1.3 'Patrick Hand',cursive;color:var(--bp-blau);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-bauplan .ttl blockquote span:nth-child(3n){color:#b5651d}
+.stil-bauplan .ttl .spark{color:var(--bp-kraft)}
+.stil-bauplan .ttl p{color:var(--bp-ink)}
+.stil-bauplan .badge{background:var(--bp-blau)!important;color:#fff!important}
+.stil-bauplan .film{background:#0d1d36;border-radius:.4cqw}
+.stil-bauplan .jjw{border-color:#d0457a;color:#d0457a}
+/* Unscharfer Hintergrund bei eingepassten Fotos – Klebeband nur oben rechts */
+.stil-bauplan .ph.blurbg::before{left:1cqw;top:1cqw;right:1cqw;bottom:1cqw;width:auto;height:auto;transform:none;box-shadow:none;z-index:0;background:var(--bg) center/cover;filter:blur(10px) brightness(.85);clip-path:inset(0)}
+.stil-bauplan .ph.blurbg{background:#fff!important}

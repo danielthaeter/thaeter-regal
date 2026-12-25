@@ -1,0 +1,79 @@
+/* Stil „Spieluhr & Ballett“ (Fotobuch 2015) – gilt nur für Bücher mit stil:'spieluhr'
+   Pastell, Tüll, Notenlinien, zarte Goldrahmen – jedes Kapitel ein Akt auf der kleinen Bühne */
+.stil-spieluhr{--su-pink:#9c3f80;--su-rosa:#fbe1ef;--su-lila:#ecd9f7;--su-gold:#e4c48b;--su-ink:#6e2d5d}
+.stil-spieluhr .page{color:var(--su-ink);container-type:size;
+  background:radial-gradient(#fff 0 .2cqw,#0000 .32cqw) 0 0/4.6cqw 4.6cqw,radial-gradient(#f3c6e0 0 .14cqw,#0000 .26cqw) 2.3cqw 2.3cqw/4.6cqw 4.6cqw,radial-gradient(ellipse at 30% 0%,#fff6fb 0,#fbe1ef 45%,#f1dcf4 100%)}
+.stil-spieluhr .page::before{content:"";position:absolute;left:-5%;right:-5%;top:-2cqw;height:14cqw;z-index:1;pointer-events:none;opacity:.85;
+  background:radial-gradient(ellipse at 50% 0,#ffffffd0,#ffd3ea70 55%,#0000 68%) 0 0/16cqw 14cqw repeat-x}
+.stil-spieluhr .page.lila{background:radial-gradient(#fff 0 .2cqw,#0000 .32cqw) 0 0/4.6cqw 4.6cqw,radial-gradient(ellipse at 70% 0%,#faf3ff 0,#ecd9f7 50%,#dcc6f0 100%)}
+.stil-spieluhr .page.creme{background:radial-gradient(#e4c48b55 0 .18cqw,#0000 .3cqw) 0 0/4.6cqw 4.6cqw,linear-gradient(160deg,#fffaf2,#fbeedd)}
+.stil-spieluhr .page.mint{background:radial-gradient(#fff 0 .2cqw,#0000 .32cqw) 0 0/4.6cqw 4.6cqw,linear-gradient(160deg,#f2fbf7,#d9f1e8 60%,#e6e0f6)}
+.stil-spieluhr .page.nacht{color:#fbe6f3;background:radial-gradient(#ffd6ee 0 .16cqw,#0000 .3cqw) 0 0/5.4cqw 5.4cqw,radial-gradient(ellipse 70% 55% at 50% 0%,#7a3a8a,#0000 70%),radial-gradient(ellipse 80% 40% at 50% 110%,#8a2f6b,#0000 70%),#2a1838}
+.stil-spieluhr .page.nacht::before{opacity:.25}
+.stil-spieluhr .tw,.stil-spieluhr .st,.stil-spieluhr .bl{display:none}
+
+/* Fotos im zarten Goldrahmen mit runden Ecken */
+.stil-spieluhr .ph{padding:.9cqw;border-radius:3.2cqw;background:linear-gradient(135deg,#fff,#f7e3c3 50%,#fff);box-shadow:0 0 0 .25cqw var(--su-gold),0 1.4cqw 3cqw -1cqw #9c3f8055}
+.stil-spieluhr .ph img,.stil-spieluhr .ph video{border-radius:2.5cqw}
+.stil-spieluhr .page.nacht .ph{box-shadow:0 0 0 .25cqw var(--su-gold),0 0 3cqw #ff9ed844}
+.stil-spieluhr .page.in .ph{animation:pirouette .9s cubic-bezier(.2,1.1,.4,1) both}
+.stil-spieluhr .page.in .ph:nth-child(2){animation-delay:.15s}.stil-spieluhr .page.in .ph:nth-child(3){animation-delay:.3s}.stil-spieluhr .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes pirouette{from{opacity:0;transform:scale(.85) rotate(-4deg)}to{opacity:1;transform:none}}
+
+/* Überschriften in Schreibschrift über Notenlinien */
+.stil-spieluhr header{text-align:center;position:relative}
+.stil-spieluhr header h3,.stil-spieluhr .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--su-pink);animation:none!important;
+  font:400 10cqw/1.1 'Great Vibes',cursive;color:var(--su-pink);text-shadow:0 .3cqw 0 #fff;padding-top:.1em}
+.stil-spieluhr .page.nacht header h3{-webkit-text-fill-color:#ffd6ee;color:#ffd6ee;text-shadow:0 0 2cqw #ff7fc7aa}
+.stil-spieluhr header p{margin-top:.4cqw;font:700 2.3cqw Quicksand,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#b06a9c}
+.stil-spieluhr .page.nacht header p{color:#e7b4d6}
+.stil-spieluhr header::after{content:"♪";display:block;margin:1cqw auto 0;width:70%;height:4.4cqw;font:400 3.6cqw/4.4cqw serif;color:#c785b5;text-align:left;
+  background:repeating-linear-gradient(#0000 0 .8cqw,#c79ac2aa .8cqw calc(.8cqw + 1px)) 0 0/100% 4.4cqw no-repeat}
+.stil-spieluhr .cap,.stil-spieluhr .page:not(.HERO) .cap.hand{font:700 4.6cqw/1.25 'Dancing Script',cursive;color:var(--su-ink);text-align:center}
+.stil-spieluhr .page.nacht .cap{color:#fbe6f3}
+.stil-spieluhr .no{font:400 4cqw 'Great Vibes',cursive;color:#b06a9c;opacity:.9}
+
+/* Deko: schwebende Noten */
+.stil-spieluhr .noten i{position:absolute;z-index:5;font:400 4.4cqw serif;font-style:normal;color:#c785b5;opacity:.75;pointer-events:none}
+.stil-spieluhr .page.nacht .noten i{color:#ffb3e0}
+.stil-spieluhr .page.in .noten i{animation:schweben 4s ease-in-out infinite}
+.stil-spieluhr .page.in .noten i:nth-child(2){animation-delay:2s}
+@keyframes schweben{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-1.6cqw) rotate(8deg)}}
+
+/* Kapitelseite (HERO): Bühnenbild mit Spotlicht, Titel auf einer Programmkarte */
+.stil-spieluhr .HERO .full{inset:8% 8% 30% 8%;padding:1cqw;border-radius:4cqw;background:linear-gradient(135deg,#fff,#f7e3c3 50%,#fff);box-shadow:0 0 0 .3cqw var(--su-gold),0 2cqw 4cqw -1cqw #9c3f8066}
+.stil-spieluhr .HERO .full img,.stil-spieluhr .HERO .full video{border-radius:3.2cqw}
+.stil-spieluhr .akt{position:absolute;z-index:7;left:0;right:0;top:2.4%;text-align:center;font:700 2.2cqw Quicksand,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#b06a9c;pointer-events:none}
+.stil-spieluhr .page.nacht .akt{color:#e7b4d6}
+.stil-spieluhr .HERO .over{left:10%;right:10%;bottom:4.5%;padding:1.6cqw 3cqw 2cqw;border:0;border-radius:2cqw;background:#fffdfd!important;box-shadow:0 0 0 .25cqw var(--su-gold),0 1.6cqw 3cqw -1cqw #9c3f8055;animation:none;text-align:center;transition:transform .7s,opacity .7s}
+.stil-spieluhr .page.nacht.HERO .over{background:#3a2150!important}
+.stil-spieluhr .HERO .over h3{font-size:10cqw}
+.stil-spieluhr .page.nacht.HERO .over h3{-webkit-text-fill-color:#ffd6ee;color:#ffd6ee}
+.stil-spieluhr .HERO .over p{color:#b06a9c;font:700 2.1cqw Quicksand,sans-serif;letter-spacing:.28em;text-transform:uppercase;margin-top:.2cqw}
+.stil-spieluhr .HERO .over .cap{font:700 4.4cqw/1.2 'Dancing Script',cursive;color:var(--su-ink);margin-top:.6cqw}
+.stil-spieluhr .page.nacht.HERO .over .cap{color:#fbe6f3}
+.stil-spieluhr .HERO .over.small{left:auto;right:10%;max-width:70%}
+.stil-spieluhr .HERO .over.weg{transform:none!important;opacity:1;pointer-events:auto}
+.stil-spieluhr .brief{display:none}
+.stil-spieluhr .page.in.HERO .full img{animation:sukb 12s ease-out both}
+@keyframes sukb{from{transform:scale(1.1)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-spieluhr .cover{background:radial-gradient(#fff 0 .3cqw,#0000 .45cqw) 0 0/5cqw 5cqw,radial-gradient(ellipse at 30% 0%,#fff6fb 0,#fbe1ef 45%,#e6d2f5 100%)!important}
+.stil-spieluhr .cover .frame{border:0;padding:1cqw;border-radius:4cqw;background:linear-gradient(135deg,#fff,#f7e3c3 50%,#fff);box-shadow:0 0 0 .3cqw var(--su-gold),0 2cqw 5cqw -1cqw #9c3f8077;max-height:58%}
+.stil-spieluhr .cover .frame img{border-radius:3.2cqw}
+.stil-spieluhr .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--su-pink);color:var(--su-pink);animation:none!important;font:400 13cqw/1.1 'Great Vibes',cursive;text-shadow:0 .4cqw 0 #fff}
+.stil-spieluhr .cover h1:not([style])::before{content:"♪ Spieluhr ♪";display:block;font:700 2.8cqw Quicksand,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#b06a9c;margin-bottom:.6cqw}
+.stil-spieluhr .cover .sub{color:#b06a9c;font:700 2.6cqw Quicksand,sans-serif;letter-spacing:.16em}
+.stil-spieluhr .cover .yr{color:var(--su-ink)}
+.stil-spieluhr .ttl{background:radial-gradient(#fff 0 .2cqw,#0000 .32cqw) 0 0/4.6cqw 4.6cqw,linear-gradient(160deg,#fff6fb,#f1dcf4)!important}
+.stil-spieluhr .ttl blockquote{font:700 5.6cqw/1.35 'Dancing Script',cursive;color:var(--su-pink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-spieluhr .ttl blockquote span:nth-child(3n){color:#b98a3e}
+.stil-spieluhr .ttl .spark{color:var(--su-gold)}
+.stil-spieluhr .ttl p{color:var(--su-ink)}
+.stil-spieluhr .badge{background:var(--su-pink)!important;color:#fff!important}
+.stil-spieluhr .film{background:#2a1838;border-radius:2cqw}
+.stil-spieluhr .jjw{border-color:#d0457a;color:#d0457a}
+/* Eingepasste Fotos behalten ihren Goldrahmen */
+.stil-spieluhr .ph.blurbg{background:linear-gradient(135deg,#fff,#f7e3c3 50%,#fff)!important}
+.stil-spieluhr .ph.blurbg::before{inset:.9cqw;border-radius:2.5cqw;transform:none;clip-path:inset(0 round 2.5cqw)}
