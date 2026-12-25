@@ -1,0 +1,72 @@
+/* Stil „Zirkus & Manege“ (Fotobuch 2019) – gilt nur für Bücher mit stil:'zirkus'
+   Roter Vorhang, Goldrahmen, Plakat-Schrift, Sterne – jede Seite eine Nummer im Programm */
+.stil-zirkus{--zk-rot:#b5203d;--zk-gold:#e6b44a;--zk-creme:#fbf1dc;--zk-nacht:#1d1030;--zk-ink:#3a2050}
+.stil-zirkus .page{color:#f6ecd9;container-type:size;
+  background:radial-gradient(#ffd77a 0 .18cqw,#0000 .3cqw) 0 0/6cqw 6cqw,radial-gradient(ellipse 80% 50% at 50% 115%,#5a1f4a,#0000 70%),var(--zk-nacht)}
+.stil-zirkus .page.rot{background:radial-gradient(ellipse 90% 60% at 50% 0%,#0000 40%,#0006),repeating-linear-gradient(90deg,#8e1028 0 5cqw,#b5203d 5cqw 8cqw,#7a0c22 8cqw 10cqw)}
+.stil-zirkus .page.creme{color:var(--zk-ink);background:radial-gradient(#b5203d14 0 .25cqw,#0000 .35cqw) 0 0/5cqw 5cqw,var(--zk-creme);box-shadow:inset 0 0 0 1.6cqw var(--zk-creme),inset 0 0 0 2cqw var(--zk-rot)}
+.stil-zirkus .page.streifen{color:var(--zk-ink);background:repeating-linear-gradient(90deg,#fbf1dc 0 6cqw,#f6d3d6 6cqw 12cqw)}
+.stil-zirkus .page.gold{color:var(--zk-ink);background:radial-gradient(#fff8 0 .25cqw,#0000 .35cqw) 0 0/5cqw 5cqw,linear-gradient(160deg,#f7dc8a,#e6b44a)}
+.stil-zirkus .tw,.stil-zirkus .st,.stil-zirkus .bl{display:none}
+
+/* Fotos im Goldrahmen */
+.stil-zirkus .ph{background:linear-gradient(135deg,#f9e2a0,#c99a3a 40%,#f7dc8a 60%,#a87a22);padding:1.3cqw;border-radius:1cqw;box-shadow:0 0 0 .4cqw #7a5414,0 1.4cqw 3cqw -1cqw #000b}
+.stil-zirkus .ph img,.stil-zirkus .ph video{border-radius:.4cqw}
+.stil-zirkus .page.in .ph{animation:manege .8s cubic-bezier(.2,1.3,.4,1) both}
+.stil-zirkus .page.in .ph:nth-child(2){animation-delay:.15s}.stil-zirkus .page.in .ph:nth-child(3){animation-delay:.3s}.stil-zirkus .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes manege{from{opacity:0;transform:translateY(-6cqw) scale(.9)}to{opacity:1;transform:none}}
+
+/* Überschriften wie auf dem Zirkusplakat */
+.stil-zirkus header{text-align:center}
+.stil-zirkus header h3,.stil-zirkus .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#ffe9b0;animation:none!important;
+  font:400 8cqw/1.05 Rye,Georgia,serif;color:#ffe9b0;text-shadow:0 .5cqw 0 var(--zk-rot),0 1cqw 1.6cqw #000a;padding-top:.15em}
+.stil-zirkus .page.creme header h3,.stil-zirkus .page.streifen header h3,.stil-zirkus .page.gold header h3{-webkit-text-fill-color:var(--zk-rot);color:var(--zk-rot);text-shadow:0 .4cqw 0 #e6b44a88}
+.stil-zirkus header p{margin-top:1cqw;font:400 2.6cqw Rye,serif;letter-spacing:.2em;color:var(--zk-gold)}
+.stil-zirkus header p::before,.stil-zirkus header p::after{content:" ★ "}
+.stil-zirkus .page.creme header p,.stil-zirkus .page.streifen header p,.stil-zirkus .page.gold header p{color:#7a5a3a}
+.stil-zirkus .cap,.stil-zirkus .page:not(.HERO) .cap.hand{font:700 3.6cqw/1.3 Caveat,cursive;font-size:4.6cqw;color:#ffe9b0;text-align:center}
+.stil-zirkus .page.creme .cap,.stil-zirkus .page.streifen .cap,.stil-zirkus .page.gold .cap{color:var(--zk-ink)}
+.stil-zirkus .no{font-family:Rye,serif;color:var(--zk-gold);opacity:.8}
+
+/* Sterne */
+.stil-zirkus .zst b{position:absolute;z-index:5;font-size:3.4cqw;color:var(--zk-gold);pointer-events:none;text-shadow:0 0 1.2cqw #ffcc4d}
+.stil-zirkus .page.in .zst b{animation:funkeln 2.4s ease-in-out infinite}
+.stil-zirkus .page.in .zst b:nth-child(2){animation-delay:1.2s}
+@keyframes funkeln{0%,100%{opacity:.35;scale:.8}50%{opacity:1;scale:1.15}}
+
+/* Kapitelseite (HERO): Vorhang öffnet sich, Titel auf einem Plakatband */
+.stil-zirkus .HERO .full{inset:7% 9% 7% 9%;padding:1.4cqw;border-radius:1.2cqw;background:linear-gradient(135deg,#f9e2a0,#c99a3a 40%,#f7dc8a 60%,#a87a22);box-shadow:0 0 0 .5cqw #7a5414,0 2cqw 4cqw -1cqw #000c}
+.stil-zirkus .HERO .full img,.stil-zirkus .HERO .full video{border-radius:.5cqw}
+.stil-zirkus .vorhang{position:absolute;inset:0;z-index:7;pointer-events:none}
+.stil-zirkus .vorhang i{position:absolute;top:0;bottom:0;width:52%;background:radial-gradient(ellipse 90% 60% at 50% 0%,#0000 40%,#0005),repeating-linear-gradient(90deg,#8e1028 0 5cqw,#b5203d 5cqw 8cqw,#7a0c22 8cqw 10cqw);box-shadow:inset 0 -2cqw 3cqw #0007;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.stil-zirkus .vorhang i:first-child{left:0;transform-origin:0 0}
+.stil-zirkus .vorhang i:last-child{right:0;transform-origin:100% 0}
+.stil-zirkus .vorhang::before{content:"";position:absolute;left:0;right:0;top:0;height:5cqw;z-index:2;background:radial-gradient(circle at 2.5cqw -.6cqw,#b5203d 3cqw,#0000 3.1cqw) 0 0/5cqw 5cqw;filter:drop-shadow(0 .6cqw .6cqw #0007)}
+.stil-zirkus .page.in .vorhang i:first-child{transform:translateX(-84%) scaleX(.9)}
+.stil-zirkus .page.in .vorhang i:last-child{transform:translateX(84%) scaleX(.9)}
+.stil-zirkus .HERO .over{left:6%;right:6%;bottom:9%;padding:2.4cqw 3cqw 2.6cqw;border:0;border-radius:.6cqw;background:var(--zk-creme)!important;box-shadow:0 0 0 .6cqw var(--zk-rot),0 0 0 1cqw var(--zk-gold),0 2cqw 4cqw -1cqw #000c;animation:none;text-align:center;transition:transform .7s,opacity .7s}
+.stil-zirkus .HERO .over h3{-webkit-text-fill-color:var(--zk-rot);color:var(--zk-rot);text-shadow:0 .4cqw 0 #e6b44a88;font-size:8.4cqw}
+.stil-zirkus .HERO .over p{color:#7a5a3a;font:400 2.4cqw Rye,serif;letter-spacing:.16em;margin-top:.8cqw}
+.stil-zirkus .HERO .over .cap{font:700 4.6cqw/1.2 Caveat,cursive;color:var(--zk-ink);margin-top:.8cqw}
+.stil-zirkus .HERO .over.small{left:auto;right:6%;max-width:70%}
+.stil-zirkus .HERO .over.weg{transform:translateY(150%)!important;opacity:0;pointer-events:none}
+.stil-zirkus .brief{position:absolute;z-index:8;right:7%;bottom:7%;width:9cqw;height:9cqw;border-radius:50%;border:0;background:var(--zk-rot);color:#fff;font-size:4.4cqw;box-shadow:0 0 0 .5cqw var(--zk-gold),0 1cqw 2cqw -.6cqw #0008;opacity:0;pointer-events:none;transition:opacity .4s}
+.stil-zirkus .HERO .over.weg ~ .brief{opacity:1;pointer-events:auto}
+.stil-zirkus .page.in.HERO .full img{animation:zkkb 12s ease-out both}
+@keyframes zkkb{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-zirkus .cover{background:radial-gradient(#ffd77a 0 .25cqw,#0000 .4cqw) 0 0/6cqw 6cqw,radial-gradient(ellipse 80% 50% at 50% 110%,#7a1f4a,#0000 70%),var(--zk-nacht)!important}
+.stil-zirkus .cover .frame{border:0;padding:0;outline:1.4cqw solid #e6b44a;outline-offset:-1.4cqw;border-radius:1cqw;box-shadow:0 0 0 .5cqw #7a5414,0 2cqw 5cqw -1cqw #000c;max-height:58%}
+.stil-zirkus .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#ffe9b0;color:#ffe9b0;animation:none!important;font:400 10.5cqw/1.05 Rye,serif;text-shadow:0 .6cqw 0 var(--zk-rot),0 1.2cqw 2cqw #000;padding-top:.15em}
+.stil-zirkus .cover h1:not([style])::before{content:"★ Manege frei für ★";display:block;font:400 3.2cqw Rye,serif;letter-spacing:.12em;color:var(--zk-gold);text-shadow:none;margin-bottom:1.2cqw}
+.stil-zirkus .cover .sub{color:var(--zk-gold);font:400 3.2cqw Rye,serif;letter-spacing:.12em}
+.stil-zirkus .cover .yr{color:#ffe9b0cc}
+.stil-zirkus .ttl{background:var(--zk-creme)!important;box-shadow:inset 0 0 0 1.6cqw var(--zk-creme),inset 0 0 0 2cqw var(--zk-rot)!important}
+.stil-zirkus .ttl blockquote{font:400 5.8cqw/1.3 Rye,serif;color:var(--zk-rot);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-zirkus .ttl blockquote span:nth-child(3n){color:var(--zk-ink)}
+.stil-zirkus .ttl .spark{color:var(--zk-gold)}
+.stil-zirkus .ttl p{color:var(--zk-ink)}
+.stil-zirkus .badge{background:var(--zk-rot)!important;color:#fff!important}
+.stil-zirkus .film{background:#000;border-radius:.6cqw}
+.stil-zirkus .jjw{border-color:var(--zk-rot);color:var(--zk-rot)}

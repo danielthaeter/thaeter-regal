@@ -7,14 +7,11 @@
 .stil-bilderbuch .page.salbei{background:radial-gradient(ellipse 60% 45% at 15% 15%,#cfe6cfcc,#0000 70%),radial-gradient(ellipse 50% 40% at 90% 88%,#f6e7b8bb,#0000 70%),#f4f5e6}
 .stil-bilderbuch .page.himmel{background:radial-gradient(ellipse 60% 45% at 85% 12%,#c9e2f5dd,#0000 70%),radial-gradient(ellipse 55% 40% at 12% 90%,#e6dcf6cc,#0000 70%),#f3f6fb}
 .stil-bilderbuch .page.abend{color:#f6ecd9;background:radial-gradient(ellipse 60% 45% at 80% 10%,#5b4a8a,#0000 70%),radial-gradient(#ffe9b0 0 1px,#0000 1.6px) 0 0/7cqw 7cqw,#2a2348}
-.stil-bilderbuch .ph.blurbg img{object-fit:cover!important}
-.stil-bilderbuch .ph.blurbg::before{display:none}
 
 /* Fotos: dicker weißer Rand, runde, leicht unregelmäßige Rahmen wie gemalt */
 .stil-bilderbuch .ph{background:#fff;padding:1.1cqw;border-radius:7cqw 9cqw 8cqw 10cqw/9cqw 7cqw 10cqw 8cqw;box-shadow:0 1.6cqw 3cqw -1.2cqw #6b4a2a55;overflow:hidden}
 .stil-bilderbuch .ph img,.stil-bilderbuch .ph video{border-radius:inherit}
-.stil-bilderbuch .L2 .ph:nth-child(2),.stil-bilderbuch .L4 .ph:nth-child(3){border-radius:50%}
-.stil-bilderbuch .L3 .ph:nth-child(2),.stil-bilderbuch .L4 .ph:nth-child(2){border-radius:48% 48% 6% 6%/38% 38% 6% 6%}
+.stil-bilderbuch .ph:nth-child(2n){border-radius:9cqw 7cqw 10cqw 8cqw/7cqw 9cqw 8cqw 10cqw}
 .stil-bilderbuch .L1 .ph,.stil-bilderbuch .VID .ph,.stil-bilderbuch .FILM .ph{border-radius:5cqw}
 .stil-bilderbuch .page.abend .ph{box-shadow:0 1.6cqw 3.4cqw -1cqw #000a}
 .stil-bilderbuch .page.in .ph{animation:bbauf .9s cubic-bezier(.2,1.3,.4,1) both}

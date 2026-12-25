@@ -7,6 +7,10 @@ const SOMMER_2022 = ['DJ Robin & Schürze', 'Layla', 'KWiQzFmYe4A'];
 const BOOKS = [
  { id: '2017', dir: 'fotobuch/2017', title: 'Ab dem 7. Geburtstag', range: '25.01.2017 – 24.01.2018', cover: 'fotobuch/2017/img/3812.jpg', coverPos: '50% 35%', stil: 'bilderbuch',
    slogan: 'Es war einmal ein Jahr, in dem zwei Mädchen sieben wurden, Ponys ritten, Mallorca eroberten – und in dem ein kleiner Hund namens Emmy einzog.', summer: ['Luis Fonsi & Daddy Yankee', 'Despacito', 'kJQP7kiw5Fk'] },
+ { id: '2018', dir: 'fotobuch/2018', title: 'Ab dem 8. Geburtstag', range: '25.01.2018 – 24.01.2019', cover: 'fotobuch/2018/img/2838.jpg', coverPos: '50% 30%', stil: 'sammelalbum',
+   slogan: 'Sammle alle Abenteuer: Essen per Achterbahn, Mary Poppins, Karl May, die erste Akrobatik-Show, eine Nacht auf dem Schiff und König der Löwen – 2018 war ein Volltreffer!' },
+ { id: '2019', dir: 'fotobuch/2019', title: 'Ab dem 9. Geburtstag', range: '25.01.2019 – 24.01.2020', cover: 'fotobuch/2019/img/4497.jpg', coverPos: '50% 30%', stil: 'zirkus',
+   slogan: 'Manege frei für Julia & Sophia: Akrobatik-Wettkampf, Berlin im Hitzesommer, Hoch am Trapez in Boltenhagen und das große Finale in der Elbphilharmonie – 2019!', summer: ['Shawn Mendes & Camila Cabello', 'Señorita', 'Pkh8UtuejGw'] },
  { id: '2020', dir: 'fotobuch/2020', title: 'Ab dem 10. Geburtstag', range: '25.01.2020 – 24.01.2021', cover: 'fotobuch/2020/img/370.jpg',
    slogan: 'Zehn werden, Masken nähen, Klopapier zählen – 2020 überlebt!', summer: ['Jawsh 685 & Jason Derulo', 'Savage Love', 'gUci-tsiU4I'] },
  { id: '2021', dir: 'fotobuch/2021', title: 'Ab dem 11. Geburtstag', range: '25.01.2021 – 24.01.2022', cover: 'fotobuch/2021/img/687.jpg', stil: 'scrapbook',
@@ -63,7 +67,7 @@ function fit(img) {
   let contain = WHOLE.has(k) || WH.has(k), px = 50, py = 50;
   if (ox > 1) { const bw = (box[2] - box[0]) * dw; if (bw > cw * 1.12 && B) contain = true; const c = (box[0] + box[2]) / 2 * dw; const L = Math.min(Math.max(c - cw / 2, 0), ox); px = L / ox * 100; }
   if (oy > 1) { const bh = (box[3] - box[1]) * dh; if (bh > ch * 1.15 && B) contain = true; const top = bh <= ch ? ((box[1] + box[3]) / 2 * dh - ch / 2) : box[1] * dh - ch * .04; const T = Math.min(Math.max(top, 0), oy); py = T / oy * 100; }
-  if (!B) { px = 50; py = 50; }
+  if (!B) { px = 50; py = 28; }
   if (img.closest('.film') || (!B && (ox / dw > .25 || oy / dh > .25)) || (B && (ox / dw > .45 || oy / dh > .45))) contain = true;
   const ph = img.parentElement;
   if (contain && !img.closest('.HERO')) { img.style.objectFit = 'contain'; ph.classList.add('blurbg'); ph.style.setProperty('--bg', `url(${img.getAttribute('src')})`); }
@@ -177,6 +181,7 @@ async function open(id, startAt) { curId = id;
   } catch (e) { host.innerHTML = '<p class="laden">Das Buch konnte nicht geladen werden. Bitte Internet und Zugang prüfen.</p>'; return; }
   F = BUCH[id].faces || {}; WH = new Set((BUCH[id].whole || []).map(String));
   host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.className = 'stil-' + (b.stil || 'glitzer'); el.innerHTML = build(b, BUCH[id].pages); hydrate(el);
+  if (b.stil === 'sammelalbum') el.querySelectorAll('.page:not(.HERO) .ph').forEach((ph, i) => { if (!ph.closest('.film')) ph.dataset.n = i + 1; });
   if (b.stil === 'postkarte') el.querySelectorAll('.POL .ph').forEach(ph => { const k = document.createElement('i'); k.className = 'klammer'; ph.appendChild(k); });
   if (b.stil === 'scrapbook') el.querySelectorAll('.page:not(.HERO) .ph').forEach((ph, i) => { if (ph.closest('.film')) return; const t = document.createElement('i'); t.className = `tape t${i % 5 + 1}${i % 4 === 3 ? ' ecke' : ''}`; t.style.setProperty('--r', `${((i * 47) % 14) - 7}deg`); ph.appendChild(t); });
   const portrait = innerWidth < innerHeight * 1.05;

@@ -1,0 +1,61 @@
+/* Stil „Sammelalbum“ (Fotobuch 2018) – gilt nur für Bücher mit stil:'sammelalbum'
+   Jedes Erlebnis ein nummerierter Sticker, Highlights glitzern holografisch */
+.stil-sammelalbum{--sa-pink:#e0458f;--sa-lila:#8b3fbf;--sa-ink:#5b2a6e}
+.stil-sammelalbum .page{color:var(--sa-ink);container-type:size;
+  background:radial-gradient(#fff 0 .25cqw,#0000 .35cqw) 0 0/5cqw 5cqw,radial-gradient(#f7a8d088 0 .2cqw,#0000 .3cqw) 2.5cqw 2.5cqw/5cqw 5cqw,linear-gradient(160deg,#fde3f0,#e8dcfb)}
+.stil-sammelalbum .page.lila{background:radial-gradient(#fff 0 .25cqw,#0000 .35cqw) 0 0/5cqw 5cqw,linear-gradient(160deg,#eadcff,#d9c6f7)}
+.stil-sammelalbum .page.mint{background:radial-gradient(#fff 0 .25cqw,#0000 .35cqw) 0 0/5cqw 5cqw,linear-gradient(160deg,#dcf7ec,#c9ecf2)}
+.stil-sammelalbum .page.gelb{background:radial-gradient(#fff 0 .25cqw,#0000 .35cqw) 0 0/5cqw 5cqw,linear-gradient(160deg,#fff6cf,#ffe0e8)}
+.stil-sammelalbum .page.nacht{color:#fff;background:radial-gradient(#fff 0 .25cqw,#0000 .4cqw) 0 0/6cqw 6cqw,radial-gradient(#f7a8d0 0 .2cqw,#0000 .3cqw) 3cqw 3cqw/6cqw 6cqw,linear-gradient(160deg,#3b1f5e,#6a2a6e)}
+.stil-sammelalbum .tw,.stil-sammelalbum .st,.stil-sammelalbum .bl{display:none}
+
+/* Fotos als Sticker */
+.stil-sammelalbum .ph{background:#fff;padding:1.2cqw;border-radius:2cqw;box-shadow:0 1.2cqw 2.4cqw -1cqw #6b2a7566}
+.stil-sammelalbum .ph img,.stil-sammelalbum .ph video{border-radius:1.2cqw}
+.stil-sammelalbum .ph::after{content:attr(data-n);position:absolute;z-index:3;left:.4cqw;top:.4cqw;width:6.4cqw;height:6.4cqw;border-radius:50%;background:var(--sa-lila);color:#fff;
+  font:400 3.2cqw/6.6cqw 'Luckiest Guy',Nunito,sans-serif;text-align:center;box-shadow:0 .4cqw .8cqw #0005,inset 0 0 0 .4cqw #fff}
+.stil-sammelalbum .film .ph::after,.stil-sammelalbum .ph:not([data-n])::after{display:none}
+/* jeder dritte Sticker ist ein Glitzer-Sticker */
+.stil-sammelalbum .ph:nth-child(3n+1){background:conic-gradient(from 30deg,#ffd6f0,#c8f0ff,#fff6b8,#e2c8ff,#ffd6f0);padding:1.5cqw}
+.stil-sammelalbum .ph:nth-child(3n+1)::after{background:var(--sa-pink)}
+.stil-sammelalbum .page.in .ph{animation:aufkleben .7s cubic-bezier(.2,1.4,.4,1) both}
+.stil-sammelalbum .page.in .ph:nth-child(2){animation-delay:.15s}.stil-sammelalbum .page.in .ph:nth-child(3){animation-delay:.3s}.stil-sammelalbum .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes aufkleben{from{opacity:0;transform:scale(1.25) rotate(8deg)}to{opacity:1;transform:none}}
+
+/* Überschriften */
+.stil-sammelalbum header{text-align:center}
+.stil-sammelalbum header h3,.stil-sammelalbum .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--sa-pink);animation:none!important;
+  font:400 8.6cqw/1.05 'Luckiest Guy',Nunito,sans-serif;color:var(--sa-pink);-webkit-text-stroke:.35cqw #fff;paint-order:stroke fill;text-shadow:.6cqw .6cqw 0 var(--sa-lila);letter-spacing:.02em;padding-top:.15em}
+.stil-sammelalbum header p{margin-top:1cqw;font:900 2.4cqw Nunito,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--sa-lila)}
+.stil-sammelalbum .page.nacht header p{color:#f7c6e0}
+.stil-sammelalbum .cap,.stil-sammelalbum .page:not(.HERO) .cap.hand{font:900 3.4cqw/1.25 Nunito,sans-serif;color:var(--sa-ink);text-align:center}
+.stil-sammelalbum .page.nacht .cap{color:#fff}
+.stil-sammelalbum .no{font-family:'Luckiest Guy',sans-serif;color:var(--sa-lila);opacity:.6}
+
+/* Kapitelseite: Riesen-Sticker */
+.stil-sammelalbum .HERO .full{inset:9% 6% 6% 6%;padding:1.6cqw;border-radius:3cqw;background:conic-gradient(from 30deg,#ffd6f0,#c8f0ff,#fff6b8,#e2c8ff,#ffd6f0);box-shadow:0 2cqw 4cqw -1.4cqw #6b2a75aa}
+.stil-sammelalbum .HERO .full img,.stil-sammelalbum .HERO .full video{border-radius:2cqw}
+.stil-sammelalbum .sammelkopf{position:absolute;z-index:6;left:0;right:0;top:2.6%;text-align:center;font:900 2.4cqw Nunito,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--sa-lila)}
+.stil-sammelalbum .page.nacht .sammelkopf{color:#f7c6e0}
+.stil-sammelalbum .HERO .over{left:9%;right:9%;bottom:9%;padding:2.6cqw 3cqw;border:0;border-radius:3cqw;background:#fffffff2!important;box-shadow:0 1.4cqw 3cqw -1cqw #6b2a7599;animation:none;transform:rotate(-2deg);transition:transform .7s,opacity .7s}
+.stil-sammelalbum .HERO .over p{color:var(--sa-lila);font:900 2.3cqw Nunito,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.stil-sammelalbum .HERO .over .cap{font:900 3.6cqw/1.3 Nunito,sans-serif;color:var(--sa-ink);margin-top:1cqw}
+.stil-sammelalbum .HERO .over.small{left:auto;right:9%;max-width:70%}
+.stil-sammelalbum .HERO .over.weg{transform:translateY(160%) rotate(-2deg)!important;opacity:0;pointer-events:none}
+.stil-sammelalbum .brief{position:absolute;z-index:8;right:8%;bottom:8%;width:9cqw;height:9cqw;border-radius:50%;border:0;background:var(--sa-pink);color:#fff;font-size:4.4cqw;box-shadow:0 1cqw 2cqw -.6cqw #0008;opacity:0;pointer-events:none;transition:opacity .4s}
+.stil-sammelalbum .HERO .over.weg ~ .brief{opacity:1;pointer-events:auto}
+.stil-sammelalbum .page.in.HERO .full{animation:aufkleben .8s cubic-bezier(.2,1.4,.4,1) both}
+
+/* Cover & Titel */
+.stil-sammelalbum .cover{background:radial-gradient(#fff 0 .3cqw,#0000 .45cqw) 0 0/5cqw 5cqw,linear-gradient(160deg,#f7a8d0,#b48ae6)!important}
+.stil-sammelalbum .cover .frame{border:1.4cqw solid #fff;border-radius:3cqw;box-shadow:0 2cqw 5cqw -1cqw #4a1a6aaa;max-height:58%;transform:rotate(-2deg)}
+.stil-sammelalbum .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#fff;color:#fff;animation:none!important;font:400 11cqw/1.05 'Luckiest Guy',sans-serif;text-shadow:.7cqw .7cqw 0 var(--sa-lila);padding-top:.15em}
+.stil-sammelalbum .cover h1:not([style])::before{content:"Mein Stickeralbum";display:block;font:900 3.2cqw Nunito,sans-serif;letter-spacing:.3em;text-transform:uppercase;text-shadow:none;color:#fff;margin-bottom:1cqw}
+.stil-sammelalbum .cover .sub{color:#fff;font:900 3.4cqw Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.stil-sammelalbum .cover .yr{color:#fff}
+.stil-sammelalbum .ttl{background:radial-gradient(#fff 0 .25cqw,#0000 .35cqw) 0 0/5cqw 5cqw,linear-gradient(160deg,#fde3f0,#e8dcfb)!important}
+.stil-sammelalbum .ttl blockquote{font:400 6.4cqw/1.25 'Luckiest Guy',sans-serif;color:var(--sa-pink);background:none!important;-webkit-text-fill-color:currentColor;text-shadow:.4cqw .4cqw 0 #fff}
+.stil-sammelalbum .ttl blockquote span:nth-child(3n){color:var(--sa-lila)}
+.stil-sammelalbum .ttl .spark{color:var(--sa-lila)}
+.stil-sammelalbum .badge{background:var(--sa-pink)!important;color:#fff!important}
+.stil-sammelalbum .film{background:var(--sa-ink);border-radius:2cqw}
