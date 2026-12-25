@@ -171,3 +171,10 @@ body[data-view=planer] #tmUhr{right:max(40px,env(safe-area-inset-right))}
 
 /* Radio auf der moments-Seite: gleiche Schrift wie „‹ zurück“ */
 #radioBtn .rl,#radioBtn[aria-pressed="true"] .rl{font:700 16px/1.15 Nunito,sans-serif!important}
+/* iPad Hochformat: Regal so verkleinern, dass die Pinnwand komplett sichtbar ist */
+@media (min-width:601px) and (max-width:1100px) and (orientation:portrait){
+  #spines .sub{margin-top:clamp(6px,1vh,12px)}
+  #spines .tm-main{align-items:center;margin-top:clamp(6px,1.2vh,14px)}
+  #spines .tm-main .wall{flex:none;width:min(100%,calc((100dvh - 625px) * 1.38));padding-top:clamp(30px,4vw,48px)}
+  #spines .kork{width:100%;margin-top:clamp(10px,1.6vh,18px)}
+}

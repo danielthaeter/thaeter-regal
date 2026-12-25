@@ -196,16 +196,16 @@ async function bilder() {
   const box = $('#kFotos'); const m = pad(monat);
   if (!bilderText && Store.ready()) { try { bilderText = await (await fetch(await Store.url('kalender/bilder.json'))).json(); } catch { bilderText = {}; } }
   const caps = (bilderText && bilderText[m]) || ['', '', ''];
-  box.innerHTML = [1, 2, 3].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${JAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('') + `<div class="k-pillen"><button class="pille" data-act="moments">‹ zurück</button><button class="pille kradio" data-act="radio" aria-pressed="${$('#radioBtn') ? $('#radioBtn').getAttribute('aria-pressed') : 'false'}"><span class="radio-lbl">${$('#radioLbl') ? esc($('#radioLbl').textContent.replace('90s Radio', 'Radio')) : 'Radio'}</span></button></div>`;
+  box.innerHTML = [1, 2, 3, 4].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${JAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('') + `<div class="k-pillen"><button class="pille" data-act="moments">‹ zurück</button><button class="pille kradio" data-act="radio" aria-pressed="${$('#radioBtn') ? $('#radioBtn').getAttribute('aria-pressed') : 'false'}"><span class="radio-lbl">${$('#radioLbl') ? esc($('#radioLbl').textContent.replace('90s Radio', 'Radio')) : 'Radio'}</span></button></div>`;
   if (!Store.ready()) return;
-  $$('[data-bild]', box).forEach(el => Store.url(el.dataset.bild).then(u => { el.style.backgroundImage = `url(${u})`; el.dataset.url = u; }).catch(() => {}));
+  $$('[data-bild]', box).forEach(el => Store.url(el.dataset.bild).then(u => { el.style.backgroundImage = `url(${u})`; el.dataset.url = u; }).catch(() => { if (/-4\.jpg$/.test(el.dataset.bild)) el.closest('.pol').remove(); }));
 }
 
 function render() {
   if (!$('#planer') || $('#planer').style.display === 'none') return;
   applyReserve();
   const cols = spalten(), h = iso(heute());
-  $('#kMonat').textContent = `${MON[monat - 1]} ${JAHR}`;
+  $('#kMonat').innerHTML = `${MON[monat - 1]}<span class="jz"> ${JAHR}</span>`;
   $('#kPrev').disabled = monat === 1; $('#kNext').disabled = monat === 12;
   $('#kFilter').innerHTML = PERS.map(p => `<button class="pill p-${p}" aria-pressed="${cols.includes(p)}" data-p="${p}">${p}</button>`).join('');
   const tage = new Date(JAHR, monat, 0).getDate();
@@ -235,10 +235,13 @@ function heuteLeiste() {
 }
 
 /* iPhone: die ganze Seite (#planer) scrollt, sonst nur die Tabelle */
-const ganzeSeite = () => matchMedia('(max-width:600px)').matches;
+const ipadHoch = () => matchMedia('(min-width:601px) and (orientation:portrait)').matches;
+const ganzeSeite = () => matchMedia('(max-width:600px)').matches || ipadHoch();
 const scroller = () => ganzeSeite() ? $('#planer') : $('#kScroll');
-const khMessen = () => { const h = $('#kHeute'); if (h) $('#planer').style.setProperty('--kh', h.offsetHeight + 'px'); };
-if (window.ResizeObserver) new ResizeObserver(khMessen).observe(document.getElementById('kHeute'));
+const khMessen = () => { const h = $('#kHeute'), P = $('#planer'); if (!h || !P) return; P.style.setProperty('--kh', h.offsetHeight + 'px');
+  if (ipadHoch()) { const lg = h.querySelector('.tm-logo'), kk = P.querySelector('.k-kopf'); const a = lg ? lg.offsetHeight : 0; P.style.setProperty('--klh', a + 'px'); P.style.setProperty('--kkh', a + (kk ? kk.offsetHeight : 0) + 'px'); } };
+if (window.ResizeObserver) { const ro = new ResizeObserver(khMessen); ro.observe(document.getElementById('kHeute')); ro.observe(document.querySelector('#planer .k-kopf')); }
+addEventListener('resize', () => setTimeout(khMessen, 50));
 function zuHeute(sanft) {
   const t = iso(heute()); const tr = $(`#kTab tr[data-tag="${t}"]`); const box = scroller();
   if (!tr || !box) { box && (box.scrollTop = 0); return; }
@@ -332,7 +335,7 @@ function druckStilFuerPdf() {
 async function pdfBauen() {
   const key = JAHR + '-' + monat;
   if (druckKey !== key) await druckBauen();
-  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612251115'), skript('lib/jspdf.umd.min.js?v=202612251115')]);
+  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612251215'), skript('lib/jspdf.umd.min.js?v=202612251215')]);
   await pdfLibs; druckStilFuerPdf();
   const el = $('#druck'); el.classList.add('pdf');
   try {

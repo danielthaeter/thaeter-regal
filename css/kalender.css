@@ -175,3 +175,38 @@
   #planer .k-scroll{overflow-x:auto;overflow-y:hidden;flex:none;min-height:0}
   #planer .k-tab td{--zh:38px}
 }
+
+/* ---------- iPad Hochformat: Logo oben, eine Knopfzeile, 4 Polaroids, ganze Seite scrollt (wie iPhone) ---------- */
+.pol[data-i="4"]{display:none}
+@media (min-width:601px) and (orientation:portrait){
+  body[data-view=planer] #planer{display:flex!important;flex-wrap:wrap;align-content:flex-start;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  #planer>*,#planer .k-kopf>*{flex:none}
+  #planer #kWisch,#planer #kHeute,#planer .k-haupt,#planer .k-akt,#planer .k-pillen.kopf{display:contents}
+  #planer #kHeute .tm-logo{order:0;flex:0 0 100%;position:sticky;top:0;z-index:22;background:#f8e9f2;margin:0;padding:max(12px,env(safe-area-inset-top)) 0 2px}
+  #planer .k-kopf{order:1;flex:0 0 100%;position:sticky;top:var(--klh,80px);z-index:22;background:#f8e9f2;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:8px;padding:4px 12px 10px;box-shadow:0 8px 10px -8px #6b2a5533}
+  #planer .k-kopf::before{display:none}
+  #planer #kBack{display:inline-flex!important;align-items:center;order:1}
+  #planer .k-pillen.kopf [data-act=moments]{display:none}
+  #planer #kHeuteBtn{order:2}
+  #planer #kGeb{order:3}
+  #planer #kGeb .gw{display:none}
+  #planer .k-nav{order:4;margin:0 4px}
+  #planer .k-nav h2{min-width:5.2em;text-align:center}
+  #planer .k-nav h2 .jz{display:none}
+  #planer #kDruck{order:5;padding:0;width:48px}
+  #planer #kDruck span{display:none}
+  #planer .k-pillen.kopf .kradio{order:6}
+  #planer #kSet{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(-1 * var(--klh,80px) + max(12px,env(safe-area-inset-top)));width:44px;padding:0}
+  #planer #kFotos{order:2;flex:0 0 100%;display:grid;grid-template-columns:repeat(var(--polz,4),minmax(0,1fr));gap:clamp(12px,2.4vw,22px);padding:12px clamp(16px,3vw,28px) 10px;overflow:visible}
+  #planer #kFotos:not(:has(.pol[data-i="4"])){--polz:3;padding-left:8%;padding-right:8%}
+  #planer #kFotos .k-pillen{display:none}
+  #planer #kFotos .pol{display:block;width:auto;max-width:none;margin:0;padding:7px 7px 0;box-shadow:0 6px 14px #3b234033}
+  #planer #kFotos .pol:nth-child(1){transform:rotate(-2.5deg)}#planer #kFotos .pol:nth-child(2){transform:rotate(1.8deg) translateY(4px)}#planer #kFotos .pol:nth-child(3){transform:rotate(-1.2deg)}#planer #kFotos .pol:nth-child(4){transform:rotate(2.4deg) translateY(2px)}
+  #planer #kFotos .pol .img{aspect-ratio:4/3;height:auto}
+  #planer #kFotos .pol .cap{display:block;font-size:clamp(14px,2vw,18px);padding:5px 2px 7px}
+  #planer #kHeute .hinfo{order:3;flex:1 1 0;min-width:0;justify-content:flex-start;text-align:left;font-size:13px;padding:4px 0 4px 16px;gap:0 12px}
+  #planer .k-leiste{order:4;flex:0 0 auto;padding:2px 12px 4px 8px;margin:0}
+  #planer .k-scroll{order:5;flex:0 0 100%;overflow:visible!important;height:auto!important;max-height:none!important;padding:0 10px 18px}
+  #planer #kTab thead th{position:sticky;top:var(--kkh,140px);z-index:15;background:#fff}
+}
+@media (min-width:601px) and (orientation:portrait){ #planer #kTab{width:100%;table-layout:fixed} #planer #kTab th.ecke{width:48px} }
