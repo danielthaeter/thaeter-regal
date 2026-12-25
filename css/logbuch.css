@@ -1,0 +1,86 @@
+/* Stil „Logbuch & Bullauge“ (Fotobuch 2013) – gilt nur für Bücher mit stil:'logbuch'
+   Altes Seekarten-Papier, Tau-Rahmen, Messing-Bullaugen, Hafenstempel und Wimpel – jedes Kapitel ein Hafen */
+.stil-logbuch{--lb-navy:#1f3550;--lb-ink:#2b3f58;--lb-messing:#c9a04f;--lb-rot:#b33a3a;--lb-braun:#9a6b33}
+.stil-logbuch .page{color:var(--lb-ink);container-type:size;
+  background:radial-gradient(ellipse at 25% 15%,#fff7 0,#0000 55%),linear-gradient(#24364d14 1px,#0000 1px) 0 0/100% 9cqw,linear-gradient(90deg,#24364d14 1px,#0000 1px) 0 0/9cqw 100%,radial-gradient(ellipse at 85% 95%,#c9a46a55,#0000 55%),#efe3c6}
+.stil-logbuch .page::after{content:"";position:absolute;inset:1.8cqw;border:1cqw solid #0000;border-image:repeating-linear-gradient(45deg,#b48a4f 0 .8cqw,#e2c58f .8cqw 1.6cqw) 12;pointer-events:none;z-index:1}
+.stil-logbuch .page.see{background:radial-gradient(ellipse at 30% 20%,#fff5 0,#0000 60%),linear-gradient(#1f355018 1px,#0000 1px) 0 0/100% 9cqw,linear-gradient(90deg,#1f355018 1px,#0000 1px) 0 0/9cqw 100%,linear-gradient(170deg,#dceaf0,#bcd6e2)}
+.stil-logbuch .page.sand{background:radial-gradient(#9a6b3322 0 .2cqw,#0000 .3cqw) 0 0/3cqw 3cqw,radial-gradient(ellipse at 20% 10%,#fff8,#0000 60%),linear-gradient(160deg,#f6e8c8,#e9d3a4)}
+.stil-logbuch .page.karte{background:repeating-radial-gradient(circle at 80% 85%,#0000 0 4cqw,#1f355016 4cqw 4.25cqw),linear-gradient(#24364d12 1px,#0000 1px) 0 0/100% 9cqw,#ece0c2}
+.stil-logbuch .page.nacht{color:#f1e6cc;background:radial-gradient(#fff 0 .12cqw,#0000 .25cqw) 0 0/7cqw 7cqw,radial-gradient(#fff9 0 .1cqw,#0000 .2cqw) 3.5cqw 2cqw/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#2c4a72,#14243b 75%)}
+.stil-logbuch .tw,.stil-logbuch .st,.stil-logbuch .bl{display:none}
+
+/* Fotos: Abzug auf cremefarbenem Karton, kleine Messingecken */
+.stil-logbuch .ph{background:#fbf7ec;padding:1cqw;border-radius:.3cqw;box-shadow:0 1.4cqw 3cqw -1cqw #0007;overflow:visible}
+.stil-logbuch .ph::after{content:"";position:absolute;inset:-.5cqw;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 1.2cqw 1.2cqw,var(--lb-messing) 0 .7cqw,#0000 .8cqw),radial-gradient(circle at calc(100% - 1.2cqw) 1.2cqw,var(--lb-messing) 0 .7cqw,#0000 .8cqw),radial-gradient(circle at 1.2cqw calc(100% - 1.2cqw),var(--lb-messing) 0 .7cqw,#0000 .8cqw),radial-gradient(circle at calc(100% - 1.2cqw) calc(100% - 1.2cqw),var(--lb-messing) 0 .7cqw,#0000 .8cqw)}
+.stil-logbuch .film .ph::after{display:none}
+.stil-logbuch .page.in .ph{animation:welle .9s cubic-bezier(.2,1.1,.4,1) both}
+.stil-logbuch .page.in .ph:nth-child(2){animation-delay:.12s}.stil-logbuch .page.in .ph:nth-child(3){animation-delay:.24s}.stil-logbuch .page.in .ph:nth-child(4){animation-delay:.36s}
+@keyframes welle{0%{opacity:0;transform:translateY(2cqw) rotate(-2deg)}60%{transform:translateY(-.4cqw) rotate(1deg)}100%{opacity:1;transform:none}}
+
+/* Überschriften wie im alten Logbuch */
+.stil-logbuch header{position:relative;text-align:left;padding-left:1cqw}
+.stil-logbuch header h3,.stil-logbuch .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--lb-navy);animation:none!important;
+  font:400 8.4cqw/1 'IM Fell English',Georgia,serif;color:var(--lb-navy);text-shadow:none}
+.stil-logbuch .page.nacht header h3,.stil-logbuch .page.nacht.HERO .over h3{-webkit-text-fill-color:#f6e7c1;color:#f6e7c1}
+.stil-logbuch header p{margin-top:.4cqw;font:400 2.3cqw 'IM Fell English SC',Georgia,serif;letter-spacing:.3em;color:var(--lb-braun)}
+.stil-logbuch .page.nacht header p{color:#e2c58f}
+.stil-logbuch header::after{content:"";display:block;margin-top:1cqw;width:55%;height:.3cqw;background:repeating-linear-gradient(90deg,var(--lb-navy) 0 2cqw,#0000 2cqw 3cqw);opacity:.45}
+.stil-logbuch .cap,.stil-logbuch .page:not(.HERO) .cap.hand{font:400 3.3cqw/1.5 'Courier Prime','Courier New',monospace;color:var(--lb-ink);text-align:left;border-top:.2cqw solid #24364d55;border-bottom:.15cqw dotted #24364d77;padding:.4cqw 1cqw}
+.stil-logbuch .page:not(.HERO) .cap::before{content:"⚓ ";color:var(--lb-braun)}
+.stil-logbuch .page.nacht .cap{color:#f1e6cc;border-color:#f1e6cc55}
+.stil-logbuch .no{font:400 2.2cqw 'IM Fell English SC',Georgia,serif;color:var(--lb-braun);opacity:.9}
+
+/* Deko: Wimpel, Kompassrose, Anker */
+.stil-logbuch .wimpel{position:absolute;z-index:5;display:flex;gap:.8cqw;pointer-events:none}
+.stil-logbuch .wimpel i{width:3.6cqw;height:4.6cqw;clip-path:polygon(0 0,100% 0,50% 100%)}
+.stil-logbuch .page.in .wimpel i{animation:flattern 3s ease-in-out infinite;transform-origin:50% 0}
+.stil-logbuch .page.in .wimpel i:nth-child(2n){animation-delay:.5s}
+@keyframes flattern{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.stil-logbuch .rose{position:absolute;z-index:2;width:20cqw;height:20cqw;opacity:.4;pointer-events:none;color:var(--lb-navy)}
+.stil-logbuch .page.nacht .rose{color:#f6e7c1}
+.stil-logbuch .page.in .rose{animation:drehen 30s linear infinite}
+@keyframes drehen{to{transform:rotate(360deg)}}
+.stil-logbuch .stempel{position:absolute;z-index:7;padding:1cqw 2cqw;border:.35cqw solid var(--lb-rot);color:var(--lb-rot);font:400 1.6cqw 'IM Fell English SC',Georgia,serif;letter-spacing:.22em;text-align:center;transform:rotate(-9deg);opacity:.85;border-radius:.8cqw;background:#efe3c699;pointer-events:none}
+.stil-logbuch .stempel b{display:block;font:400 3.6cqw/1 'IM Fell English',Georgia,serif;letter-spacing:.02em}
+
+/* Kapitelseite (HERO): Foto im Messing-Bullauge, Logbuch-Eintrag darunter */
+.stil-logbuch .HERO .full{inset:7% 8% 30% 8%;padding:2cqw;border-radius:9cqw;background:radial-gradient(ellipse at 30% 20%,#f6dc9a,#c9a04f 45%,#8c6322 100%);box-shadow:inset 0 0 0 .5cqw #6e4c18,0 2cqw 4cqw -1cqw #000b}
+.stil-logbuch .HERO .full img,.stil-logbuch .HERO .full video{border-radius:7.4cqw;box-shadow:inset 0 0 3cqw #000}
+.stil-logbuch .HERO .full::after{content:"";position:absolute;inset:.6cqw;border-radius:8.6cqw;pointer-events:none;z-index:3;
+  background:radial-gradient(circle at 50% .7cqw,#fff3c4 0 .6cqw,#8c6322 .75cqw,#0000 .9cqw),radial-gradient(circle at 50% calc(100% - .7cqw),#fff3c4 0 .6cqw,#8c6322 .75cqw,#0000 .9cqw),radial-gradient(circle at .7cqw 50%,#fff3c4 0 .6cqw,#8c6322 .75cqw,#0000 .9cqw),radial-gradient(circle at calc(100% - .7cqw) 50%,#fff3c4 0 .6cqw,#8c6322 .75cqw,#0000 .9cqw)}
+.stil-logbuch .HERO .over{left:8%;right:8%;bottom:4.5%;padding:1.8cqw 3cqw 2cqw;border:0;border-radius:.4cqw;background:#fbf7ec!important;box-shadow:0 1.2cqw 2.4cqw -1cqw #0006;animation:none;text-align:left;transition:transform .7s,opacity .7s}
+.stil-logbuch .page.nacht.HERO .over{background:#1d3050!important}
+.stil-logbuch .HERO .over h3{font-size:9cqw}
+.stil-logbuch .HERO .over p{color:var(--lb-braun);font:400 2.2cqw 'IM Fell English SC',Georgia,serif;letter-spacing:.26em;margin-top:.2cqw}
+.stil-logbuch .page.nacht.HERO .over p{color:#e2c58f}
+.stil-logbuch .HERO .over .cap{font:400 3.4cqw/1.4 'Courier Prime','Courier New',monospace;color:var(--lb-ink);margin-top:.6cqw;text-align:left}
+.stil-logbuch .page.nacht.HERO .over .cap{color:#f1e6cc}
+.stil-logbuch .HERO .over.small{left:auto;right:8%;max-width:72%}
+.stil-logbuch .HERO .over.weg{transform:none!important;opacity:1;pointer-events:auto}
+.stil-logbuch .brief{display:none}
+.stil-logbuch .reise{position:absolute;z-index:7;left:9%;top:2.2%;font:400 2.2cqw 'IM Fell English SC',Georgia,serif;letter-spacing:.3em;color:var(--lb-braun);pointer-events:none}
+.stil-logbuch .page.nacht .reise{color:#e2c58f}
+.stil-logbuch .page.in.HERO .full img{animation:lbkb 12s ease-out both}
+@keyframes lbkb{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-logbuch .cover{background:radial-gradient(ellipse at 25% 15%,#fff7 0,#0000 55%),linear-gradient(#24364d14 1px,#0000 1px) 0 0/100% 9cqw,linear-gradient(90deg,#24364d14 1px,#0000 1px) 0 0/9cqw 100%,#efe3c6!important}
+.stil-logbuch .cover .frame{border:0;padding:1.8cqw;border-radius:8cqw;background:radial-gradient(ellipse at 30% 20%,#f6dc9a,#c9a04f 45%,#8c6322 100%);box-shadow:inset 0 0 0 .5cqw #6e4c18,0 2cqw 5cqw -1cqw #000b;max-height:58%}
+.stil-logbuch .cover .frame img{border-radius:6.6cqw}
+.stil-logbuch .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--lb-navy);color:var(--lb-navy);animation:none!important;font:400 12cqw/1 'IM Fell English',Georgia,serif;text-shadow:none}
+.stil-logbuch .cover h1:not([style])::before{content:"Logbuch · Julia & Sophia an Bord";display:block;font:400 2.8cqw 'IM Fell English SC',Georgia,serif;letter-spacing:.32em;color:var(--lb-braun);margin-bottom:.8cqw;-webkit-text-fill-color:var(--lb-braun)}
+.stil-logbuch .cover .sub{color:var(--lb-ink);font:400 2.6cqw 'Courier Prime',monospace;letter-spacing:.08em}
+.stil-logbuch .cover .yr{color:var(--lb-ink)}
+.stil-logbuch .ttl{background:linear-gradient(#24364d12 1px,#0000 1px) 0 0/100% 9cqw,#efe3c6!important}
+.stil-logbuch .ttl blockquote{font:400 5.6cqw/1.35 'IM Fell English',Georgia,serif;color:var(--lb-navy);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-logbuch .ttl blockquote span:nth-child(3n){color:var(--lb-rot)}
+.stil-logbuch .ttl .spark{color:var(--lb-messing)}
+.stil-logbuch .ttl p{color:var(--lb-ink)}
+.stil-logbuch .badge{background:var(--lb-navy)!important;color:#fff!important}
+.stil-logbuch .film{background:#14243b;border-radius:.6cqw}
+.stil-logbuch .jjw{border-color:#d0457a;color:#d0457a}
+/* Eingepasste Fotos behalten ihren Karton */
+.stil-logbuch .ph.blurbg{background:#fbf7ec!important}
+.stil-logbuch .ph.blurbg::before{inset:1cqw;transform:none;clip-path:inset(0)}
