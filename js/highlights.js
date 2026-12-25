@@ -69,10 +69,16 @@ function karte() {
 
 /* dreimal schnell auf die Unterzeile tippen */
 const sub = $('#shelf .cf-sub');
-if (sub) sub.addEventListener('click', () => {
-  const t = Date.now(); taps = taps.filter(x => t - x < 1300); taps.push(t);
+function tipp(e) {
+  if (e && e.cancelable) e.preventDefault();
+  const t = Date.now(); taps = taps.filter(x => t - x < 1500); taps.push(t);
   if (taps.length >= 3) { taps = []; erscheinen(); }
-});
+}
+// iPad/iPhone: Klicks auf reinen Text kommen in Safari nicht zuverlässig an – deshalb direkt auf das Antippen hören
+if (sub) {
+  if (window.PointerEvent) sub.addEventListener('pointerup', tipp);
+  else { sub.addEventListener('touchend', tipp, { passive: false }); sub.addEventListener('click', tipp); }
+}
 
 /* Brief antippen: erst in die Mitte holen, dann öffnen (vor dem Cover-Klick der App abfangen) */
 $('#board').addEventListener('click', e => {

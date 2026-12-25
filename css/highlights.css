@@ -1,5 +1,5 @@
 /* Zweites Easter Egg: Brief „100 Highlights von Julia & Sophia“ */
-#shelf .cf-sub{cursor:default;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#shelf .cf-sub{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .cfb.jsbrief{background:transparent;overflow:visible;box-shadow:none}
 .cfb.jsbrief::before{display:none}
 .cfb.jsbrief .br{position:absolute;inset:0;display:block;border-radius:8px;perspective:900px}
