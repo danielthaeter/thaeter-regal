@@ -5,6 +5,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 const SOMMER_2022 = ['DJ Robin & Schürze', 'Layla', 'KWiQzFmYe4A'];
 const BOOKS = [
+ { id: '2017', dir: 'fotobuch/2017', title: 'Ab dem 7. Geburtstag', range: '25.01.2017 – 24.01.2018', cover: 'fotobuch/2017/img/3812.jpg', coverPos: '50% 35%', stil: 'bilderbuch',
+   slogan: 'Es war einmal ein Jahr, in dem zwei Mädchen sieben wurden, Ponys ritten, Mallorca eroberten – und in dem ein kleiner Hund namens Emmy einzog.', summer: ['Luis Fonsi & Daddy Yankee', 'Despacito', 'kJQP7kiw5Fk'] },
  { id: '2020', dir: 'fotobuch/2020', title: 'Ab dem 10. Geburtstag', range: '25.01.2020 – 24.01.2021', cover: 'fotobuch/2020/img/370.jpg',
    slogan: 'Zehn werden, Masken nähen, Klopapier zählen – 2020 überlebt!', summer: ['Jawsh 685 & Jason Derulo', 'Savage Love', 'gUci-tsiU4I'] },
  { id: '2021', dir: 'fotobuch/2021', title: 'Ab dem 11. Geburtstag', range: '25.01.2021 – 24.01.2022', cover: 'fotobuch/2021/img/687.jpg', stil: 'scrapbook',
@@ -80,8 +82,11 @@ const STARS = n => { let h = '<div class="tw">'; for (let i = 0; i < n; i++) h +
 
 function build(b, P) {
   const html = [];
-  const scrap = b.stil === 'scrapbook', post = b.stil === 'postkarte', mag = b.stil === 'magazin', kino = b.stil === 'kino', ganz = b.stil === 'ganz', arbeit = b.stil === 'arbeit';
-  const DEKO = (n, k) => arbeit ? (p => p ? `<div class="postit" style="${k % 2 ? 'right:4%' : 'left:4%'};${k % 3 ? 'bottom:3%' : 'top:3%'}">${esc(p)}</div>` : '')((P[k] || {}).n) : ganz ? (k % 4 === 3 ? PUZ(k) : '') : kino ? (k % 4 === 2 ? TICKET(k) : '') : mag ? (k % 4 === 1 ? BADGE(k) : '') : post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
+  const scrap = b.stil === 'scrapbook', post = b.stil === 'postkarte', mag = b.stil === 'magazin', kino = b.stil === 'kino', ganz = b.stil === 'ganz', arbeit = b.stil === 'arbeit', bilder = b.stil === 'bilderbuch', samm = b.stil === 'sammelalbum', zirk = b.stil === 'zirkus', neu = bilder || samm || zirk;
+  const JJW = p => p.j ? '<div class="jjw"><i>♥</i><b>Jedes Jahr</b>wieder</div>' : '';
+  const PFOTE = k => `<div class="pfoten" style="right:${k % 2 ? 5 : 30}%;top:2.2%;--r:${(k * 37) % 30 - 15}deg"><i></i><i></i><i></i></div>`;
+  const STERNE = k => `<div class="zst"><b style="left:${(k * 29) % 80 + 6}%;top:3%">★</b><b style="left:${(k * 53 + 30) % 80 + 6}%;top:${k % 2 ? 94 : 4}%">★</b></div>`;
+  const DEKO = (n, k) => bilder ? (k % 3 === 1 ? PFOTE(k) : '') : samm ? '' : zirk ? STERNE(k) : arbeit ? (p => p ? `<div class="postit" style="${k % 2 ? 'right:4%' : 'left:4%'};${k % 3 ? 'bottom:3%' : 'top:3%'}">${esc(p)}</div>` : '')((P[k] || {}).n) : ganz ? (k % 4 === 3 ? PUZ(k) : '') : kino ? (k % 4 === 2 ? TICKET(k) : '') : mag ? (k % 4 === 1 ? BADGE(k) : '') : post ? BLASEN(n > 4 ? 5 : 3, k) : scrap ? (n > 4 ? STICK(2, k) : STICK(1, k)) : STARS(n);
   const MARKEN = [['#2f6fb2', '💌'], ['#e0485f', '☀️'], ['#2a9d7f', '🌊'], ['#f0a32b', '🚐'], ['#8a5cc7', '🎡']];
   const MARKE = (k, t) => post ? `<div class="marke" style="--m:${MARKEN[k % 5][0]}"><span>${MARKEN[k % 5][1]}<small>${esc(t || b.id)}</small></span></div>` : '';
   html.push(`<div class="page cover${scrap ? '' : ' glitter'}" data-density="hard">${DEKO(10, 1)}<div class="pg"><div class="frame" data-bg="${b.cover}" style="background-position:${b.coverPos || '50% 25%'}"></div><div><h1>Julia &amp; Sophia</h1><div class="sub">${esc(b.title)}</div><div class="yr">${esc(b.range)}</div></div></div></div>`);
@@ -94,13 +99,13 @@ function build(b, P) {
     if (p.l === 'HERO') {
       const over = p.t ? `<div class="over${p.o ? ' ' + p.o : ''}"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
-      html.push(`<div class="page HERO anim ${bg}${odd}">${mag || kino || ganz ? '' : arbeit ? DEKO(0, k) : DEKO(6, k)}${ganz && p.t ? `<div class="teil"><i></i>Teil ${P.slice(0, k + 1).filter(q => q.l === 'HERO' && q.t).length} · ${esc(b.id)}</div>` : ''}${kino && p.t ? `<div class="plakat">J&amp;S Pictures präsentiert<b>Ein Film von Julia &amp; Sophia</b></div>` : ''}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : kino ? '<button class="brief" aria-label="Text zeigen">🎬</button>' : ganz ? '<button class="brief" aria-label="Text zeigen">🧩</button>' : ''}${no}</div></div>`); return;
+      html.push(`<div class="page HERO anim ${bg}${odd}">${mag || kino || ganz || neu ? '' : arbeit ? DEKO(0, k) : DEKO(6, k)}${JJW(p)}${zirk && p.t ? '<div class="vorhang"><i></i><i></i></div>' : ''}${samm && p.t ? `<div class="sammelkopf">Mein Stickeralbum ${esc(b.id)}</div>` : ''}${bilder && p.t ? `<div class="kapitel">${esc(p.s || '')}</div>` : ''}${ganz && p.t ? `<div class="teil"><i></i>Teil ${P.slice(0, k + 1).filter(q => q.l === 'HERO' && q.t).length} · ${esc(b.id)}</div>` : ''}${kino && p.t ? `<div class="plakat">J&amp;S Pictures präsentiert<b>Ein Film von Julia &amp; Sophia</b></div>` : ''}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : kino ? '<button class="brief" aria-label="Text zeigen">🎬</button>' : ganz ? '<button class="brief" aria-label="Text zeigen">🧩</button>' : bilder ? '<button class="brief" aria-label="Text zeigen">📖</button>' : samm ? '<button class="brief" aria-label="Text zeigen">✨</button>' : zirk ? '<button class="brief" aria-label="Text zeigen">🎪</button>' : ''}${no}</div></div>`); return;
     }
     const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
     const fig = p.l === 'LEER' ? `<figure class="LEER">${(p.leer || []).map(t => `<div class="leer">${esc(t)}</div>`).join('')}</figure>` : p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
       : `<figure class="${p.l}">${p.i.map((i, j) => `<div class="ph">${media(i)}${p.l === 'VID' && j === 0 ? '<span class="badge">▶ Video</span>' : ''}</div>`).join('')}</figure>`;
     const hand = ['POL', 'MOS', 'FILM'].includes(p.l) ? ' hand' : '';
-    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || !(scrap || post || mag || kino || ganz) || (arbeit && p.n) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${post && p.t ? MARKE(k) : ''}<div class="pg">${p.h ? `<div class="hintertext">${p.h.split('\n').map(z => `<p>${esc(z)}</p>`).join('')}</div>` : ''}${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
+    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || zirk || !(scrap || post || mag || kino || ganz || neu) || (arbeit && p.n) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${JJW(p)}${post && p.t ? MARKE(k) : ''}<div class="pg">${p.h ? `<div class="hintertext">${p.h.split('\n').map(z => `<p>${esc(z)}</p>`).join('')}</div>` : ''}${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
   });
   if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
   html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
@@ -151,7 +156,7 @@ function refresh() {
   el.querySelectorAll('.page').forEach(pg => {
     const vis = pg.style.display !== 'none' && pg.offsetParent !== null && getComputedStyle(pg).visibility !== 'hidden';
     pg.classList.toggle('in', vis); if (vis) fitAll(pg);
-    if (pg.classList.contains('HERO') && /stil-(postkarte|magazin|kino|ganz)/.test($('#book').className)) {
+    if (pg.classList.contains('HERO') && /stil-(postkarte|magazin|kino|ganz|bilderbuch|sammelalbum|zirkus)/.test($('#book').className)) {
       const ov = pg.querySelector('.over');
       if (ov) { if (vis) { if (!pg._kv) { clearTimeout(pg._kt); ov.classList.remove('weg'); pg._kt = setTimeout(() => ov.classList.add("weg"), 3000); } } else { clearTimeout(pg._kt); ov.classList.remove('weg'); } pg._kv = vis; }
     }
@@ -190,7 +195,7 @@ function close() { miniZu(); if (pf) { pf.destroy(); pf = null; } show('shelf');
 
 /* ---------- Startansicht: Buchrücken + Familienplaner ---------- */
 const YEARS = []; for (let y = 2010; y <= 2026; y++) YEARS.push(y);
-const kind = y => y <= 2015 ? 'orig' : y <= 2019 ? 'late' : BOOKS.some(b => +b.id === y) ? 'dig' : y === 2026 ? 'work' : 'plan';
+const kind = y => y <= 2015 ? 'orig' : BOOKS.some(b => +b.id === y) ? 'dig' : y <= 2019 ? 'late' : y === 2026 ? 'work' : 'plan';
 const IMG_AR = 1057 / 706;
 (function spines() {
   const n = YEARS.length;

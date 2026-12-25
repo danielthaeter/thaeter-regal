@@ -1,0 +1,84 @@
+/* Stil „Bilderbuch“ (Fotobuch 2017) – gilt nur für Bücher mit stil:'bilderbuch'
+   Wie ein Kinderbuch erzählt: warmes Papier, Aquarell-Flecken, runde Bilderrahmen, Kapitel, Pfotenspuren */
+.stil-bilderbuch{--bb-ink:#4b3a5c;--bb-text:#4a3d36;--bb-pink:#d0457a;--bb-rost:#c9876b;--bb-papier:#fbf3e1}
+.stil-bilderbuch .page{color:var(--bb-text);container-type:size;
+  background:radial-gradient(ellipse 60% 40% at 18% 12%,#f6d9c8aa,#0000 70%),radial-gradient(ellipse 55% 45% at 85% 92%,#cfe3d6aa,#0000 70%),var(--bb-papier)}
+.stil-bilderbuch .page.rosa{background:radial-gradient(ellipse 60% 45% at 80% 10%,#f7c6d6cc,#0000 70%),radial-gradient(ellipse 50% 40% at 10% 90%,#fde3c8cc,#0000 70%),#fdf1ea}
+.stil-bilderbuch .page.salbei{background:radial-gradient(ellipse 60% 45% at 15% 15%,#cfe6cfcc,#0000 70%),radial-gradient(ellipse 50% 40% at 90% 88%,#f6e7b8bb,#0000 70%),#f4f5e6}
+.stil-bilderbuch .page.himmel{background:radial-gradient(ellipse 60% 45% at 85% 12%,#c9e2f5dd,#0000 70%),radial-gradient(ellipse 55% 40% at 12% 90%,#e6dcf6cc,#0000 70%),#f3f6fb}
+.stil-bilderbuch .page.abend{color:#f6ecd9;background:radial-gradient(ellipse 60% 45% at 80% 10%,#5b4a8a,#0000 70%),radial-gradient(#ffe9b0 0 1px,#0000 1.6px) 0 0/7cqw 7cqw,#2a2348}
+.stil-bilderbuch .ph.blurbg img{object-fit:cover!important}
+.stil-bilderbuch .ph.blurbg::before{display:none}
+
+/* Fotos: dicker weißer Rand, runde, leicht unregelmäßige Rahmen wie gemalt */
+.stil-bilderbuch .ph{background:#fff;padding:1.1cqw;border-radius:7cqw 9cqw 8cqw 10cqw/9cqw 7cqw 10cqw 8cqw;box-shadow:0 1.6cqw 3cqw -1.2cqw #6b4a2a55;overflow:hidden}
+.stil-bilderbuch .ph img,.stil-bilderbuch .ph video{border-radius:inherit}
+.stil-bilderbuch .L2 .ph:nth-child(2),.stil-bilderbuch .L4 .ph:nth-child(3){border-radius:50%}
+.stil-bilderbuch .L3 .ph:nth-child(2),.stil-bilderbuch .L4 .ph:nth-child(2){border-radius:48% 48% 6% 6%/38% 38% 6% 6%}
+.stil-bilderbuch .L1 .ph,.stil-bilderbuch .VID .ph,.stil-bilderbuch .FILM .ph{border-radius:5cqw}
+.stil-bilderbuch .page.abend .ph{box-shadow:0 1.6cqw 3.4cqw -1cqw #000a}
+.stil-bilderbuch .page.in .ph{animation:bbauf .9s cubic-bezier(.2,1.3,.4,1) both}
+.stil-bilderbuch .page.in .ph:nth-child(2){animation-delay:.15s}.stil-bilderbuch .page.in .ph:nth-child(3){animation-delay:.3s}.stil-bilderbuch .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes bbauf{from{opacity:0;scale:.85;rotate:-3deg}to{opacity:1;scale:1;rotate:0deg}}
+
+/* Überschriften wie im Kinderbuch */
+.stil-bilderbuch header{text-align:left;padding-left:1.5cqw}
+.stil-bilderbuch header h3,.stil-bilderbuch .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor;animation:none!important;
+  font:400 9cqw/1.02 'DM Serif Display',Georgia,serif;color:var(--bb-ink);text-transform:none;padding-top:.1em}
+.stil-bilderbuch .page.abend header h3{color:#ffe9b0}
+.stil-bilderbuch header p{margin-top:.8cqw;font:600 2.6cqw Fredoka,Nunito,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--bb-rost)}
+.stil-bilderbuch .page.abend header p{color:#f7b9cf}
+.stil-bilderbuch .cap,.stil-bilderbuch .page:not(.HERO) .cap.hand{font:400 4.3cqw/1.3 'Patrick Hand',Caveat,cursive;color:var(--bb-ink);text-align:center}
+.stil-bilderbuch .page.abend .cap{color:#f6ecd9}
+.stil-bilderbuch .no{color:var(--bb-rost);font-family:'DM Serif Display',serif;opacity:.7}
+.stil-bilderbuch .tw,.stil-bilderbuch .st,.stil-bilderbuch .bl{display:none}
+
+/* Pfotenspuren */
+.stil-bilderbuch .pfoten{position:absolute;z-index:5;width:16cqw;height:8cqw;pointer-events:none;rotate:var(--r);opacity:.35}
+.stil-bilderbuch .pfoten i{position:absolute;width:4.6cqw;height:4.6cqw;background:#8a5a3a;-webkit-mask:var(--pf) center/contain no-repeat;mask:var(--pf) center/contain no-repeat;
+  --pf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='26' rx='9' ry='8'/%3E%3Ccircle cx='9' cy='14' r='4'/%3E%3Ccircle cx='16' cy='8' r='4'/%3E%3Ccircle cx='25' cy='8' r='4'/%3E%3Ccircle cx='32' cy='14' r='4'/%3E%3C/svg%3E")}
+.stil-bilderbuch .pfoten i:nth-child(1){left:0;top:3cqw}.stil-bilderbuch .pfoten i:nth-child(2){left:5.5cqw;top:0}.stil-bilderbuch .pfoten i:nth-child(3){left:11cqw;top:3cqw}
+.stil-bilderbuch .page.abend .pfoten i{background:#ffe9b0}
+.stil-bilderbuch .page.in .pfoten i{animation:tapp .5s both}.stil-bilderbuch .page.in .pfoten i:nth-child(2){animation-delay:.4s}.stil-bilderbuch .page.in .pfoten i:nth-child(3){animation-delay:.8s}
+@keyframes tapp{from{opacity:0;scale:.4}}
+
+/* Kapitelseite (HERO): Foto im großen ovalen Rahmen, Text darunter wie im Bilderbuch */
+.stil-bilderbuch .page.HERO{background:radial-gradient(ellipse 60% 40% at 18% 12%,#f6d9c8aa,#0000 70%),var(--bb-papier)}
+.stil-bilderbuch .HERO .full{inset:6% 7% 34% 7%;border:1.6cqw solid #fff;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;overflow:hidden;box-shadow:0 2cqw 4cqw -1.4cqw #6b4a2a66}
+.stil-bilderbuch .HERO .over{left:7%;right:7%;bottom:5%;padding:0;background:none!important;border:0;box-shadow:none;text-align:left;animation:none;border-radius:0;transition:transform .7s,opacity .7s}
+.stil-bilderbuch .HERO .over h3{font-size:9.2cqw;line-height:1}
+.stil-bilderbuch .HERO .over p{display:none}
+.stil-bilderbuch .HERO .over .cap{font:400 4.6cqw/1.3 'Patrick Hand',cursive;text-align:left;color:var(--bb-text);margin-top:1.4cqw}
+.stil-bilderbuch .HERO .over .cap::first-letter{float:left;font:400 10cqw/.8 'DM Serif Display',serif;color:var(--bb-pink);margin:.6cqw 1.2cqw 0 0}
+.stil-bilderbuch .HERO .over.small{left:7%;right:7%;max-width:none;transform:none}
+.stil-bilderbuch .HERO .over.weg{transform:none!important;opacity:1;pointer-events:auto}
+.stil-bilderbuch .HERO .brief{display:none}
+.stil-bilderbuch .kapitel{position:absolute;z-index:6;left:7%;top:1.6%;font:600 2.4cqw Fredoka,Nunito,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--bb-rost)}
+.stil-bilderbuch .kapitel:empty{display:none}
+.stil-bilderbuch .HERO .kapitel{top:auto;bottom:29%}
+.stil-bilderbuch .page.in.HERO .full img{animation:bbkb 12s ease-out both}
+@keyframes bbkb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.stil-bilderbuch .page.in.HERO .over{animation:hoch .8s .3s ease-out both}
+
+/* Cover & Titelseite */
+.stil-bilderbuch .cover{background:radial-gradient(ellipse 70% 50% at 20% 10%,#f7c6d6,#0000 70%),radial-gradient(ellipse 60% 45% at 90% 95%,#cfe3d6,#0000 70%),var(--bb-papier)!important}
+.stil-bilderbuch .cover .frame{border:1.6cqw solid #fff;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;box-shadow:0 2cqw 5cqw -1cqw #6b4a2a88;max-height:58%}
+.stil-bilderbuch .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--bb-ink);color:var(--bb-ink);animation:none!important;font:400 12cqw/1 'DM Serif Display',Georgia,serif;padding-top:.1em}
+.stil-bilderbuch .cover h1:not([style])::before{content:"Es war einmal …";display:block;font:400 5cqw 'Patrick Hand',cursive;color:var(--bb-pink);margin-bottom:1cqw}
+.stil-bilderbuch .cover .sub{color:var(--bb-rost);font:600 3.4cqw Fredoka,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.stil-bilderbuch .cover .yr{color:var(--bb-text)}
+.stil-bilderbuch .ttl{background:radial-gradient(ellipse 60% 45% at 80% 10%,#f7c6d6cc,#0000 70%),var(--bb-papier)!important}
+.stil-bilderbuch .ttl blockquote{font:400 6.4cqw/1.35 'Patrick Hand',cursive;color:var(--bb-ink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-bilderbuch .ttl blockquote span:first-child{font:400 12cqw/.8 'DM Serif Display',serif;color:var(--bb-pink)}
+.stil-bilderbuch .ttl .spark{color:var(--bb-rost)}
+.stil-bilderbuch .ttl p{color:var(--bb-text)}
+.stil-bilderbuch .badge{background:var(--bb-pink)!important;color:#fff!important}
+.stil-bilderbuch .film{background:var(--bb-ink);border-radius:3cqw}
+
+/* „Jedes Jahr wieder ♥“ – gilt für Bilderbuch, Sammelalbum und Zirkus */
+.jjw{position:absolute;z-index:9;right:5%;top:4%;width:17cqw;height:17cqw;border-radius:50%;background:#fff;border:.6cqw dashed #d0457a;color:#d0457a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font:900 1.9cqw/1.05 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 1cqw 2cqw -.6cqw #0006;transform:rotate(-12deg);pointer-events:none}
+.jjw b{font:700 4.2cqw/1 Caveat,cursive;color:#a3285a;text-transform:none;letter-spacing:0}
+.jjw i{font-style:normal;font-size:3.2cqw;line-height:1}
+.page.in .jjw{animation:stempel .6s .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stempel{from{opacity:0;transform:rotate(-30deg) scale(1.8)}}
