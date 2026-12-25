@@ -1,0 +1,76 @@
+/* Stil „Reisetagebuch“ (Album vor 2009) – gilt nur für Bücher mit stil:'reise'
+   Kraftpapier, Bordkarten, Länderstempel, Polaroids mit Fotoecken */
+.stil-reise{--rt-ink:#3e3128;--rt-rot:#b4452f;--rt-blau:#2f5d7c;--rt-kraft:#d9c29b}
+.stil-reise .page{color:var(--rt-ink);container-type:size;
+  background:radial-gradient(circle at 20% 30%,#0000 0 40%,#8a6a3f10 70%),repeating-linear-gradient(90deg,#0000 0 2px,#6b4f2a0c 2px 3px),repeating-linear-gradient(0deg,#0000 0 3px,#6b4f2a08 3px 4px),#dcc6a0}
+.stil-reise .page::after{content:"";position:absolute;inset:2.4cqw;border:.25cqw dashed #8a6a3f66;border-radius:.6cqw;pointer-events:none;z-index:1}
+.stil-reise .page.karte{background:repeating-linear-gradient(0deg,#0000 0 6cqw,#2f5d7c1c 6cqw 6.15cqw),repeating-linear-gradient(90deg,#0000 0 6cqw,#2f5d7c1c 6cqw 6.15cqw),radial-gradient(ellipse at 70% 30%,#f3ead6,#e2d3b2 80%)}
+.stil-reise .page.see{background:repeating-radial-gradient(circle at 80% 110%,#0000 0 3cqw,#2f5d7c14 3cqw 3.2cqw),linear-gradient(180deg,#e7eef0,#c9dbe0)}
+.stil-reise .page.sand{background:radial-gradient(#b8945a22 0 .25cqw,#0000 .35cqw) 0 0/2.2cqw 2.2cqw,linear-gradient(180deg,#f3e6c8,#e6d0a1)}
+.stil-reise .page.nacht{color:#f1e6cf;background:radial-gradient(#fff6 0 .12cqw,#0000 .2cqw) 0 0/7cqw 7cqw,radial-gradient(#fff3 0 .1cqw,#0000 .18cqw) 3cqw 4cqw/9cqw 9cqw,linear-gradient(180deg,#1f2d3d,#16202b)}
+.stil-reise .page.nacht::after{border-color:#f1e6cf44}
+.stil-reise .tw,.stil-reise .st,.stil-reise .bl{display:none}
+
+/* Fotos als Abzüge mit weißem Rand und Fotoecken */
+.stil-reise .ph{background:#fbf8f1;padding:1.1cqw 1.1cqw 1.1cqw;border-radius:.3cqw;box-shadow:0 1.2cqw 2cqw -1cqw #3e312877;overflow:visible}
+.stil-reise .ph:nth-child(odd){transform:rotate(-1.2deg)}.stil-reise .ph:nth-child(even){transform:rotate(1.1deg)}
+.stil-reise .ph::after{content:"";position:absolute;z-index:3;inset:-.4cqw;pointer-events:none;
+  background:linear-gradient(135deg,#3e3128 0 2.4cqw,#0000 2.45cqw) 0 0/50% 50% no-repeat,linear-gradient(225deg,#3e3128 0 2.4cqw,#0000 2.45cqw) 100% 0/50% 50% no-repeat,linear-gradient(45deg,#3e3128 0 2.4cqw,#0000 2.45cqw) 0 100%/50% 50% no-repeat,linear-gradient(315deg,#3e3128 0 2.4cqw,#0000 2.45cqw) 100% 100%/50% 50% no-repeat;opacity:.85}
+.stil-reise .film .ph::after{display:none}
+.stil-reise .page.in .ph{animation:rtein .9s ease-out both}
+.stil-reise .page.in .ph:nth-child(2){animation-delay:.15s}.stil-reise .page.in .ph:nth-child(3){animation-delay:.3s}.stil-reise .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes rtein{from{opacity:0;translate:0 1.6cqw}to{opacity:1;translate:0 0}}
+
+/* Schrift: Schreibmaschine und Handschrift */
+.stil-reise header{text-align:left;padding-left:1cqw}
+.stil-reise header h3,.stil-reise .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--rt-rot);animation:none!important;
+  font:700 8.6cqw/1.02 Caveat,'Patrick Hand',cursive;color:var(--rt-rot);text-shadow:none;transform:rotate(-1.5deg)}
+.stil-reise .nacht header h3{-webkit-text-fill-color:#f3c57a;color:#f3c57a}
+.stil-reise header p{margin-top:.3cqw;font:400 2.3cqw 'Courier Prime','Special Elite',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--rt-blau)}
+.stil-reise .nacht header p{color:#9cc3dc}
+.stil-reise .cap,.stil-reise .page:not(.HERO) .cap.hand{font:700 4.6cqw/1.25 Caveat,cursive;color:var(--rt-ink);text-align:center}
+.stil-reise .nacht .cap{color:#f1e6cf}
+.stil-reise .no{font:400 2.4cqw 'Courier Prime',monospace;color:#8a6a3f}
+
+/* Deko: Länderstempel und Bordkarte */
+.stil-reise .rstempel{position:absolute;z-index:7;width:15cqw;height:15cqw;border-radius:50%;border:.4cqw double var(--sc,#b4452f);color:var(--sc,#b4452f);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font:700 1.5cqw 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;transform:rotate(var(--r,-14deg));opacity:.72;pointer-events:none;mix-blend-mode:multiply}
+.stil-reise .nacht .rstempel{mix-blend-mode:normal;opacity:.6}
+.stil-reise .rstempel b{font:700 2.6cqw/1.05 'Courier Prime',monospace;letter-spacing:.02em;margin:.2cqw 0}
+.stil-reise .bordkarte{position:absolute;z-index:7;top:3%;width:30cqw;display:flex;border-radius:.8cqw;overflow:hidden;box-shadow:0 .8cqw 1.6cqw -.8cqw #0007;transform:rotate(var(--r,3deg));pointer-events:none;font-family:'Courier Prime',monospace}
+.stil-reise .bordkarte div{flex:1;background:#fbf8f1;padding:1cqw 1.4cqw;color:#3e3128;font-size:1.4cqw;letter-spacing:.08em;text-transform:uppercase}
+.stil-reise .bordkarte div b{display:block;font-size:2.5cqw;color:var(--rt-blau);letter-spacing:.02em}
+.stil-reise .bordkarte i{width:6cqw;background:var(--rt-blau);color:#fff;font:normal 700 1.3cqw 'Courier Prime',monospace;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;border-left:.3cqw dashed #fbf8f1}
+
+/* Kapitelseite (HERO): großes Polaroid, Titel als Notizzettel mit Klebeband */
+.stil-reise .HERO .full{inset:8% 9% 30% 9%;padding:1.4cqw 1.4cqw 5cqw;background:#fbf8f1;transform:rotate(-1.5deg);box-shadow:0 2cqw 4cqw -1cqw #3e312888}
+.stil-reise .HERO .over{left:14%;right:14%;bottom:4%;padding:2cqw 3cqw;background:repeating-linear-gradient(0deg,#0000 0 4.4cqw,#2f5d7c22 4.4cqw 4.55cqw),#fffdf6!important;box-shadow:0 1cqw 2cqw -1cqw #3e312866;animation:none;text-align:center;transform:rotate(1.2deg);border-radius:.3cqw;transition:none}
+.stil-reise .HERO .over::before{content:"";position:absolute;left:50%;top:-1.8cqw;width:16cqw;height:3.6cqw;transform:translateX(-50%) rotate(-3deg);background:#e9dcb8cc;box-shadow:0 .1cqw .3cqw #0002}
+.stil-reise .HERO .over h3{font-size:8cqw}
+.stil-reise .HERO .over p{color:var(--rt-blau);font:400 2.1cqw 'Courier Prime',monospace;letter-spacing:.14em;text-transform:uppercase;margin-top:.2cqw}
+.stil-reise .HERO .over .cap{font:700 4cqw/1.25 Caveat,cursive;color:var(--rt-ink);margin-top:.4cqw}
+.stil-reise .HERO .over.small{left:auto;right:12%;max-width:72%}
+.stil-reise .HERO .over.weg{opacity:1;pointer-events:auto;transform:rotate(1.2deg)!important}
+.stil-reise .brief{display:none}
+.stil-reise .rt-kopf{position:absolute;z-index:7;left:9%;top:2.6%;font:400 1.9cqw 'Courier Prime',monospace;letter-spacing:.24em;text-transform:uppercase;color:#8a6a3f;pointer-events:none}
+.stil-reise .nacht .rt-kopf{color:#9cc3dc}
+.stil-reise .page.in.HERO .full img{animation:rtkb 15s ease-out both}
+@keyframes rtkb{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-reise .cover{background:repeating-linear-gradient(90deg,#0000 0 2px,#6b4f2a10 2px 3px),#c9ad7f!important}
+.stil-reise .cover .frame{border:0;padding:1.4cqw 1.4cqw 5cqw;background:#fbf8f1;transform:rotate(-2deg);box-shadow:0 2cqw 5cqw -1cqw #3e312899;max-height:56%}
+.stil-reise .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--rt-rot);color:var(--rt-rot);animation:none!important;font:700 12cqw/1 Caveat,cursive;text-shadow:none}
+.stil-reise .cover h1:not([style])::before{content:"Reisetagebuch";display:block;font:400 2.6cqw 'Courier Prime',monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--rt-blau);margin-bottom:.6cqw;-webkit-text-fill-color:var(--rt-blau)}
+.stil-reise .cover .sub{color:var(--rt-ink);font:700 4cqw Caveat,cursive}
+.stil-reise .cover .yr{color:var(--rt-ink);font-family:'Courier Prime',monospace}
+.stil-reise .ttl{background:repeating-linear-gradient(0deg,#0000 0 6cqw,#2f5d7c1c 6cqw 6.15cqw),repeating-linear-gradient(90deg,#0000 0 6cqw,#2f5d7c1c 6cqw 6.15cqw),#efe4cb!important}
+.stil-reise .ttl blockquote{font:700 6cqw/1.25 Caveat,cursive;color:var(--rt-ink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-reise .ttl blockquote span:nth-child(4n){color:var(--rt-rot)}
+.stil-reise .ttl .spark{color:var(--rt-blau)}
+.stil-reise .ttl p{color:var(--rt-ink);font-family:'Courier Prime',monospace}
+.stil-reise .badge{background:var(--rt-rot)!important;color:#fff!important}
+.stil-reise .film{background:#3e3128;border-radius:.6cqw}
+.stil-reise .jjw{border-color:var(--rt-rot);color:var(--rt-rot)}
+.stil-reise .ph.blurbg{background:#fbf8f1!important}
+.stil-reise .ph.blurbg::before{inset:1.1cqw;transform:none;clip-path:inset(0)}
