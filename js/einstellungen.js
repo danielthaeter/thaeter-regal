@@ -22,7 +22,7 @@ function open(hinweis) {
       <div class="drei">${res.map((r, i) => `<label class="kat" style="--k:${['#E0E7FF', '#ECFCCB', '#FDF2C4'][i]}"><input name="r${i}" value="${esc(r)}" maxlength="20"></label>`).join('')}</div>
     </fieldset>
     <fieldset><legend>Gerät</legend>
-      <label class="wand"><input type="checkbox" name="wand"${localStorage.getItem('regal.wand') === '1' ? ' checked' : ''}> <b>Wandmodus</b> – Bildschirm bleibt an, solange der Kalender offen ist (ideal für das iPad an der Wand). Nachts von 20:15 bis 6:45 wird er dunkel.</label>
+      <label class="wand"><input type="checkbox" name="wand"${localStorage.getItem('regal.wand') === '1' ? ' checked' : ''}> <b>Wandmodus</b> – Bildschirm bleibt an, solange die App offen ist (ideal für das iPad an der Wand). Nachts von 20:15 bis 6:45 wird er dunkel.</label>
       <div class="zeile"><button type="button" class="cache">Fotos neu laden</button><button type="button" class="weg">Zugang von diesem Gerät entfernen</button></div>
     </fieldset>
     <div class="knoepfe"><span></span><button type="button" class="abbr">Schließen</button><button type="submit" class="ok">Speichern</button></div>
