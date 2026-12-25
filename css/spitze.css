@@ -1,0 +1,75 @@
+/* Stil „Spitze & Gold“ (Fotobuch 2009 – Hochzeit) – gilt nur für Bücher mit stil:'spitze'
+   Elfenbeinpapier mit Spitzenmuster wie am Brautkleid, goldene Linien, Schreibschrift, Wachssiegel-Ringe */
+.stil-spitze{--sp-gold:#b8913f;--sp-gold2:#e7cf8f;--sp-ink:#5a4a3f;--sp-rose:#b77a86;--sp-spitze:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23c9b18a' stroke-opacity='.28' stroke-width='1'%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3Cpath d='M30 18c4 4 4 8 0 12-4-4-4-8 0-12zM30 42c4-4 4-8 0-12-4 4-4 8 0 12zM18 30c4-4 8-4 12 0-4 4-8 4-12 0zM42 30c-4-4-8-4-12 0 4 4 8 4 12 0z'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='60' cy='0' r='8'/%3E%3Ccircle cx='0' cy='60' r='8'/%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+.stil-spitze .page{color:var(--sp-ink);container-type:size;background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#fffdf8,#f6eee0 75%)}
+.stil-spitze .page::after{content:"";position:absolute;inset:2.4cqw;border:.25cqw solid var(--sp-gold2);outline:.12cqw solid var(--sp-gold2);outline-offset:-1cqw;pointer-events:none;z-index:1}
+.stil-spitze .page.rose{background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#fffafa,#f5e3e3 75%)}
+.stil-spitze .page.gold{background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#fffbef,#f1e2bc 80%)}
+.stil-spitze .page.perle{background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#fdfdfc,#ebe8e3 80%)}
+.stil-spitze .page.salbei{background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#fcfdf9,#e6ebdf 80%)}
+.stil-spitze .page.nacht{color:#f3e7cf;background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#3b3230,#1f1a19 80%)}
+.stil-spitze .page.nacht::after{border-color:#9c7e3f;outline-color:#9c7e3f}
+.stil-spitze .tw,.stil-spitze .st,.stil-spitze .bl{display:none}
+
+/* Fotos: feiner Goldrahmen mit Passepartout */
+.stil-spitze .ph{background:#fffdf8;padding:1cqw;border-radius:.4cqw;box-shadow:0 0 0 .2cqw var(--sp-gold2),0 1.4cqw 2.6cqw -1.2cqw #5a4a3f66;overflow:visible}
+.stil-spitze .nacht .ph{background:#2a2321;box-shadow:0 0 0 .2cqw #9c7e3f,0 1.4cqw 2.6cqw -1.2cqw #000a}
+.stil-spitze .ph img,.stil-spitze .ph video{border-radius:.2cqw}
+.stil-spitze .page.in .ph{animation:spein 1.2s ease-out both}
+.stil-spitze .page.in .ph:nth-child(2){animation-delay:.15s}.stil-spitze .page.in .ph:nth-child(3){animation-delay:.3s}.stil-spitze .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes spein{from{opacity:0;filter:blur(.4cqw)}to{opacity:1;filter:none}}
+
+/* Schrift: goldene Schreibschrift, Kapitälchen */
+.stil-spitze header{text-align:center}
+.stil-spitze header h3,.stil-spitze .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--sp-gold);animation:none!important;
+  font:400 9.5cqw/1.05 Yellowtail,'Great Vibes',cursive;color:var(--sp-gold);text-shadow:0 .1cqw 0 #fff8}
+.stil-spitze .nacht header h3{-webkit-text-fill-color:#e7cf8f;color:#e7cf8f;text-shadow:none}
+.stil-spitze header p{margin-top:.3cqw;font:italic 600 2.5cqw 'Cormorant Garamond',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--sp-rose)}
+.stil-spitze header::after{content:"";display:block;width:26cqw;height:2cqw;margin:.6cqw auto 0;background:linear-gradient(90deg,#0000,var(--sp-gold2) 30%,var(--sp-gold2) 70%,#0000) 50% 50%/100% .2cqw no-repeat,radial-gradient(circle,var(--sp-gold) 0 .7cqw,#0000 .8cqw) 50% 50%/2cqw 2cqw no-repeat}
+.stil-spitze .cap,.stil-spitze .page:not(.HERO) .cap.hand{font:italic 600 4.4cqw/1.3 'Cormorant Garamond',Georgia,serif;color:var(--sp-ink);text-align:center}
+.stil-spitze .nacht .cap{color:#f3e7cf}
+.stil-spitze .no{font:italic 600 3cqw 'Cormorant Garamond',serif;color:var(--sp-gold)}
+
+/* Deko: zwei goldene Ringe, Spitzen-Ecken */
+.stil-spitze .ringe{position:absolute;z-index:6;width:11cqw;height:7cqw;pointer-events:none}
+.stil-spitze .ringe i{position:absolute;top:0;width:6.4cqw;height:6.4cqw;border-radius:50%;border:.75cqw solid var(--sp-gold);box-shadow:inset 0 .2cqw .3cqw #fff9,0 .2cqw .4cqw #5a4a3f44;border-top-color:var(--sp-gold2)}
+.stil-spitze .ringe i:first-child{left:0}.stil-spitze .ringe i:last-child{left:4cqw;top:.8cqw;border-color:#d9b860;border-left-color:var(--sp-gold2)}
+.stil-spitze .spitzecke{position:absolute;z-index:5;top:2.4cqw;width:20cqw;height:20cqw;pointer-events:none;opacity:.8;
+  background:radial-gradient(circle at 0 0,#0000 9cqw,#d8c39c55 9.1cqw 9.4cqw,#0000 9.5cqw 11cqw,#d8c39c44 11.1cqw 11.3cqw,#0000 11.4cqw),var(--sp-spitze) 0 0/6cqw 6cqw;
+  -webkit-mask:radial-gradient(circle at 0 0,#000 13cqw,#0000 13.2cqw);mask:radial-gradient(circle at 0 0,#000 13cqw,#0000 13.2cqw)}
+.stil-spitze .spitzecke.l{left:2.4cqw}
+.stil-spitze .spitzecke.r{right:2.4cqw;transform:scaleX(-1)}
+
+/* Kapitelseite (HERO): großes Bild im Goldrahmen, Titel auf einer Spitzenkarte */
+.stil-spitze .sp-kopf{position:absolute;z-index:7;left:0;right:0;top:3%;text-align:center;font:italic 600 2.2cqw 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--sp-gold);pointer-events:none}
+.stil-spitze .nacht .sp-kopf{color:#e7cf8f}
+.stil-spitze .HERO .full{inset:8% 8% 30% 8%;padding:1.2cqw;background:#fffdf8;box-shadow:0 0 0 .3cqw var(--sp-gold2),0 0 0 1.3cqw #fffdf8,0 0 0 1.5cqw var(--sp-gold2),0 2cqw 4cqw -1cqw #5a4a3f77}
+.stil-spitze .nacht.HERO .full{background:#2a2321;box-shadow:0 0 0 .3cqw #9c7e3f,0 0 0 1.3cqw #2a2321,0 0 0 1.5cqw #9c7e3f,0 2cqw 4cqw -1cqw #000}
+.stil-spitze .HERO .over{left:10%;right:10%;bottom:3.5%;padding:2cqw 3cqw 2.2cqw;border-radius:1cqw;background:var(--sp-spitze) 0 0/7cqw 7cqw,#fffdf8!important;box-shadow:0 0 0 .2cqw var(--sp-gold2),0 1cqw 2.4cqw -1cqw #5a4a3f55;animation:none;text-align:center;transition:none}
+.stil-spitze .HERO .over::before{content:"♡";display:block;font:400 2.6cqw/1 serif;color:var(--sp-rose);margin-bottom:.2cqw}
+.stil-spitze .HERO .over h3{font-size:8.4cqw}
+.stil-spitze .HERO .over p{color:var(--sp-rose);font:italic 600 2.2cqw 'Cormorant Garamond',serif;letter-spacing:.2em;text-transform:uppercase;margin-top:.2cqw}
+.stil-spitze .HERO .over .cap{font:italic 600 3.9cqw/1.3 'Cormorant Garamond',serif;color:var(--sp-ink);margin-top:.5cqw}
+.stil-spitze .HERO .over.small{left:auto;right:10%;max-width:72%}
+.stil-spitze .HERO .over.weg{opacity:1;pointer-events:auto;transform:none!important}
+.stil-spitze .brief{display:none}
+.stil-spitze .page.in.HERO .full img{animation:spkb 16s ease-out both}
+@keyframes spkb{from{transform:scale(1.05)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-spitze .cover{background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#fffdf8,#f1e2bc 85%)!important}
+.stil-spitze .cover .frame{border:0;padding:1.2cqw;background:#fffdf8;box-shadow:0 0 0 .3cqw var(--sp-gold2),0 0 0 1.3cqw #fffdf8,0 0 0 1.5cqw var(--sp-gold2),0 2cqw 5cqw -1cqw #5a4a3f77;max-height:56%}
+.stil-spitze .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--sp-gold);color:var(--sp-gold);animation:none!important;font:400 12.5cqw/1 Yellowtail,cursive;text-shadow:0 .2cqw 0 #fff}
+.stil-spitze .cover h1:not([style])::before{content:"Unser Hochzeitsjahr";display:block;font:italic 600 3cqw 'Cormorant Garamond',serif;letter-spacing:.3em;text-transform:uppercase;color:var(--sp-rose);margin-bottom:.6cqw;-webkit-text-fill-color:var(--sp-rose)}
+.stil-spitze .cover .sub{color:var(--sp-ink);font:italic 600 3cqw 'Cormorant Garamond',serif}
+.stil-spitze .cover .yr{color:var(--sp-ink)}
+.stil-spitze .ttl{background:var(--sp-spitze) 0 0/9cqw 9cqw,radial-gradient(ellipse at 50% 0,#fffafa,#f5e3e3 75%)!important}
+.stil-spitze .ttl blockquote{font:italic 600 5.8cqw/1.3 'Cormorant Garamond',Georgia,serif;color:var(--sp-ink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-spitze .ttl blockquote span:nth-child(3n){color:var(--sp-gold)}
+.stil-spitze .ttl .spark{color:var(--sp-gold2)}
+.stil-spitze .ttl p{color:var(--sp-ink)}
+.stil-spitze .badge{background:var(--sp-gold)!important;color:#fff!important}
+.stil-spitze .film{background:#3b3230;border-radius:.6cqw}
+.stil-spitze .jjw{border-color:var(--sp-gold);color:var(--sp-gold)}
+.stil-spitze .ph.blurbg{background:#fffdf8!important}
+.stil-spitze .ph.blurbg::before{inset:1cqw;transform:none;clip-path:inset(0)}
