@@ -1,0 +1,72 @@
+/* Stil „Babytagebuch“ (Fotobuch 2010) – gilt nur für Bücher mit stil:'babytagebuch'
+   Cremefarbenes Erinnerungsbuch: Leinenpapier, Washi-Tape, Meilenstein-Karten, Lesebändchen */
+.stil-babytagebuch{--bt-rose:#b5677d;--bt-salbei:#8c9a84;--bt-ink:#6b5a52;--bt-naht:#e3b9c4}
+.stil-babytagebuch .page{color:var(--bt-ink);container-type:size;
+  background:repeating-linear-gradient(0deg,#0000 0 3px,#d9c9b414 3px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#d9c9b40f 3px 4px),#fbf6ee}
+.stil-babytagebuch .page::after{content:"";position:absolute;inset:2.6cqw;border:.2cqw solid #e6d3c4;border-radius:1cqw;pointer-events:none;z-index:1}
+.stil-babytagebuch .page.rosa{background:repeating-linear-gradient(0deg,#0000 0 3px,#e8b9c414 3px 4px),radial-gradient(ellipse at 30% 0,#fff8f6,#f9e7e9 70%)}
+.stil-babytagebuch .page.salbei{background:repeating-linear-gradient(0deg,#0000 0 3px,#a8b8a014 3px 4px),radial-gradient(ellipse at 30% 0,#fbfcf8,#e9efe3 70%)}
+.stil-babytagebuch .page.himmel{background:radial-gradient(#fff 0 .25cqw,#0000 .4cqw) 0 0/5cqw 5cqw,radial-gradient(ellipse at 30% 0,#fbfdff,#e3eef5 70%)}
+.stil-babytagebuch .page.leinen{background:repeating-linear-gradient(0deg,#0000 0 2px,#b9a58a1c 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#b9a58a16 2px 3px),#f4ecdf}
+.stil-babytagebuch .tw,.stil-babytagebuch .st,.stil-babytagebuch .bl{display:none}
+
+/* Fotos: weißer Rand, runde Ecken, Washi-Tape */
+.stil-babytagebuch .ph{background:#fff;padding:1.2cqw;border-radius:1.8cqw;box-shadow:0 1.2cqw 2.6cqw -1cqw #7a5a4a55;overflow:visible}
+.stil-babytagebuch .ph img,.stil-babytagebuch .ph video{border-radius:1.1cqw}
+.stil-babytagebuch .ph::after{content:"";position:absolute;z-index:3;left:8%;top:-1.4cqw;width:13cqw;height:3.4cqw;background:repeating-linear-gradient(45deg,#e9c4cdd0 0 1cqw,#f3d9dfd0 1cqw 2cqw);transform:rotate(-5deg);box-shadow:0 .1cqw .2cqw #0002;pointer-events:none}
+.stil-babytagebuch .ph:nth-child(2n)::after{left:auto;right:8%;transform:rotate(6deg);background:repeating-linear-gradient(45deg,#c5d3bcd0 0 1cqw,#dde6d6d0 1cqw 2cqw)}
+.stil-babytagebuch .ph:nth-child(3n)::after{background:repeating-linear-gradient(45deg,#c8dbe6d0 0 1cqw,#e2edf3d0 1cqw 2cqw)}
+.stil-babytagebuch .film .ph::after{display:none}
+.stil-babytagebuch .page.in .ph{animation:btein 1s ease-out both}
+.stil-babytagebuch .page.in .ph:nth-child(2){animation-delay:.15s}.stil-babytagebuch .page.in .ph:nth-child(3){animation-delay:.3s}.stil-babytagebuch .page.in .ph:nth-child(4){animation-delay:.45s}
+@keyframes btein{from{opacity:0;transform:translateY(1.5cqw)}to{opacity:1;transform:none}}
+
+/* Überschriften wie mit Füller ins Babybuch geschrieben */
+.stil-babytagebuch header{position:relative;text-align:left;padding-left:1.4cqw}
+.stil-babytagebuch header h3,.stil-babytagebuch .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--bt-rose);animation:none!important;
+  font:italic 600 8.2cqw/1.02 'Cormorant Garamond',Georgia,serif;color:var(--bt-rose);text-shadow:none}
+.stil-babytagebuch header p{margin-top:.4cqw;font:700 2.2cqw Kalam,cursive;letter-spacing:.26em;text-transform:uppercase;color:var(--bt-salbei)}
+.stil-babytagebuch header::after{content:"♡";display:block;margin-top:.4cqw;font:400 3cqw/1 serif;color:#e3a2b4}
+.stil-babytagebuch .cap,.stil-babytagebuch .page:not(.HERO) .cap.hand{font:400 4.1cqw/1.35 Kalam,cursive;color:var(--bt-ink);text-align:center}
+.stil-babytagebuch .no{font:italic 600 3cqw 'Cormorant Garamond',serif;color:var(--bt-rose);opacity:.85}
+
+/* Deko: Lesebändchen, Herzchen, Stempel */
+.stil-babytagebuch .bandl{position:absolute;z-index:6;top:-1cqw;width:4.4cqw;height:20cqw;background:var(--bf,#c5d3bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);box-shadow:0 0 0 #0000;pointer-events:none}
+.stil-babytagebuch .herzen{position:absolute;z-index:5;font:400 3.6cqw serif;color:#e3a2b4;letter-spacing:1.4cqw;pointer-events:none}
+.stil-babytagebuch .bstempel{position:absolute;z-index:7;width:15cqw;height:15cqw;border-radius:50%;border:.35cqw solid var(--bt-rose);color:var(--bt-rose);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 1.5cqw Kalam,cursive;letter-spacing:.2em;text-transform:uppercase;transform:rotate(-12deg);opacity:.75;pointer-events:none;background:#fbf6ee99}
+.stil-babytagebuch .bstempel b{font:italic 600 3.8cqw/1 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none}
+
+/* Kapitelseite (HERO): großes Foto, Titel auf einer Meilenstein-Karte */
+.stil-babytagebuch .HERO .full{inset:7% 8% 31% 8%;padding:1.4cqw;background:#fff;border-radius:2.2cqw;box-shadow:0 2cqw 4cqw -1cqw #7a5a4a77}
+.stil-babytagebuch .HERO .full img,.stil-babytagebuch .HERO .full video{border-radius:1.4cqw}
+.stil-babytagebuch .HERO .over{left:12%;right:12%;bottom:4.5%;padding:2cqw 3cqw 2.2cqw;border:.3cqw dashed var(--bt-naht);border-radius:1.8cqw;background:#fffdf9!important;box-shadow:0 1cqw 2.4cqw -1cqw #7a5a4a55;animation:none;text-align:center;transform:rotate(-1deg);transition:transform .7s,opacity .7s}
+.stil-babytagebuch .HERO .over::before{content:"Meilenstein";display:block;font:700 1.7cqw Kalam,cursive;letter-spacing:.3em;text-transform:uppercase;color:var(--bt-salbei);margin-bottom:.3cqw}
+.stil-babytagebuch .HERO .over h3{font-size:7cqw}
+.stil-babytagebuch .HERO .over p{color:var(--bt-salbei);font:700 2.1cqw Kalam,cursive;letter-spacing:.22em;text-transform:uppercase;margin-top:.2cqw}
+.stil-babytagebuch .HERO .over .cap{font:400 4cqw/1.3 Kalam,cursive;color:var(--bt-ink);margin-top:.5cqw}
+.stil-babytagebuch .HERO .over.small{left:auto;right:12%;max-width:70%}
+.stil-babytagebuch .HERO .over.weg{transform:rotate(-1deg)!important;opacity:1;pointer-events:auto}
+.stil-babytagebuch .brief{display:none}
+.stil-babytagebuch .seite1{position:absolute;z-index:7;left:9%;top:2.4%;font:700 2cqw Kalam,cursive;letter-spacing:.28em;text-transform:uppercase;color:#b89a8a;pointer-events:none}
+.stil-babytagebuch .page.in.HERO .full img{animation:btkb 14s ease-out both}
+@keyframes btkb{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-babytagebuch .cover{background:repeating-linear-gradient(0deg,#0000 0 3px,#d9c9b418 3px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#d9c9b412 3px 4px),#fbf6ee!important}
+.stil-babytagebuch .cover .frame{border:0;padding:1.4cqw;border-radius:2.4cqw;background:#fff;box-shadow:0 2cqw 5cqw -1cqw #7a5a4a77;max-height:58%}
+.stil-babytagebuch .cover .frame img{border-radius:1.4cqw}
+.stil-babytagebuch .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--bt-rose);color:var(--bt-rose);animation:none!important;font:italic 600 12cqw/1 'Cormorant Garamond',Georgia,serif;text-shadow:none}
+.stil-babytagebuch .cover h1:not([style])::before{content:"Unser erstes Jahr";display:block;font:700 2.8cqw Kalam,cursive;letter-spacing:.3em;text-transform:uppercase;color:var(--bt-salbei);margin-bottom:.6cqw;-webkit-text-fill-color:var(--bt-salbei)}
+.stil-babytagebuch .cover .sub{color:var(--bt-ink);font:400 2.8cqw Kalam,cursive}
+.stil-babytagebuch .cover .yr{color:var(--bt-ink)}
+.stil-babytagebuch .ttl{background:radial-gradient(ellipse at 30% 0,#fff8f6,#f9e7e9 70%)!important}
+.stil-babytagebuch .ttl blockquote{font:italic 600 5.8cqw/1.3 'Cormorant Garamond',Georgia,serif;color:var(--bt-rose);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-babytagebuch .ttl blockquote span:nth-child(3n){color:var(--bt-salbei)}
+.stil-babytagebuch .ttl .spark{color:#e3a2b4}
+.stil-babytagebuch .ttl p{color:var(--bt-ink)}
+.stil-babytagebuch .badge{background:var(--bt-rose)!important;color:#fff!important}
+.stil-babytagebuch .film{background:#6b5a52;border-radius:1.4cqw}
+.stil-babytagebuch .jjw{border-color:#d0457a;color:#d0457a}
+/* Eingepasste Fotos behalten ihren weißen Rand */
+.stil-babytagebuch .ph.blurbg{background:#fff!important}
+.stil-babytagebuch .ph.blurbg::before{inset:1.2cqw;border-radius:1.1cqw;transform:none;clip-path:inset(0 round 1.1cqw)}

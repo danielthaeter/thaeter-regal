@@ -335,7 +335,7 @@ function druckStilFuerPdf() {
 async function pdfBauen() {
   const key = JAHR + '-' + monat;
   if (druckKey !== key) await druckBauen();
-  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612251745'), skript('lib/jspdf.umd.min.js?v=202612251745')]);
+  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612251900'), skript('lib/jspdf.umd.min.js?v=202612251900')]);
   await pdfLibs; druckStilFuerPdf();
   const el = $('#druck'); el.classList.add('pdf');
   try {

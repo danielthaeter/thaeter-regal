@@ -1,0 +1,69 @@
+/* Stil „Bauklötze & ABC“ (Fotobuch 2011) – gilt nur für Bücher mit stil:'bausteine'
+   Bunte Holzklötze mit Buchstaben, dicke Farbrahmen, kleine Fußspuren über die Seiten */
+.stil-bausteine{--bs-ink:#3d4a6b;--bs-rot:#e76f51;--bs-gelb:#f9c74f;--bs-gruen:#43aa8b;--bs-blau:#577590;--bs-orange:#f3722c}
+.stil-bausteine .page{color:var(--bs-ink);container-type:size;
+  background:radial-gradient(#f9c74f66 .32cqw,#0000 .4cqw) 0 0/5.6cqw 5.6cqw,radial-gradient(#90be6d55 .32cqw,#0000 .4cqw) 2.8cqw 2.8cqw/5.6cqw 5.6cqw,#fffaf0}
+.stil-bausteine .page.gelb{background:radial-gradient(#fff .32cqw,#0000 .4cqw) 0 0/5.6cqw 5.6cqw,#fff1c7}
+.stil-bausteine .page.mint{background:radial-gradient(#fff .32cqw,#0000 .4cqw) 0 0/5.6cqw 5.6cqw,#dcf2e8}
+.stil-bausteine .page.blau{background:radial-gradient(#fff .32cqw,#0000 .4cqw) 0 0/5.6cqw 5.6cqw,#dfe9f3}
+.stil-bausteine .page.orange{background:radial-gradient(#fff .32cqw,#0000 .4cqw) 0 0/5.6cqw 5.6cqw,#fde3d6}
+.stil-bausteine .tw,.stil-bausteine .st,.stil-bausteine .bl{display:none}
+
+/* Fotos: dicker Farbrahmen wie die Seite eines Holzklotzes */
+.stil-bausteine .ph{--c:var(--bs-gruen);background:var(--c);padding:1.5cqw;border-radius:1.3cqw;box-shadow:inset 0 -.8cqw 0 #0002,1cqw 1.1cqw 0 #00000026}
+.stil-bausteine .ph:nth-child(4n+2){--c:var(--bs-gelb)}.stil-bausteine .ph:nth-child(4n+3){--c:var(--bs-rot)}.stil-bausteine .ph:nth-child(4n){--c:var(--bs-blau)}
+.stil-bausteine .ph img,.stil-bausteine .ph video{border-radius:.6cqw;border:.4cqw solid #fff;box-sizing:border-box}
+.stil-bausteine .page.in .ph{animation:stapeln .7s cubic-bezier(.3,1.5,.5,1) both}
+.stil-bausteine .page.in .ph:nth-child(2){animation-delay:.12s}.stil-bausteine .page.in .ph:nth-child(3){animation-delay:.24s}.stil-bausteine .page.in .ph:nth-child(4){animation-delay:.36s}
+@keyframes stapeln{from{opacity:0;transform:translateY(-4cqw) rotate(4deg)}to{opacity:1;transform:none}}
+
+/* Überschriften mit Buchstabenklötzen */
+.stil-bausteine header{position:relative;text-align:left;padding-left:1cqw}
+.stil-bausteine header h3,.stil-bausteine .HERO .over h3{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--bs-ink);animation:none!important;
+  font:800 7.6cqw/1 'Baloo 2','Fredoka',sans-serif;color:var(--bs-ink);text-shadow:none}
+.stil-bausteine header p{margin-top:.2cqw;font:600 2.3cqw 'Baloo 2',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bs-rot)}
+.stil-bausteine .cap,.stil-bausteine .page:not(.HERO) .cap.hand{display:table;margin-left:auto;margin-right:auto;font:600 3.9cqw/1.25 'Baloo 2','Fredoka',sans-serif;color:var(--bs-ink);text-align:center;background:#fff;padding:.5cqw 2.4cqw;border-radius:4cqw;box-shadow:0 .4cqw 0 #0001,0 .6cqw 1.4cqw #0001}
+.stil-bausteine .no{font:400 2.4cqw Bungee,sans-serif;color:var(--bs-blau);opacity:.8}
+
+/* Klötze und Fußspuren */
+.stil-bausteine .kloetze{position:absolute;z-index:7;display:flex;gap:.8cqw;pointer-events:none}
+.stil-bausteine .kloetze i{width:7.6cqw;height:7.6cqw;display:flex;align-items:center;justify-content:center;font:400 4.4cqw Bungee,sans-serif;font-style:normal;color:#fff;border-radius:1.1cqw;box-shadow:inset 0 -.7cqw 0 #0002,.6cqw .7cqw 0 #0003}
+.stil-bausteine .page.in .kloetze i{animation:klotz .6s cubic-bezier(.3,1.6,.5,1) both}
+.stil-bausteine .page.in .kloetze i:nth-child(2){animation-delay:.08s}.stil-bausteine .page.in .kloetze i:nth-child(3){animation-delay:.16s}.stil-bausteine .page.in .kloetze i:nth-child(4){animation-delay:.24s}.stil-bausteine .page.in .kloetze i:nth-child(5){animation-delay:.32s}.stil-bausteine .page.in .kloetze i:nth-child(6){animation-delay:.4s}
+@keyframes klotz{from{opacity:0;transform:translateY(-5cqw)}}
+.stil-bausteine .fuss{position:absolute;z-index:2;width:30cqw;height:22cqw;opacity:.28;pointer-events:none;color:var(--bs-ink)}
+.stil-bausteine .einzel{position:absolute;z-index:5;width:8.4cqw;height:8.4cqw;display:flex;align-items:center;justify-content:center;font:400 4.8cqw Bungee,sans-serif;color:#fff;border-radius:1.2cqw;box-shadow:inset 0 -.8cqw 0 #0002,.7cqw .8cqw 0 #0003;pointer-events:none}
+
+/* Kapitelseite (HERO) */
+.stil-bausteine .HERO .full{inset:15% 8% 29% 8%;padding:1.6cqw;background:var(--bs-gruen);border-radius:1.6cqw;box-shadow:inset 0 -.9cqw 0 #0002,1.2cqw 1.3cqw 0 #00000026}
+.stil-bausteine .page.gelb.HERO .full{background:var(--bs-rot)}.stil-bausteine .page.mint.HERO .full{background:var(--bs-blau)}.stil-bausteine .page.blau.HERO .full{background:var(--bs-gelb)}.stil-bausteine .page.orange.HERO .full{background:var(--bs-gruen)}
+.stil-bausteine .HERO .full img,.stil-bausteine .HERO .full video{border-radius:.7cqw;border:.5cqw solid #fff;box-sizing:border-box}
+.stil-bausteine .HERO .over{left:8%;right:8%;bottom:4%;padding:1.6cqw 3cqw 2cqw;border:0;border-radius:2cqw;background:#fff!important;box-shadow:0 .6cqw 0 #0001,0 1cqw 2cqw #0001;animation:none;text-align:left;transition:transform .7s,opacity .7s}
+.stil-bausteine .HERO .over h3{font-size:8cqw}
+.stil-bausteine .HERO .over p{color:var(--bs-rot);font:600 2.2cqw 'Baloo 2',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:.1cqw}
+.stil-bausteine .HERO .over .cap{font:600 4cqw/1.25 'Baloo 2',sans-serif;color:var(--bs-ink);margin-top:.4cqw;text-align:left;background:none;box-shadow:none;padding:0;display:block}
+.stil-bausteine .HERO .over.small{left:auto;right:8%;max-width:72%}
+.stil-bausteine .HERO .over.weg{transform:none!important;opacity:1;pointer-events:auto}
+.stil-bausteine .brief{display:none}
+.stil-bausteine .page.in.HERO .full img{animation:bskb 12s ease-out both}
+@keyframes bskb{from{transform:scale(1.07)}to{transform:scale(1)}}
+
+/* Cover & Titel */
+.stil-bausteine .cover{background:radial-gradient(#f9c74f66 .32cqw,#0000 .4cqw) 0 0/5.6cqw 5.6cqw,radial-gradient(#90be6d55 .32cqw,#0000 .4cqw) 2.8cqw 2.8cqw/5.6cqw 5.6cqw,#fffaf0!important}
+.stil-bausteine .cover .frame{border:0;padding:1.6cqw;border-radius:1.6cqw;background:var(--bs-rot);box-shadow:inset 0 -.9cqw 0 #0002,1.2cqw 1.3cqw 0 #00000026;max-height:58%}
+.stil-bausteine .cover .frame img{border-radius:.7cqw;border:.5cqw solid #fff;box-sizing:border-box}
+.stil-bausteine .cover h1{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--bs-ink);color:var(--bs-ink);animation:none!important;font:800 11cqw/1 'Baloo 2',sans-serif;text-shadow:none}
+.stil-bausteine .cover h1:not([style])::before{content:"A · B · C";display:block;font:400 3.4cqw Bungee,sans-serif;letter-spacing:.2em;color:var(--bs-rot);margin-bottom:.6cqw;-webkit-text-fill-color:var(--bs-rot)}
+.stil-bausteine .cover .sub{color:var(--bs-ink);font:600 2.6cqw 'Baloo 2',sans-serif}
+.stil-bausteine .cover .yr{color:var(--bs-ink)}
+.stil-bausteine .ttl{background:radial-gradient(#fff .32cqw,#0000 .4cqw) 0 0/5.6cqw 5.6cqw,#fff1c7!important}
+.stil-bausteine .ttl blockquote{font:600 5.2cqw/1.35 'Baloo 2',sans-serif;color:var(--bs-ink);background:none!important;-webkit-text-fill-color:currentColor}
+.stil-bausteine .ttl blockquote span:nth-child(3n){color:var(--bs-rot)}
+.stil-bausteine .ttl .spark{color:var(--bs-gelb)}
+.stil-bausteine .ttl p{color:var(--bs-ink)}
+.stil-bausteine .badge{background:var(--bs-rot)!important;color:#fff!important}
+.stil-bausteine .film{background:var(--bs-ink);border-radius:1.2cqw}
+.stil-bausteine .jjw{border-color:#d0457a;color:#d0457a}
+/* Eingepasste Fotos behalten ihren Farbrahmen */
+.stil-bausteine .ph.blurbg{background:var(--c)!important}
+.stil-bausteine .ph.blurbg::before{inset:1.5cqw;border-radius:.6cqw;transform:none;clip-path:inset(0 round .6cqw)}
