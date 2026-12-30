@@ -103,7 +103,18 @@
     return { name: j.full_name, privat: j.private, schreiben: !!(j.permissions && j.permissions.push) };
   }
 
-  window.Store = { cfg, ready, url, getJSON, putJSON, issues, issue, closeIssue, test, ls,
+  /* Binärdatei (z. B. Foto) schreiben */
+  async function putFile(path, blob, message) {
+    const c = cfg();
+    const buf = new Uint8Array(await blob.arrayBuffer()); let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    let sha; try { const r0 = await gh(`/repos/${c.owner}/${c.repo}/contents/${enc(path)}?ref=${encodeURIComponent(c.branch)}`); sha = (await r0.json()).sha; } catch {}
+    const body = { message, content: btoa(bin), branch: c.branch }; if (sha) body.sha = sha;
+    await gh(`/repos/${c.owner}/${c.repo}/contents/${enc(path)}`, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
+    urls.delete(path);
+  }
+
+  window.Store = { cfg, ready, url, getJSON, putJSON, putFile, issues, issue, closeIssue, test, ls,
     save(c) { ls.set(LS, { ...ls.get(LS, {}), ...c }); urls.clear(); },
     async clearCache() { try { await caches.delete(CACHE); } catch {} urls.clear(); } };
 })();

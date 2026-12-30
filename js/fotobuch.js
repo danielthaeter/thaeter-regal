@@ -69,7 +69,12 @@ $('#board').innerHTML = '<div class="cf-track" id="cfTrack">' + BOOKS.map(b => `
 $('#cfJahre').innerHTML = BOOKS.map(b => `<button data-j="${b.id}">${b.id}</button>`).join('');
 
 /* ---------- Buchseiten ---------- */
-let F = {}, WH = new Set(), curDir = '';
+let F = {}, WH = new Set(), curDir = '', AE = {};
+const AEND = {};   // Änderungen aus der App (fotobuch/<jahr>/aenderungen.json), werden über das Original gelegt
+function mitAenderungen(P, a) {
+  const S = (a && a.seiten) || {};
+  return P.map((p, k) => { const o = S[k]; if (!o) return p; const q = { ...p, i: [...(p.i || [])] }; ['t', 's', 'c'].forEach(f => { if (typeof o[f] === 'string') q[f] = o[f]; }); if (o.i) Object.entries(o.i).forEach(([j, v]) => { if (q.i.length > +j) q.i[+j] = v; }); return q; });
+}
 function media(it) {
   if (typeof it === 'string' && it[0] === 'v') return `<video data-src="${curDir}/vid/${it}.mp4" data-poster="${curDir}/vid/${it}.jpg" muted loop playsinline preload="none"></video>`;
   const k = typeof it === 'string' ? it : String(it).padStart(3, '0');
@@ -80,6 +85,8 @@ function fit(img) {
   const iw = img.naturalWidth, ih = img.naturalHeight, cw = img.clientWidth, ch = img.clientHeight;
   if (!iw || !cw || !ch) return;
   const k = img.dataset.k, B = F[k];
+  if (AE.ganz && AE.ganz[k] && !img.closest('.HERO')) { img.style.objectFit = 'contain'; img.parentElement.classList.add('blurbg'); img.parentElement.style.setProperty('--bg', `url(${img.getAttribute('src')})`); return; }
+  if (AE.pos && AE.pos[k]) { img.style.objectFit = 'cover'; img.parentElement.classList.remove('blurbg'); img.style.objectPosition = `${AE.pos[k][0]}% ${AE.pos[k][1]}%`; return; }
   const sc = Math.max(cw / iw, ch / ih), dw = iw * sc, dh = ih * sc, ox = dw - cw, oy = dh - ch;
   const box = B || [0.15, 0.04, 0.85, 0.55];
   let contain = WHOLE.has(k) || WH.has(k), px = 50, py = 50;
@@ -145,13 +152,13 @@ function build(b, P) {
     if (p.l === 'HERO') {
       const over = p.t ? `<div class="over${p.o ? ' ' + p.o : ''}"><h3>${esc(p.t)}</h3>${p.s ? `<p>${esc(p.s)}</p>` : ''}${p.c ? `<div class="cap">${esc(p.c)}</div>` : ''}</div>`
                        : `<div class="over small">${p.s ? `<p>${esc(p.s)}</p>` : ''}<div class="cap">${esc(p.c)}</div></div>`;
-      html.push(`<div class="page HERO anim ${bg}${odd}">${mag || kino || ganz || neu ? '' : arbeit ? DEKO(0, k) : DEKO(6, k)}${JJW(p)}${zirk && p.t ? '<div class="vorhang"><i></i><i></i></div>' : ''}${samm && p.t ? `<div class="sammelkopf">Mein Stickeralbum ${esc(b.id)}</div>` : ''}${bilder && p.t ? `<div class="kapitel">${esc(p.s || '')}</div>` : ''}${bau ? `<div class="raum">Thaeter · Hausbuch ${esc(b.id)}</div>${ETIKETT(P.slice(0, k + 1).filter(q => q.l === 'HERO').length)}` : ''}${uhr ? `<div class="akt">♪ Spieluhr ${esc(b.id)} ♪</div>` : ''}${tuete ? TUETE(k) : ''}${btb ? `<div class="seite1">Unser erstes Jahr · Seite ${P.slice(0, k + 1).filter(q => q.l === 'HERO').length}</div>${BANDL(k)}` : ''}${bst ? KLOETZE(p.t, k) : ''}${rt ? `<div class="rt-kopf">Reisetagebuch · ${esc(b.range)}</div>${p.t && /AIDA|Mittelmeer/.test(p.t) ? `<div class="bordkarte" style="right:6%"><div>Boarding Pass<b>${esc(p.t)}</b>${esc(p.s || '')}</div><i>J&amp;S ✈</i></div>` : ''}` : ''}${sp ? `<div class="sp-kopf">Stefanie &amp; Daniel · ${esc(b.id)}</div>` : ''}${kd ? `<div class="flicken">Flicken ${P.slice(0, k + 1).filter(q => q.l === 'HERO').length} · ${esc(b.id)}</div>${ERST(p, k)}` : ''}${lb ? `<div class="reise">Logbuch ${esc(b.id)} · Eintrag ${P.slice(0, k + 1).filter(q => q.l === 'HERO').length}</div>${p.t ? `<div class="stempel" style="right:5%;top:3%">${HAFEN[p.t] ? 'Hafen' : 'Logbuch'}<b>${HAFEN[p.t] || 'Nr. ' + P.slice(0, k + 1).filter(q => q.l === 'HERO').length}</b>${esc(p.s || b.id)}</div>` : ''}` : ''}${ganz && p.t ? `<div class="teil"><i></i>Teil ${P.slice(0, k + 1).filter(q => q.l === 'HERO' && q.t).length} · ${esc(b.id)}</div>` : ''}${kino && p.t ? `<div class="plakat">J&amp;S Pictures präsentiert<b>Ein Film von Julia &amp; Sophia</b></div>` : ''}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : kino ? '<button class="brief" aria-label="Text zeigen">🎬</button>' : ganz ? '<button class="brief" aria-label="Text zeigen">🧩</button>' : bilder ? '<button class="brief" aria-label="Text zeigen">📖</button>' : samm ? '<button class="brief" aria-label="Text zeigen">✨</button>' : zirk ? '<button class="brief" aria-label="Text zeigen">🎪</button>' : ''}${no}</div></div>`); return;
+      html.push(`<div class="page HERO anim ${bg}${odd}" data-pi="${k}">${mag || kino || ganz || neu ? '' : arbeit ? DEKO(0, k) : DEKO(6, k)}${JJW(p)}${zirk && p.t ? '<div class="vorhang"><i></i><i></i></div>' : ''}${samm && p.t ? `<div class="sammelkopf">Mein Stickeralbum ${esc(b.id)}</div>` : ''}${bilder && p.t ? `<div class="kapitel">${esc(p.s || '')}</div>` : ''}${bau ? `<div class="raum">Thaeter · Hausbuch ${esc(b.id)}</div>${ETIKETT(P.slice(0, k + 1).filter(q => q.l === 'HERO').length)}` : ''}${uhr ? `<div class="akt">♪ Spieluhr ${esc(b.id)} ♪</div>` : ''}${tuete ? TUETE(k) : ''}${btb ? `<div class="seite1">Unser erstes Jahr · Seite ${P.slice(0, k + 1).filter(q => q.l === 'HERO').length}</div>${BANDL(k)}` : ''}${bst ? KLOETZE(p.t, k) : ''}${rt ? `<div class="rt-kopf">Reisetagebuch · ${esc(b.range)}</div>${p.t && /AIDA|Mittelmeer/.test(p.t) ? `<div class="bordkarte" style="right:6%"><div>Boarding Pass<b>${esc(p.t)}</b>${esc(p.s || '')}</div><i>J&amp;S ✈</i></div>` : ''}` : ''}${sp ? `<div class="sp-kopf">Stefanie &amp; Daniel · ${esc(b.id)}</div>` : ''}${kd ? `<div class="flicken">Flicken ${P.slice(0, k + 1).filter(q => q.l === 'HERO').length} · ${esc(b.id)}</div>${ERST(p, k)}` : ''}${lb ? `<div class="reise">Logbuch ${esc(b.id)} · Eintrag ${P.slice(0, k + 1).filter(q => q.l === 'HERO').length}</div>${p.t ? `<div class="stempel" style="right:5%;top:3%">${HAFEN[p.t] ? 'Hafen' : 'Logbuch'}<b>${HAFEN[p.t] || 'Nr. ' + P.slice(0, k + 1).filter(q => q.l === 'HERO').length}</b>${esc(p.s || b.id)}</div>` : ''}` : ''}${ganz && p.t ? `<div class="teil"><i></i>Teil ${P.slice(0, k + 1).filter(q => q.l === 'HERO' && q.t).length} · ${esc(b.id)}</div>` : ''}${kino && p.t ? `<div class="plakat">J&amp;S Pictures präsentiert<b>Ein Film von Julia &amp; Sophia</b></div>` : ''}${p.t ? MARKE(k) : ''}${mag && p.t ? `<div class="kopf"><b>J<em>&amp;</em>S</b><span>Nr. ${k + 1} · ${esc(b.id)}<br>Das Magazin für<br>Julia &amp; Sophia</span></div>` : ''}<div class="pg"><div class="full">${media(p.i[0])}</div>${over}${post ? '<button class="brief" aria-label="Text zeigen">✉</button>' : mag ? '<button class="brief" aria-label="Text zeigen">Aa</button>' : kino ? '<button class="brief" aria-label="Text zeigen">🎬</button>' : ganz ? '<button class="brief" aria-label="Text zeigen">🧩</button>' : bilder ? '<button class="brief" aria-label="Text zeigen">📖</button>' : samm ? '<button class="brief" aria-label="Text zeigen">✨</button>' : zirk ? '<button class="brief" aria-label="Text zeigen">🎪</button>' : ''}${no}</div></div>`); return;
     }
     const head = (p.t || p.s) ? `<header>${p.t ? `<h3>${esc(p.t)}</h3>` : ''}${p.s ? `<p>${esc(p.s)}</p>` : ''}</header>` : '';
     const fig = p.l === 'LEER' ? `<figure class="LEER">${(p.leer || []).map(t => `<div class="leer">${esc(t)}</div>`).join('')}</figure>` : p.l === 'FILM' ? `<figure class="FILM"><div class="film">${p.i.map(i => `<div class="ph">${media(i)}</div>`).join('')}</div></figure>`
       : `<figure class="${p.l}">${p.i.map((i, j) => `<div class="ph">${media(i)}${p.l === 'VID' && j === 0 ? '<span class="badge">▶ Video</span>' : ''}</div>`).join('')}</figure>`;
     const hand = ['POL', 'MOS', 'FILM'].includes(p.l) ? ' hand' : '';
-    html.push(`<div class="page anim ${p.l} ${bg}${odd}">${k % 3 === 1 || zirk || bau || uhr || tuete || kd || lb || btb || bst || sp || rt || !(scrap || post || mag || kino || ganz || neu) || (arbeit && p.n) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${JJW(p)}${post && p.t ? MARKE(k) : ''}<div class="pg">${p.h ? `<div class="hintertext">${p.h.split('\n').map(z => `<p>${esc(z)}</p>`).join('')}</div>` : ''}${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
+    html.push(`<div class="page anim ${p.l} ${bg}${odd}" data-pi="${k}">${k % 3 === 1 || zirk || bau || uhr || tuete || kd || lb || btb || bst || sp || rt || !(scrap || post || mag || kino || ganz || neu) || (arbeit && p.n) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${JJW(p)}${post && p.t ? MARKE(k) : ''}<div class="pg">${p.h ? `<div class="hintertext">${p.h.split('\n').map(z => `<p>${esc(z)}</p>`).join('')}</div>` : ''}${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
   });
   if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
   html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
@@ -159,7 +166,7 @@ function build(b, P) {
 }
 
 /* ---------- Musik ---------- */
-let pf = null, cur = null;
+let pf = null, cur = null, SEITEN = [];
 const song = $('#song'); song.volume = .6; song.preload = 'auto'; let si = 0, songDir = MUSIK;
 async function load(i) { si = (i + SONGS.length) % SONGS.length; $('#mtitle').textContent = SONGS[si].t; try { song.src = await Store.url(songDir + '/' + SONGS[si].f); } catch {} }
 song.addEventListener('ended', () => { load(si + 1).then(() => song.play().catch(() => {})); });
@@ -211,7 +218,7 @@ function refresh() {
   $('#cnt').textContent = `${pf.getCurrentPageIndex() + 1} / ${pf.getPageCount()}`;
 }
 const BUCH = {};
-async function open(id, startAt) { curId = id;
+async function open(id, startAt, aendVorgabe) { curId = id;
   const b = BOOKS.find(x => x.id === id); if (!b) return;
   if (!Store.ready()) { window.Einstellungen && Einstellungen.open('Zum Anschauen der Fotobücher bitte einmal den Zugang eintragen.'); return; }
   cur = b; curDir = b.dir;
@@ -221,8 +228,11 @@ async function open(id, startAt) { curId = id;
   try {
     if (!BUCH[id]) { const u = await Store.url(b.dir + '/buch.json'); BUCH[id] = await (await fetch(u)).json(); }
   } catch (e) { host.innerHTML = '<p class="laden">Das Buch konnte nicht geladen werden. Bitte Internet und Zugang prüfen.</p>'; return; }
+  if (aendVorgabe) AEND[id] = aendVorgabe;
+  else if (!AEND[id]) { try { const u = await Store.url(b.dir + '/aenderungen.json'); AEND[id] = await (await fetch(u)).json(); } catch { AEND[id] = {}; } }
+  AE = AEND[id] || {};
   F = BUCH[id].faces || {}; WH = new Set((BUCH[id].whole || []).map(String));
-  host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.className = 'stil-' + (b.stil || 'glitzer'); el.innerHTML = build(b, BUCH[id].pages); hydrate(el);
+  host.innerHTML = '<div id="book"></div>'; const el = $('#book'); el.className = 'stil-' + (b.stil || 'glitzer'); el.innerHTML = build(b, mitAenderungen(BUCH[id].pages, AE)); hydrate(el);
   if (b.stil === 'sammelalbum') el.querySelectorAll('.page:not(.HERO) .ph').forEach((ph, i) => { if (!ph.closest('.film')) ph.dataset.n = i + 1; });
   if (b.stil === 'postkarte') el.querySelectorAll('.POL .ph').forEach(ph => { const k = document.createElement('i'); k.className = 'klammer'; ph.appendChild(k); });
   if (b.stil === 'scrapbook') el.querySelectorAll('.page:not(.HERO) .ph').forEach((ph, i) => { if (ph.closest('.film')) return; const t = document.createElement('i'); t.className = `tape t${i % 5 + 1}${i % 4 === 3 ? ' ecke' : ''}`; t.style.setProperty('--r', `${((i * 47) % 14) - 7}deg`); ph.appendChild(t); });
@@ -230,6 +240,7 @@ async function open(id, startAt) { curId = id;
   const h = host.clientHeight - 8, w = host.clientWidth - 8;
   const ph = Math.min(h, (portrait ? w : w / 2) * 4 / 3), pw = ph * 3 / 4;
   pf = new St.PageFlip(el, { width: Math.round(pw), height: Math.round(ph), size: 'fixed', showCover: true, usePortrait: true, mobileScrollSupport: false, maxShadowOpacity: .35, flippingTime: 850 });
+  SEITEN = [...el.querySelectorAll('.page')];
   pf.loadFromHTML(el.querySelectorAll('.page'));
   pf.on('flip', () => setTimeout(refresh, 30)); pf.on('changeState', e => { if (e.data === 'read') setTimeout(refresh, 30); }); pf.on('changeOrientation', () => setTimeout(refresh, 30));
   if (startAt) pf.turnToPage(startAt);
@@ -340,5 +351,5 @@ document.addEventListener('click', e => {
   Store.url(curDir + '/img/mosaik_gross.jpg').then(u => { big.src = u; }).catch(() => {});
   z.querySelector('button').onclick = ev => { ev.stopPropagation(); z.remove(); }; document.body.appendChild(z);
 }, true);
-Object.assign(window.Regal, { BOOKS, cfFlow });
+Object.assign(window.Regal, { BOOKS, cfFlow, buch: () => cur && { b: cur, id: curId, roh: BUCH[curId], aend: AEND[curId] || {}, seiten: mitAenderungen(BUCH[curId].pages, AEND[curId] || {}), pf, els: SEITEN }, neuLaden: (aend) => { if (!cur) return; AEND[curId] = aend; const i = pf ? pf.getCurrentPageIndex() : 0; if (pf) { pf.destroy(); pf = null; } open(curId, i, aend); } });
 })();
