@@ -1,0 +1,44 @@
+/* Geheimnisse & Rätsel-Zettel */
+#ghPlakette{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:30;min-height:36px;padding:0 14px;border-radius:999px;
+  background:#ffffffd9;color:#a0477a;font:800 13px Nunito,sans-serif;box-shadow:0 3px 12px #b0366f30;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ghPlakette[hidden]{display:none}
+#ghZettel{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(70px,calc(env(safe-area-inset-bottom) + 60px));z-index:31;width:150px;height:110px;padding:0;border:0;background:none;box-shadow:none;
+  animation:gzFlug 1.6s cubic-bezier(.25,.8,.35,1) both}
+#ghZettel .gz-papier{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:6px;transform:rotate(-6deg);
+  background:linear-gradient(160deg,#fffaf0,#f6e7c8);box-shadow:0 10px 24px #3b234044;font:700 15px Nunito,sans-serif;color:#7a4b3a}
+#ghZettel .gz-papier b{font:400 30px/1 Yellowtail,cursive;color:#b0366f}
+#ghZettel .gz-papier i{font-style:normal}
+#ghZettel .gz-siegel{position:absolute;right:-8px;top:-10px;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#ffe3ef;font-size:18px;
+  background:radial-gradient(circle at 35% 30%,#ef6f9d,#b8235c 60%,#8d1645);box-shadow:0 3px 8px #6d103955}
+#ghZettel.wackeln{animation:gzWackeln 2.4s ease-in-out infinite}
+@keyframes gzFlug{0%{opacity:0;transform:translate(-60vw,-70vh) rotate(-40deg) scale(.6)}40%{opacity:1;transform:translate(-25vw,-30vh) rotate(18deg)}70%{transform:translate(-4vw,-4vh) rotate(-8deg)}100%{transform:none}}
+@keyframes gzWackeln{0%,80%,100%{transform:none}85%{transform:rotate(6deg)}90%{transform:rotate(-5deg)}95%{transform:rotate(3deg)}}
+.gh-ov{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px;background:#2a1020a6;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);opacity:0;transition:opacity .3s}
+.gh-ov.an{opacity:1}.gh-ov.weg{opacity:0}
+.gh-karte{position:relative;width:min(100%,520px);max-height:100%;overflow:auto;padding:30px 28px 26px;border-radius:22px;text-align:center;color:#4a1430;font:600 16px/1.5 Nunito,sans-serif;
+  background:radial-gradient(circle at 30% 20%,#fff8 0 2px,transparent 3px) 0 0/26px 26px,linear-gradient(160deg,#fff4f8,#ffe0ec 55%,#ece2ff);box-shadow:0 30px 70px #0007;transform:translateY(20px) scale(.96);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.gh-ov.an .gh-karte{transform:none}
+.gh-karte h2{margin:.1em 0 .5em;font:900 clamp(24px,5vw,32px)/1.15 'Baloo 2',Nunito,sans-serif;color:#b0366f}
+.gh-funkeln{color:#e7a3c4;letter-spacing:.4em;animation:ghFunkel 1.8s ease-in-out infinite}
+@keyframes ghFunkel{50%{opacity:.4;transform:scale(1.15)}}
+.gh-x{position:absolute;right:10px;top:10px;width:40px;height:40px;min-height:0;min-width:0;padding:0;border-radius:50%;background:#fff;color:#b0366f;font:700 24px/1 Nunito,sans-serif}
+.gh-reim{font:400 clamp(22px,4.4vw,28px)/1.35 Caveat,cursive;color:#5a2440;margin:.2em 0 .6em}
+.gh-reim b{color:#b0366f}
+.gh-gross{font:800 19px/1.35 Nunito,sans-serif;color:#7a2a55}
+.gh-klein{font:700 12.5px/1.4 Nunito,sans-serif;color:#9a6a85;margin-top:12px}
+.gh-karte ul{text-align:left;display:inline-block;margin:0 0 6px;padding-left:20px}
+.gh-ok{margin-top:10px;background:#b0366f;color:#fff;font:800 16px Nunito,sans-serif;padding:0 26px}
+.gh-dl{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.gh-lade{background:#fff;color:#b0366f;font:800 15px Nunito,sans-serif;justify-content:flex-start;border-radius:14px}
+.gh-lade:disabled{opacity:.7}
+#cnt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;transition:transform .2s,color .2s;display:inline-block}
+#cnt.drueckt{transform:scale(1.25);color:#b0366f;transition:transform 1.2s ease-in,color 1.2s}
+.rueckherz{background:none!important;box-shadow:none!important;border:0;padding:0;min-height:0;min-width:0;font:inherit;color:inherit;cursor:pointer;line-height:1}
+.rueckherz.puls{animation:ghHerz .7s ease}
+@keyframes ghHerz{30%{transform:scale(1.35)}60%{transform:scale(.95)}100%{transform:none}}
+@media (max-width:600px){
+  #ghZettel{width:112px;height:76px;bottom:max(6px,env(safe-area-inset-bottom))}
+  #ghZettel .gz-papier{font-size:12.5px}#ghZettel .gz-papier b{font-size:22px}
+  #ghZettel .gz-siegel{width:30px;height:30px;font-size:14px}
+  #ghPlakette{font-size:12px;padding:0 11px}
+}

@@ -161,7 +161,7 @@ function build(b, P) {
     html.push(`<div class="page anim ${p.l} ${bg}${odd}" data-pi="${k}">${k % 3 === 1 || zirk || bau || uhr || tuete || kd || lb || btb || bst || sp || rt || !(scrap || post || mag || kino || ganz || neu) || (arbeit && p.n) ? DEKO(bg === 'glitter' ? 9 : 4, k) : ''}${JJW(p)}${post && p.t ? MARKE(k) : ''}<div class="pg">${p.h ? `<div class="hintertext">${p.h.split('\n').map(z => `<p>${esc(z)}</p>`).join('')}</div>` : ''}${head}${fig}${p.c ? `<p class="cap${hand}">${esc(p.c)}</p>` : ''}${no}</div></div>`);
   });
   if (html.length % 2) html.push(`<div class="page lila"><div class="pg" style="justify-content:center;text-align:center"><p class="cap hand" style="font:700 7cqw Caveat,cursive">Fortsetzung folgt …</p></div></div>`);
-  html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw">♥</h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
+  html.push(`<div class="page cover glitter" data-density="hard"><div class="pg" style="justify-content:center;text-align:center"><h1 style="font-size:9cqw"><button type="button" class="rueckherz" data-buch="${esc(b.id)}" aria-label="Herz">♥</button></h1><div class="sub">Mit Liebe gemacht</div></div></div>`);
   return html.join('');
 }
 
@@ -243,7 +243,8 @@ async function open(id, startAt, aendVorgabe) { curId = id;
   SEITEN = [...el.querySelectorAll('.page')];
   pf.loadFromHTML(el.querySelectorAll('.page'));
   pf.on('flip', () => setTimeout(refresh, 30)); pf.on('changeState', e => { if (e.data === 'read') setTimeout(refresh, 30); }); pf.on('changeOrientation', () => setTimeout(refresh, 30));
-  if (startAt) pf.turnToPage(startAt);
+  const startIdx = typeof startAt === 'string' && startAt[0] === 'p' ? SEITEN.findIndex(e => e.dataset.pi === startAt.slice(1)) : startAt;
+  if (startIdx > 0) pf.turnToPage(startIdx);
   setTimeout(refresh, 60);
   if (location.hash !== '#buch-' + id) history.replaceState(null, '', '#buch-' + id);
 }
@@ -339,8 +340,8 @@ let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() 
 
 window.Regal = { show, open, hydrate, loadRegalBild, close: () => { show('spines'); history.replaceState(null, '', location.pathname + location.search); } };
 loadRegalBild();
-const m = location.hash.match(/^#buch-(\d{4})$/);
-if (m) open(m[1]); else if (location.hash === '#planer') setTimeout(() => window.Kalender && Kalender.open(), 0); else if (location.hash === '#shopping') setTimeout(() => window.Shopping && Shopping.open(), 0); else show('spines');
+const m = location.hash.match(/^#buch-(\d{4})(?:-p(\d+))?$/);
+if (m) open(m[1], m[2] ? 'p' + m[2] : 0); else if (location.hash === '#planer') setTimeout(() => window.Kalender && Kalender.open(), 0); else if (location.hash === '#shopping') setTimeout(() => window.Shopping && Shopping.open(), 0); else show('spines');
 /* Mosaik antippen: großes Bild zum Hineinzoomen */
 document.addEventListener('click', e => {
   const ph = e.target.closest('.MOSAIK .ph'); if (!ph) return; const img = ph.querySelector('img'); if (!img || !img.getAttribute('src')) return;
@@ -352,4 +353,13 @@ document.addEventListener('click', e => {
   z.querySelector('button').onclick = ev => { ev.stopPropagation(); z.remove(); }; document.body.appendChild(z);
 }, true);
 Object.assign(window.Regal, { BOOKS, cfFlow, buch: () => cur && { b: cur, id: curId, roh: BUCH[curId], aend: AEND[curId] || {}, seiten: mitAenderungen(BUCH[curId].pages, AEND[curId] || {}), pf, els: SEITEN }, neuLaden: (aend) => { if (!cur) return; AEND[curId] = aend; const i = pf ? pf.getCurrentPageIndex() : 0; if (pf) { pf.destroy(); pf = null; } open(curId, i, aend); } });
+/* Druckversion: alle Seiten eines Buches als HTML (ohne Blättern) – wird für die Saal-Druckdatei genutzt */
+async function druckHTML(id) {
+  const b = BOOKS.find(x => x.id === id); if (!b) throw new Error('Buch fehlt');
+  if (!BUCH[id]) { const u = await Store.url(b.dir + '/buch.json'); BUCH[id] = await (await fetch(u)).json(); }
+  if (!AEND[id]) { try { const u = await Store.url(b.dir + '/aenderungen.json'); AEND[id] = await (await fetch(u)).json(); } catch { AEND[id] = {}; } }
+  AE = AEND[id]; F = BUCH[id].faces || {}; WH = new Set((BUCH[id].whole || []).map(String)); curDir = b.dir; cur = b;
+  return { b, html: build(b, mitAenderungen(BUCH[id].pages, AE)), seiten: mitAenderungen(BUCH[id].pages, AE) };
+}
+Object.assign(window.Regal, { druckHTML, fitAll });
 })();
