@@ -210,3 +210,12 @@
   #planer #kTab thead th{position:sticky;top:var(--kkh,140px);z-index:15;background:#fff}
 }
 @media (min-width:601px) and (orientation:portrait){ #planer #kTab{width:100%;table-layout:fixed} #planer #kTab th.ecke{width:48px} }
+
+/* Übersicht (Dez. 2026): Einträge zweizeilig statt abgeschnitten, Hinweiszeile darf umbrechen, Ferien beschriftet */
+.ev{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.k-tab .dat .fe{display:block;font:800 9.5px/1.1 Nunito,sans-serif;color:#a8860f;letter-spacing:.02em;margin-top:1px}
+@media (min-width:601px) and (orientation:portrait){
+  #planer #kHeute .hinfo{flex:1 1 300px;min-width:260px}
+  #planer #kHeute .hinfo .hm{white-space:normal}
+  #planer .k-leiste{margin-left:auto}
+}

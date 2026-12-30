@@ -23,7 +23,7 @@ function open(hinweis) {
     </fieldset>
     <fieldset><legend>Gerät</legend>
       <label class="wand"><input type="checkbox" name="wand"${localStorage.getItem('regal.wand') === '1' ? ' checked' : ''}> <b>Wandmodus</b> – Bildschirm bleibt an, solange die App offen ist (ideal für das iPad an der Wand). Nachts von 20:15 bis 6:45 wird er dunkel.</label>
-      <div class="zeile"><button type="button" class="cache">Fotos neu laden</button><button type="button" class="weg">Zugang von diesem Gerät entfernen</button></div>
+      <div class="zeile"><button type="button" class="nachttest">Nachtmodus 10 Sek. testen</button><button type="button" class="cache">Fotos neu laden</button><button type="button" class="weg">Zugang von diesem Gerät entfernen</button></div>
     </fieldset>
     <div class="knoepfe"><span></span><button type="button" class="abbr">Schließen</button><button type="submit" class="ok">Speichern</button></div>
   </form>`;
@@ -32,6 +32,7 @@ function open(hinweis) {
   const werte = () => { const v = Object.fromEntries(new FormData(f)); const o = { owner: v.owner.trim().toLowerCase(), repo: v.repo.trim().toLowerCase() }; const tk = putzen(v.token); if (tk) o.token = tk; return o; };
   f.querySelector('.abbr').onclick = () => { m.hidden = true; };
   f.wand.onchange = () => { localStorage.setItem('regal.wand', f.wand.checked ? '1' : '0'); window.Kalender && Kalender.wand && Kalender.wand(); window.Kalender && Kalender.nacht && Kalender.nacht(); };
+  f.querySelector('.nachttest').onclick = () => { m.hidden = true; window.Kalender && Kalender.nachtTest && Kalender.nachtTest(); };
   f.querySelector('.test').onclick = async () => {
     Store.save(werte()); erg.textContent = 'prüfe …';
     try { const t = await Store.test(); erg.textContent = `✓ ${t.name}${t.privat ? ' (privat)' : ' – Achtung: öffentlich!'}${t.schreiben ? ', Schreiben erlaubt' : ', nur Lesen'}`; erg.dataset.art = t.privat && t.schreiben ? 'ok' : 'warn'; }

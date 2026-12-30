@@ -214,7 +214,7 @@ function render() {
     const dt = new Date(JAHR, monat - 1, d), tag = iso(dt), wd = dt.getDay();
     const ft = S.feiertage[tag], fe = inFerien(tag);
     const cls = [wd === 0 || wd === 6 ? 'we' : '', ft ? 'ft' : '', tag === h ? 'heute' : ''].filter(Boolean).join(' ');
-    rows += `<tr class="${cls}" data-tag="${tag}"><th class="dat${fe ? ' ferien' : ''}" scope="row" ${fe ? `title="${esc(fe[2])}"` : ''}><span class="d">${d}.</span><span class="w">${WT[wd]}</span>${wd === 1 ? `<span class="kw">KW ${kw(dt)}</span>` : ''}${ft ? `<span class="fn">${esc(ft)}</span>` : ''}</th>`;
+    rows += `<tr class="${cls}" data-tag="${tag}"><th class="dat${fe ? ' ferien' : ''}" scope="row" ${fe ? `title="${esc(fe[2])}"` : ''}><span class="d">${d}.</span><span class="w">${WT[wd]}</span>${wd === 1 ? `<span class="kw">KW ${kw(dt)}</span>` : ''}${ft ? `<span class="fn">${esc(ft)}</span>` : ''}${!ft && fe && (d === 1 || tag === fe[0] || (d === 2 && S.feiertage[iso(new Date(JAHR, monat - 1, 1))])) ? `<span class="fe">Ferien</span>` : ''}</th>`;
     for (const p of cols) { const L = eintraege(tag, p), st = L.filter(x => x.mehr).length; rows += `<td class="c-${p}"${st ? ` style="--st:${st}"` : ''}>${p === 'Alle' ? muellChips(tag) : ''}${L.map(x => chip(x, tag)).join('')}</td>`; }
     rows += '</tr>';
   }
@@ -335,7 +335,7 @@ function druckStilFuerPdf() {
 async function pdfBauen() {
   const key = JAHR + '-' + monat;
   if (druckKey !== key) await druckBauen();
-  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612252230'), skript('lib/jspdf.umd.min.js?v=202612252230')]);
+  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612300900'), skript('lib/jspdf.umd.min.js?v=202612300900')]);
   await pdfLibs; druckStilFuerPdf();
   const el = $('#druck'); el.classList.add('pdf');
   try {
@@ -518,16 +518,22 @@ setInterval(() => { const t = iso(heute()); if (t !== wandTag) { wandTag = t; if
 const NACHT_VON = 20 * 60 + 15, NACHT_BIS = 6 * 60 + 45;
 let nachtWach = 0;
 const nachtEl = Object.assign(document.createElement('div'), { id: 'kNacht' }); nachtEl.hidden = true; document.body.append(nachtEl);
-nachtEl.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); nachtWach = Date.now() + 60000; nacht(); }, true);
+nachtEl.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); window.__nachtTest = 0; nachtWach = Date.now() + 60000; nacht(); if (document.body.dataset.view !== 'planer') oeffnen(); }, true);
 function istNacht(d = new Date()) { const m = d.getHours() * 60 + d.getMinutes(); return m >= NACHT_VON || m < NACHT_BIS; }
+// greift im Wandmodus auf jeder Seite der App (nicht nur im Kalender) – morgens geht es immer zurück zum Kalender von heute
 function nacht() {
-  const an = localStorage.getItem('regal.wand') === '1' && document.body.dataset.view === 'planer' && istNacht() && Date.now() > nachtWach;
+  const an = localStorage.getItem('regal.wand') === '1' && !document.hidden && istNacht() && Date.now() > nachtWach && !(window.__nachtTest > Date.now()) || window.__nachtTest > Date.now();
   if (an) { const d = new Date(); nachtEl.innerHTML = `<b>${pad(d.getHours())}:${pad(d.getMinutes())}</b><span>Gute Nacht · ab 6:45 Uhr geht's weiter</span>`; }
-  if (nachtEl.hidden === an) { nachtEl.hidden = !an; if (!an) { monat = startMonat(); render(); bilder(); zuHeute(); } }
+  if (nachtEl.hidden === an) {
+    nachtEl.hidden = !an;
+    if (an) { const dl = $('#kDlg'); if (dl && !dl.hidden) dl.hidden = true; }
+    else if (document.body.dataset.view === 'planer') { monat = startMonat(); render(); bilder(); zuHeute(); }
+    else if (!nachtWach || Date.now() > nachtWach) oeffnen();
+  }
 }
-setInterval(nacht, 20000); document.addEventListener('visibilitychange', nacht);
+setInterval(nacht, 15000); document.addEventListener('visibilitychange', nacht); addEventListener('pageshow', nacht); addEventListener('focus', nacht);
 new MutationObserver(nacht).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
 
-window.Kalender = { wand, nacht, open: oeffnen, neu: () => { oeffnen(); const t = iso(heute()); setTimeout(() => dialog(null, { person: 'Alle', datum: t.startsWith(String(JAHR)) ? t : `${JAHR}-${pad(monat)}-01` }), 350); }, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
+window.Kalender = { wand, nacht, nachtTest: () => { window.__nachtTest = Date.now() + 10000; nacht(); setTimeout(nacht, 10500); }, open: oeffnen, neu: () => { oeffnen(); const t = iso(heute()); setTimeout(() => dialog(null, { person: 'Alle', datum: t.startsWith(String(JAHR)) ? t : `${JAHR}-${pad(monat)}-01` }), 350); }, reload: () => laden().then(() => { render(); badge(); }), get doc() { return doc; }, setReserve: names => speichern([{ t: 'set', v: { reserve: names } }], 'Planer: Reserve-Farben umbenannt'), katListe: () => KAT };
 init();
 })();
