@@ -1,4 +1,4 @@
-/* Feste Systemdaten 2027 – nicht bearbeitbar.
+/* Feste Systemdaten – nicht bearbeitbar. Feiertage werden für jedes Jahr berechnet (kalender.js), Ferien 2026–2028 hier, Abfuhr nur 2027.
    Feiertage Niedersachsen 2027, Schulferien Niedersachsen (Quelle: Nds. Kultusministerium, Ferienübersicht 2024/25–2029/30),
    Abfuhrkalender 2027 Buchholz, Abfuhrbezirk "Holm-Seppensen". */
 window.SYSTEM = {
@@ -18,6 +18,12 @@ window.SYSTEM = {
     "2027-12-26": "2. Weihnachtstag"
   },
   ferien: [
+    ["2026-02-02", "2026-02-03", "Halbjahresferien"],
+    ["2026-03-23", "2026-04-07", "Osterferien"],
+    ["2026-05-15", "2026-05-15", "Tag nach Himmelfahrt"],
+    ["2026-05-26", "2026-05-26", "Pfingstferien"],
+    ["2026-07-02", "2026-08-12", "Sommerferien"],
+    ["2026-10-12", "2026-10-24", "Herbstferien"],
     ["2026-12-23", "2027-01-09", "Weihnachtsferien"],
     ["2027-02-01", "2027-02-02", "Halbjahresferien"],
     ["2027-03-22", "2027-04-03", "Osterferien"],
@@ -25,7 +31,15 @@ window.SYSTEM = {
     ["2027-05-18", "2027-05-18", "Pfingstferien"],
     ["2027-07-08", "2027-08-18", "Sommerferien"],
     ["2027-10-16", "2027-10-30", "Herbstferien"],
-    ["2027-12-23", "2028-01-08", "Weihnachtsferien"]
+    ["2027-12-23", "2028-01-08", "Weihnachtsferien"],
+    ["2028-01-31", "2028-02-01", "Halbjahresferien"],
+    ["2028-04-10", "2028-04-22", "Osterferien"],
+    ["2028-05-26", "2028-05-26", "Tag nach Himmelfahrt"],
+    ["2028-06-06", "2028-06-06", "Pfingstferien"],
+    ["2028-07-20", "2028-08-30", "Sommerferien"],
+    ["2028-10-02", "2028-10-02", "Tag nach dem 3. Oktober"],
+    ["2028-10-23", "2028-11-04", "Herbstferien"],
+    ["2028-12-27", "2029-01-06", "Weihnachtsferien"]
   ],
   /* B Biotonne · G Grünabfall · W Gelbe Tonne · A Altpapier · H Hausmüll; * = Feiertagsverschiebung */
   abfall: {

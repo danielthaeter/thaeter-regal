@@ -192,7 +192,7 @@
   #planer #kGeb .gw{display:none}
   #planer .k-nav{order:4;margin:0 4px}
   #planer .k-nav h2{min-width:5.2em;text-align:center}
-  #planer .k-nav h2 .jz{display:none}
+  #planer .k-nav h2 .jz{font-size:.5em;opacity:.7}
   #planer #kDruck{order:5;padding:0;width:48px}
   #planer #kDruck span{display:none}
   #planer .k-pillen.kopf .kradio{order:6}

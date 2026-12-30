@@ -3,7 +3,18 @@
 const $ = s => document.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const S = window.SYSTEM, JAHR = S.jahr;
+const S = window.SYSTEM; let JAHR = new Date().getFullYear();
+const BILDJAHR = 2027;   // Monatsfotos gibt es (noch) nur für 2027 – sie werden in jedem Jahr für den passenden Monat gezeigt
+/* Feiertage Niedersachsen für jedes Jahr berechnen (Ostern nach Gauß/Meeus) */
+const FTC = {};
+function feiertageJahr(y) {
+  if (FTC[y]) return FTC[y];
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const om = Math.floor((h + l - 7 * m + 114) / 31), od = ((h + l - 7 * m + 114) % 31) + 1, ostern = new Date(y, om - 1, od);
+  const plus = n => { const t = new Date(ostern); t.setDate(t.getDate() + n); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; };
+  return FTC[y] = { [`${y}-01-01`]: 'Neujahr', [plus(-2)]: 'Karfreitag', [plus(0)]: 'Ostersonntag', [plus(1)]: 'Ostermontag', [`${y}-05-01`]: 'Maifeiertag', [plus(39)]: 'Himmelfahrt', [plus(49)]: 'Pfingstsonntag', [plus(50)]: 'Pfingstmontag', [`${y}-10-03`]: 'Tag der Deutschen Einheit', [`${y}-10-31`]: 'Reformationstag', [`${y}-12-25`]: '1. Weihnachtstag', [`${y}-12-26`]: '2. Weihnachtstag' };
+}
+const FT = tag => feiertageJahr(+tag.slice(0, 4))[tag] || S.feiertage[tag];
 const PERS = ['Alle', 'Steffi', 'Daniel', 'Julia', 'Sophia'];
 const MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 const WT = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -155,6 +166,7 @@ function eintraege(tag, person) {
   const out = [];
   for (const e of doc.termine) {
     if (e.person !== person) continue;
+    if (e.typ === 'geburtstag' && !e.bis) { if (e.datum.slice(5) === tag.slice(5)) out.push({ e, start: true, ende: true, mehr: false }); continue; }
     const von = e.datum, bis = e.bis || e.datum;
     if (tag < von || tag > bis) continue;
     out.push({ e, start: tag === von, ende: tag === bis, mehr: !!e.bis && e.bis !== e.datum });
@@ -184,7 +196,7 @@ function muellChips(tag, druck) {
 
 /* ---------- Ansicht ---------- */
 let monat = 1;
-function startMonat() { const h = heute(); return h.getFullYear() === JAHR ? h.getMonth() + 1 : 1; }
+function startMonat() { const h = heute(); JAHR = h.getFullYear(); return h.getMonth() + 1; }
 function spalten() {
   let s = ls.get(LS_SPALTEN, null);
   if (!Array.isArray(s) || !s.length) s = innerWidth < 600 ? ['Alle', 'Steffi'] : PERS.slice();
@@ -196,7 +208,7 @@ async function bilder() {
   const box = $('#kFotos'); const m = pad(monat);
   if (!bilderText && Store.ready()) { try { bilderText = await (await fetch(await Store.url('kalender/bilder.json'))).json(); } catch { bilderText = {}; } }
   const caps = (bilderText && bilderText[m]) || ['', '', ''];
-  box.innerHTML = [1, 2, 3, 4].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${JAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('') + `<div class="k-pillen"><button class="pille" data-act="moments">‹ zurück</button><button class="pille kradio" data-act="radio" aria-pressed="${$('#radioBtn') ? $('#radioBtn').getAttribute('aria-pressed') : 'false'}"><span class="radio-lbl">${$('#radioLbl') ? esc($('#radioLbl').textContent.replace('90s Radio', 'Radio')) : 'Radio'}</span></button></div>`;
+  box.innerHTML = [1, 2, 3, 4].map(i => `<button class="pol" data-i="${i}" aria-label="Foto ${i} vergrößern"><span class="img" data-bild="kalender/${BILDJAHR}-${m}-${i}.jpg"></span><span class="cap">${esc(caps[i - 1] || '')}</span></button>`).join('') + `<div class="k-pillen"><button class="pille" data-act="moments">‹ zurück</button><button class="pille kradio" data-act="radio" aria-pressed="${$('#radioBtn') ? $('#radioBtn').getAttribute('aria-pressed') : 'false'}"><span class="radio-lbl">${$('#radioLbl') ? esc($('#radioLbl').textContent.replace('90s Radio', 'Radio')) : 'Radio'}</span></button></div>`;
   if (!Store.ready()) return;
   $$('[data-bild]', box).forEach(el => Store.url(el.dataset.bild).then(u => { el.style.backgroundImage = `url(${u})`; el.dataset.url = u; }).catch(() => { if (/-4\.jpg$/.test(el.dataset.bild)) el.closest('.pol').remove(); }));
 }
@@ -206,15 +218,15 @@ function render() {
   applyReserve();
   const cols = spalten(), h = iso(heute());
   $('#kMonat').innerHTML = `${MON[monat - 1]}<span class="jz"> ${JAHR}</span>`;
-  $('#kPrev').disabled = monat === 1; $('#kNext').disabled = monat === 12;
+  $('#kPrev').disabled = false; $('#kNext').disabled = false;
   $('#kFilter').innerHTML = PERS.map(p => `<button class="pill p-${p}" aria-pressed="${cols.includes(p)}" data-p="${p}">${p}</button>`).join('');
   const tage = new Date(JAHR, monat, 0).getDate();
   let rows = '';
   for (let d = 1; d <= tage; d++) {
     const dt = new Date(JAHR, monat - 1, d), tag = iso(dt), wd = dt.getDay();
-    const ft = S.feiertage[tag], fe = inFerien(tag);
+    const ft = FT(tag), fe = inFerien(tag);
     const cls = [wd === 0 || wd === 6 ? 'we' : '', ft ? 'ft' : '', tag === h ? 'heute' : ''].filter(Boolean).join(' ');
-    rows += `<tr class="${cls}" data-tag="${tag}"><th class="dat${fe ? ' ferien' : ''}" scope="row" ${fe ? `title="${esc(fe[2])}"` : ''}><span class="d">${d}.</span><span class="w">${WT[wd]}</span>${wd === 1 ? `<span class="kw">KW ${kw(dt)}</span>` : ''}${ft ? `<span class="fn">${esc(ft)}</span>` : ''}${!ft && fe && (d === 1 || tag === fe[0] || (d === 2 && S.feiertage[iso(new Date(JAHR, monat - 1, 1))])) ? `<span class="fe">Ferien</span>` : ''}</th>`;
+    rows += `<tr class="${cls}" data-tag="${tag}"><th class="dat${fe ? ' ferien' : ''}" scope="row" ${fe ? `title="${esc(fe[2])}"` : ''}><span class="d">${d}.</span><span class="w">${WT[wd]}</span>${wd === 1 ? `<span class="kw">KW ${kw(dt)}</span>` : ''}${ft ? `<span class="fn">${esc(ft)}</span>` : ''}${!ft && fe && (d === 1 || tag === fe[0] || (d === 2 && FT(iso(new Date(JAHR, monat - 1, 1))))) ? `<span class="fe">Ferien</span>` : ''}</th>`;
     for (const p of cols) { const L = eintraege(tag, p), st = L.filter(x => x.mehr).length; rows += `<td class="c-${p}"${st ? ` style="--st:${st}"` : ''}>${p === 'Alle' ? muellChips(tag) : ''}${L.map(x => chip(x, tag)).join('')}</td>`; }
     rows += '</tr>';
   }
@@ -226,7 +238,7 @@ function render() {
 
 function heuteLeiste() {
   const h = heute(), t = iso(h);
-  const heuteT = doc.termine.filter(e => t >= e.datum && t <= (e.bis || e.datum));
+  const heuteT = doc.termine.filter(e => e.typ === 'geburtstag' && !e.bis ? e.datum.slice(5) === t.slice(5) : t >= e.datum && t <= (e.bis || e.datum));
   const next = Object.keys(S.abfall).find(k => k >= t);
   const muell = next ? `${next === t ? 'Heute' : kurz(next)}: ${abfall(next).codes.map(c => S.tonnen[c].e + ' ' + S.tonnen[c].n).join(', ')}` : '–';
   $('#kHeute').innerHTML = `<div class="tm-logo"><b>THAETER<i>calendar</i></b></div><div class="hinfo"><span class="hd">Heute · ${WT[h.getDay()]} ${h.getDate()}. ${MON[h.getMonth()]} ${h.getFullYear()}</span>
@@ -248,7 +260,7 @@ function zuHeute(sanft) {
   const top = tr.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 2 + tr.offsetHeight / 2;
   box.scrollTo({ top: Math.max(0, top), behavior: sanft ? 'smooth' : 'auto' });
 }
-function gehe(m, sanft) { monat = Math.min(12, Math.max(1, m)); render(); bilder(); if (monat === startMonat()) zuHeute(sanft); else { $('#kScroll').scrollTop = 0; if (ganzeSeite()) $('#planer').scrollTop = 0; } }
+function gehe(m, sanft) { if (m < 1) { JAHR--; m = 12; } else if (m > 12) { JAHR++; m = 1; } monat = m; render(); bilder(); const h = heute(); if (monat === h.getMonth() + 1 && JAHR === h.getFullYear()) zuHeute(sanft); else { $('#kScroll').scrollTop = 0; if (ganzeSeite()) $('#planer').scrollTop = 0; } }
 
 /* ---------- Fokus-Karte & Bearbeiten ---------- */
 function findE(id) { return doc.termine.find(e => e.id === id); }
@@ -286,8 +298,8 @@ function dialog(e, vorgabe = {}) {
     <h3>${e ? (geb ? 'Geburtstag bearbeiten' : 'Termin bearbeiten') : (geb ? '🎂 Geburtstag eintragen' : '+ Neuer Termin')}</h3>
     ${geb ? '' : `<label>Für<select name="person">${PERS.map(p => `<option ${p === (x.person || vorgabe.person) ? 'selected' : ''}>${p}</option>`).join('')}</select></label>`}
     <label>${geb ? 'Name' : 'Was'}<input name="text" required maxlength="200" value="${esc(x.text || '')}" placeholder="${geb ? 'z. B. Oma Rosi' : 'z. B. 16:30 Zahnarzt'}" autocomplete="off"></label>
-    <div class="zwei"><label>${geb ? 'Datum' : 'Datum (von)'}<input type="date" name="datum" required min="${JAHR}-01-01" max="${JAHR}-12-31" value="${esc(x.datum || vorgabe.datum || '')}"></label>
-    ${geb ? '' : `<label>Bis Datum <small>optional</small><input type="date" name="bis" min="${JAHR}-01-01" max="${JAHR}-12-31" value="${esc(x.bis || '')}"></label>`}</div>
+    <div class="zwei"><label>${geb ? 'Datum' : 'Datum (von)'}<input type="date" name="datum" required min="${JAHR - 1}-01-01" max="${JAHR + 1}-12-31" value="${esc(x.datum || vorgabe.datum || '')}"></label>
+    ${geb ? '' : `<label>Bis Datum <small>optional</small><input type="date" name="bis" min="${JAHR - 1}-01-01" max="${JAHR + 1}-12-31" value="${esc(x.bis || '')}"></label>`}</div>
     ${geb ? '' : `<label>Uhrzeit <small>optional</small><input type="time" name="zeit" value="${esc(x.zeit || '')}"></label>
     <fieldset><legend>Farbe</legend><div class="kats">${KAT.map(K => `<label class="kat" style="--k:${K.c}"><input type="radio" name="kat" value="${K.k}" ${K.k === kat ? 'checked' : ''}><span>${esc(K.n)}</span></label>`).join('')}</div></fieldset>`}
     <p class="fehler" hidden></p>
@@ -335,7 +347,7 @@ function druckStilFuerPdf() {
 async function pdfBauen() {
   const key = JAHR + '-' + monat;
   if (druckKey !== key) await druckBauen();
-  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612301000'), skript('lib/jspdf.umd.min.js?v=202612301000')]);
+  pdfLibs = pdfLibs || Promise.all([skript('lib/html2canvas.min.js?v=202612301030'), skript('lib/jspdf.umd.min.js?v=202612301030')]);
   await pdfLibs; druckStilFuerPdf();
   const el = $('#druck'); el.classList.add('pdf');
   try {
@@ -378,10 +390,10 @@ async function druckBauen() {
   const key = JAHR + '-' + monat;
   const tage = new Date(JAHR, monat, 0).getDate(); const m = pad(monat);
   const caps = (bilderText && bilderText[m]) || [];
-  const urls = await Promise.all([1, 2, 3].map(i => Store.ready() ? Store.url(`kalender/${JAHR}-${m}-${i}.jpg`).catch(() => '') : ''));
+  const urls = await Promise.all([1, 2, 3].map(i => Store.ready() ? Store.url(`kalender/${BILDJAHR}-${m}-${i}.jpg`).catch(() => '') : ''));
   let rows = '';
   for (let d = 1; d <= tage; d++) {
-    const dt = new Date(JAHR, monat - 1, d), tag = iso(dt), wd = dt.getDay(), ft = S.feiertage[tag], fe = inFerien(tag);
+    const dt = new Date(JAHR, monat - 1, d), tag = iso(dt), wd = dt.getDay(), ft = FT(tag), fe = inFerien(tag);
     rows += `<tr class="${[wd === 0 || wd === 6 ? 'we' : '', ft ? 'ft' : ''].join(' ')}"><th class="${fe ? 'ferien' : ''}"><span class="w">${WT[wd]}</span> <span class="d">${pad(d)}</span>${wd === 1 ? `<span class="kw">KW${kw(dt)}</span>` : ''}${ft ? `<span class="fn">${esc(ft)}</span>` : ''}</th>`;
     for (const p of PERS) rows += `<td><div class="z">${p === 'Alle' ? muellChips(tag, true) : ''}${eintraege(tag, p).map(x => chip(x, tag, { druck: true })).join('')}</div></td>`;
     rows += '</tr>';
@@ -399,7 +411,7 @@ function badge() {
   const h = heute(), t = iso(h);
   const mo = $('#poMon'), tg = $('#poTag'), pk = $('#poPunkt'); if (!mo) return;
   mo.textContent = MON[h.getMonth()].slice(0, 3); tg.textContent = h.getDate();
-  const was = doc.termine.some(e => t >= e.datum && t <= (e.bis || e.datum)) || !!S.abfall[t];
+  const was = doc.termine.some(e => e.typ === 'geburtstag' && !e.bis ? e.datum.slice(5) === t.slice(5) : t >= e.datum && t <= (e.bis || e.datum)) || !!S.abfall[t];
   pk.hidden = !was;
 }
 
@@ -506,7 +518,7 @@ setInterval(() => { if (localStorage.getItem('regal.wand') === '1' && !document.
 function wandRuhe() {
   clearTimeout(wandIdle);
   if (localStorage.getItem('regal.wand') !== '1') return;
-  wandIdle = setTimeout(() => { if (document.body.dataset.view === 'planer' && $('#kDlg').hidden) { fokusZu(); if (monat !== startMonat()) { monat = startMonat(); render(); bilder(); } zuHeute(true); } }, 120000);
+  wandIdle = setTimeout(() => { if (document.body.dataset.view === 'planer' && $('#kDlg').hidden) { fokusZu(); { const vorher = JAHR + '-' + monat; monat = startMonat(); if (vorher !== JAHR + '-' + monat) { render(); bilder(); } } zuHeute(true); } }, 120000);
 }
 ['pointerdown', 'keydown', 'scroll'].forEach(t => document.addEventListener(t, wandRuhe, { passive: true, capture: true }));
 document.addEventListener('visibilitychange', wand);
