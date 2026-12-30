@@ -35,6 +35,21 @@ const GRUND = {
   emmy: ['Hundefutter', 'Leckerlis']
 };
 const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* Kategorie für neue/unbekannte Produkte raten (Ladenbereich) */
+const RAT = [
+  ['emmy', /emmy|hund|leckerli|kauknochen|kotbeutel|gassi/],
+  ['tk', /tiefk|\btk\b|tk-|eis\b|eiscreme|pommes|fischst|iglo|gefrier/],
+  ['getr', /wasser|saft|schorle|limo|cola|fanta|sprite|bier|wein|sekt|prosecco|alkohol|schnaps|likör|gin|rum|vodka|wodka|whisk|shot|smoothie|eistee|getränk|energy|kaffee ?bohnen|mate/],
+  ['drog', /shampoo|spülung|duschgel|seife|zahn|deo|creme|lotion|rasier|binden|tampon|watte|pflaster|tabs|spül|wasch|reiniger|putz|müllbeutel|toilette|klopapier|küchenrolle|taschentuch|windel|schwamm|folie|alufolie|backpapier|batterie|kerze|glühbirne|lampe|haar|nagel|kosmetik|make ?up|parfum|tücher/],
+  ['og', /apfel|äpfel|banane|birne|orange|mandarine|clementine|zitrone|limette|traube|beere|kiwi|mango|ananas|melone|avocado|tomate|gurke|paprika|salat|möhre|karotte|kartoffel|zwiebel|knoblauch|brokkoli|blumenkohl|zucchini|aubergine|pilz|champignon|lauch|spinat|kohl|kräuter|petersilie|basilikum|ingwer|obst|gemüse|radieschen|sellerie|mais\b|kürbis|rucola|frühlingszwiebel/],
+  ['brot', /brot|brötchen|toast|baguette|croissant|laugen|brezel|kuchen|semmel|wrap|tortilla|knäcke/],
+  ['milch', /milch|joghurt|jogurt|quark|skyr|butter|käse|sahne|schmand|creme fraiche|frischkäse|mozzarella|feta|parmesan|ei\b|eier|pudding|kefir|buttermilch|margarine/],
+  ['fleisch', /fleisch|hähnchen|huhn|pute|rind|schwein|hack|wurst|salami|schinken|aufschnitt|speck|bacon|lachs|thunfisch|fisch|garnelen|schnitzel|bratwurst|würstchen|frikadelle|filet/],
+  ['frueh', /müsli|cornflakes|flakes|haferflocken|marmelade|konfitüre|honig|nutella|schoko|keks|süß|gummibär|chips|bonbon|kaffee|tee\b|kakao|riegel|snack|cracker|nüsse|popcorn/],
+  ['vorrat', /nudel|spaghetti|penne|spirelli|reis|mehl|zucker|öl\b|essig|salz|pfeffer|gewürz|brühe|soße|sauce|ketchup|mayo|senf|dose|konserve|passierte|tomatenmark|linsen|bohnen|erbsen|backpulver|hefe|vanille|röstzwiebel|couscous|bulgur|gnocchi|suppe|pesto/]
+];
+const ratKat = n => { const s = String(n || '').toLowerCase(); const r = RAT.find(([, re]) => re.test(s)); return r ? r[0] : 'sonst'; };
+const katEff = x => (x.k && x.k !== 'sonst') ? x.k : ratKat(x.n);
 const GRUNDKAT = Object.entries(GRUND).flatMap(([k, l]) => l.map(n => ({ id: slug(n), n, k })));
 const leer = () => ({ version: 1, katalog: [], offen: [], laufend: {}, verlauf: [], haeufig: {}, lauf: {}, push: [] });
 
@@ -78,11 +93,11 @@ function anwenden(d, op) {
       if (ladenOf(s.laden).lernt === false) return;
       const r = gek.length > 1 ? i / (gek.length - 1) : .5, L = d.lauf[s.laden] = d.lauf[s.laden] || {};
       L[key] = L[key] == null ? r : L[key] * .6 + r * .4;
-      const kk = '#' + x.k; L[kk] = L[kk] == null ? r : L[kk] * .7 + r * .3;
+      const kk = '#' + katEff(x); L[kk] = L[kk] == null ? r : L[kk] * .7 + r * .3;
     });
     d.offen = rest; delete d.laufend[op.sid];
   }
-  else if (op.t === 'kat') { if (!d.katalog.some(p => p.id === op.p.id)) d.katalog.push(op.p); }
+  else if (op.t === 'kat') { const v = d.katalog.find(p => p.id === op.p.id); if (v) v.k = op.p.k; else d.katalog.push(op.p); }
   else if (op.t === 'push') { d.push = d.push.filter(p => p.sub.endpoint !== op.sub.endpoint); d.push.push({ wer: op.wer, sub: op.sub }); }
   d.geaendert = new Date().toISOString();
 }
@@ -174,15 +189,15 @@ function zerlegen(txt) {
 function personAus(s) { s = String(s || '').toLowerCase(); if (/mama|mami/.test(s)) return 'Steffi'; if (/papa|papi/.test(s)) return 'Daniel'; return ''; }
 function neuesItem(n, m = 1, wer = ich(), notiz = '', dringend = false) {
   const p = findeProdukt(n);
-  return { id: uid(), pid: p ? p.id : '', n: p ? p.n : n.charAt(0).toUpperCase() + n.slice(1), k: p ? p.k : 'sonst', m, von: wer ? [wer] : [], notiz, dringend, t: new Date().toISOString() };
+  return { id: uid(), pid: p ? p.id : '', n: p ? p.n : n.charAt(0).toUpperCase() + n.slice(1), k: p ? (p.k === 'sonst' ? ratKat(p.n) : p.k) : ratKat(n), m, von: wer ? [wer] : [], notiz, dringend, t: new Date().toISOString() };
 }
 
 /* ---------- Sortierung nach Laufweg ---------- */
 function score(x, laden) {
   const L = ladenOf(laden).lernt === false ? {} : (doc.lauf || {})[laden] || {}, key = x.pid || slug(x.n), st = ladenOf(laden).start;
-  const kpos = (st.indexOf(x.k) + .5) / st.length;
+  const kk = katEff(x), kpos = (st.indexOf(kk) + .5) / st.length;
   if (L[key] != null) return L[key];
-  if (L['#' + x.k] != null) return L['#' + x.k];
+  if (L['#' + kk] != null) return L['#' + kk];
   return kpos;
 }
 const nichtHier = (x, laden) => !!(x.nicht && x.nicht[laden]);
@@ -214,7 +229,7 @@ function listeHTML() {
   const offen = (doc.offen || []).filter(x => !x.w);
   const imWagen = (doc.offen || []).filter(x => x.w);
   const anz = {}; offen.forEach(x => { const k = x.pid || slug(x.n); anz[k] = (anz[k] || 0) + x.m; });
-  const gruppen = KAT.map(K => ({ K, l: offen.filter(x => x.k === K.k).sort((a, b) => (b.dringend - a.dringend) || a.n.localeCompare(b.n)) })).filter(g => g.l.length);
+  const gruppen = KAT.map(K => ({ K, l: offen.filter(x => katEff(x) === K.k).sort((a, b) => (b.dringend - a.dringend) || a.n.localeCompare(b.n)) })).filter(g => g.l.length);
   const kat = katalog(), haeufig = Object.entries(doc.haeufig || {}).sort((a, b) => b[1] - a[1]).map(([k]) => kat.find(p => p.id === k)).filter(Boolean).slice(0, 10);
   const kachel = p => `<button class="sh-k${anz[p.id] ? ' auf' : ''}" data-add="${esc(p.id)}">${esc(p.n)}${anz[p.id] ? `<i>${anz[p.id]}</i>` : ''}</button>`;
   return `<form class="sh-add" id="shAdd" autocomplete="off">
@@ -224,10 +239,10 @@ function listeHTML() {
       <datalist id="shDL">${kat.map(p => `<option value="${esc(p.n)}">`).join('')}</datalist>
       <div class="sh-neu" hidden><span>Neues Produkt – Kategorie:</span><select name="k">${KAT.map(K => `<option value="${K.k}"${K.k === 'sonst' ? ' selected' : ''}>${K.e} ${K.n}</option>`).join('')}</select><label><input type="checkbox" name="merk" checked> dauerhaft in die Auswahl</label></div>
     </form>
-    <h2 class="sh-h">Auf der Liste <small>${offen.length ? offen.length + (offen.length === 1 ? ' Produkt' : ' Produkte') : 'leer'}</small></h2>
+    <h2 class="sh-h">Auf der Liste <small>${offen.length ? offen.length + (offen.length === 1 ? ' Produkt' : ' Produkte') + ' · Name antippen = Bereich ändern' : 'leer'}</small></h2>
     ${gruppen.length ? gruppen.map(g => `<section class="sh-gr"><h3>${g.K.e} ${g.K.n}</h3>${g.l.map(x => `
       <div class="sh-z${x.dringend ? ' dr' : ''}" data-id="${x.id}"><div class="sh-zi">
-        <div class="sh-n"><b>${esc(x.n)}</b>${x.notiz ? `<span class="nz">📝 ${esc(x.notiz)}</span>` : ''}${vonTxt(x)}${nichtTxt(x)}</div>
+        <div class="sh-n" data-kat title="antippen: Bereich ändern"><b>${esc(x.n)}</b>${x.notiz ? `<span class="nz">📝 ${esc(x.notiz)}</span>` : ''}${vonTxt(x)}${nichtTxt(x)}</div>
         <div class="sh-st"><button data-m="-1" aria-label="weniger">−</button><span>${x.m}</span><button data-m="1" aria-label="mehr">+</button></div>
         <button class="sh-ic${x.dringend ? ' an' : ''}" data-dr aria-label="dringend">❗</button><button class="sh-ic" data-nz aria-label="Notiz">📝</button>
       </div><button class="sh-weg" data-del>Entfernen</button></div>`).join('')}</section>`).join('')
@@ -235,7 +250,7 @@ function listeHTML() {
     ${imWagen.length ? `<p class="sh-hin">🛒 ${imWagen.length} Produkt(e) liegen gerade bei ${esc([...new Set(imWagen.map(x => x.w.wer || 'jemandem'))].join(', '))} im Wagen.</p>` : ''}
     <h2 class="sh-h">Produkte <small>antippen = auf die Liste</small></h2>
     ${haeufig.length ? `<section class="sh-kat"><h3>⭐ Häufig gekauft</h3><div class="sh-ks">${haeufig.map(kachel).join('')}</div></section>` : ''}
-    ${KAT.map(K => { const l = kat.filter(p => p.k === K.k); return l.length ? `<section class="sh-kat"><h3>${K.e} ${K.n}</h3><div class="sh-ks">${l.map(kachel).join('')}</div></section>` : ''; }).join('')}`;
+    ${KAT.map(K => { const l = kat.filter(p => katEff(p) === K.k); return l.length ? `<section class="sh-kat"><h3>${K.e} ${K.n}</h3><div class="sh-ks">${l.map(kachel).join('')}</div></section>` : ''; }).join('')}`;
 }
 
 function einkaufHTML() {
@@ -252,7 +267,7 @@ function einkaufHTML() {
       <div class="sh-n" data-wagen><b>${menge(x)}${esc(x.n)}</b>${x.notiz ? `<span class="nz">📝 ${esc(x.notiz)}</span>` : ''}${vonTxt(x)}${art === 'offen' ? nichtTxt(x, s.laden) : ''}${art === 'andere' ? `<span class="von">bei ${esc(x.w.wer || 'jemandem')} im Wagen</span>` : ''}</div>
       ${art === 'offen' ? `<button class="sh-nicht${x.nicht && x.nicht[s.laden] ? ' an' : ''}" data-nicht>gab es<br>nicht</button>` : ''}</div>`;
   return `<div class="sh-lk" style="--c:${L.c}"><b>${L.n}</b> ${esc(L.o)} · seit ${dauer(s.start, new Date())}<button class="sh-abbr" data-abbruch>abbrechen</button></div>
-    ${offen.length ? offen.map(x => zeile(x, 'offen')).join('') : '<p class="sh-leer">🎉 Alles im Wagen!</p>'}
+    ${offen.length ? (() => { let letzte = ''; return offen.map(x => { const K = katOf(katEff(x)); const h = !nichtHier(x, s.laden) && K.k !== letzte ? `<h3 class="sh-bereich">${K.e} ${K.n}</h3>` : ''; if (!nichtHier(x, s.laden)) letzte = K.k; return h + zeile(x, 'offen'); }).join(''); })() : '<p class="sh-leer">🎉 Alles im Wagen!</p>'}
     ${andereW.length ? `<h3 class="sh-sub">Bei den anderen im Wagen</h3>${andereW.map(x => zeile(x, 'andere')).join('')}` : ''}
     ${meinW.length ? `<h3 class="sh-sub">Im Wagen (${meinW.length})</h3>${meinW.map(x => zeile(x, 'wagen')).join('')}` : ''}
     <div class="sh-fuss"><button class="pille sh-ende" data-ende>Einkauf beenden ✓</button></div>`;
@@ -312,7 +327,7 @@ function binde() {
 
   sec.addEventListener('input', e => {
     if (e.target.name !== 'n' || !e.target.closest('#shAdd')) return;
-    const v = e.target.value.trim(); $('#shAdd .sh-neu').hidden = !v || !!findeProdukt(v);
+    const v = e.target.value.trim(); $('#shAdd .sh-neu').hidden = !v || !!findeProdukt(v); if (v && !findeProdukt(v)) $('#shAdd select[name=k]').value = ratKat(v);
   });
   sec.addEventListener('submit', e => {
     if (!e.target.closest('#shAdd')) return; e.preventDefault();
@@ -330,6 +345,7 @@ function binde() {
     if (t.closest('[data-m]')) { const d = +t.closest('[data-m]').dataset.m; if (x.m + d < 1) return loeschen(x); speichern([{ t: 'upd', id, f: { m: x.m + d } }]); return; }
     if (t.closest('[data-dr]')) { speichern([{ t: 'upd', id, f: { dringend: !x.dringend } }]); return; }
     if (t.closest('[data-nz]')) { const n = prompt(`Notiz zu ${x.n}:`, x.notiz || ''); if (n !== null) speichern([{ t: 'upd', id, f: { notiz: n.trim() } }]); return; }
+    if (t.closest('[data-kat]')) return bereichWaehlen(x);
     if (t.closest('[data-del]')) return loeschen(x);
     if (t.closest('[data-nicht]')) { const s = doc.laufend[meineSid()]; if (s) speichern([{ t: 'nicht', id, laden: s.laden, an: !(x.nicht && x.nicht[s.laden]), zeit: new Date().toISOString() }]); return; }
     if (t.closest('[data-wagen]')) {
@@ -344,6 +360,16 @@ function binde() {
   sec.addEventListener('touchstart', e => { row = e.target.closest('.sh-z'); if (!row || e.target.closest('button')) { row = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; }, { passive: true });
   sec.addEventListener('touchmove', e => { if (!row) return; dx = e.touches[0].clientX - sx; if (Math.abs(e.touches[0].clientY - sy) > Math.abs(dx)) { dx = 0; return; } row.firstElementChild.style.transform = `translateX(${Math.min(0, dx)}px)`; }, { passive: true });
   sec.addEventListener('touchend', () => { if (!row) return; const r = row; row = null; r.firstElementChild.style.transform = ''; if (dx < -90) { const x = (doc.offen || []).find(y => y.id === r.dataset.id); if (x) loeschen(x); } });
+}
+function bereichWaehlen(x) {
+  const d = document.createElement('div'); d.className = 'sh-bw';
+  d.innerHTML = `<div class="sh-bwk"><h3>${esc(x.n)} – in welchem Bereich?</h3><div>${KAT.map(K => `<button data-k="${K.k}"${katEff(x) === K.k ? ' class="an"' : ''}>${K.e} ${K.n}</button>`).join('')}</div><button class="sh-bwx">Abbrechen</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click', e => {
+    const b = e.target.closest('[data-k]');
+    if (b) { const k = b.dataset.k, key = x.pid || slug(x.n); const ops = [{ t: 'upd', id: x.id, f: { k } }, { t: 'kat', p: { id: key, n: x.n, k, von: ich() } }]; speichern(ops, `Einkauf: ${x.n} → ${katOf(k).n}`); toast(`${esc(x.n)} steht jetzt bei ${katOf(k).e} ${katOf(k).n}`); }
+    if (b || e.target === d || e.target.closest('.sh-bwx')) d.remove();
+  });
 }
 function confirmBox(t) { return window.confirm(t); }
 function loeschen(x) {

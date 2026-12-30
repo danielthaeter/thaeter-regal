@@ -140,3 +140,12 @@
   .kork-kn .radio{order:4;width:28%;flex:none;align-self:center;min-height:52px}
   .kork-kn .radio .rl{font:800 13px/1.15 Nunito,sans-serif}
 }
+/* Einkaufen: Ladenbereiche als Überschriften, Bereich ändern */
+.sh-bereich{margin:14px 4px 4px;font:800 13px Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5f7a6e}
+.sh-bw{position:fixed;inset:0;z-index:80;background:#1d2a2499;display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.sh-bwk{width:min(100%,520px);background:#fff;border-radius:18px;padding:16px;box-shadow:0 20px 50px #0005;margin-bottom:env(safe-area-inset-bottom)}
+.sh-bwk h3{margin:0 0 10px;font:800 17px Nunito,sans-serif}
+.sh-bwk>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sh-bwk>div button{justify-content:flex-start;font:700 14px Nunito,sans-serif;border-radius:12px;min-height:46px}
+.sh-bwk>div button.an{background:#2f7d5b;color:#fff}
+.sh-bwx{width:100%;margin-top:10px;background:#eef2f0}
