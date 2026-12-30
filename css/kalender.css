@@ -219,3 +219,10 @@
   #planer #kHeute .hinfo .hm{white-space:normal}
   #planer .k-leiste{margin-left:auto}
 }
+/* iPad hoch: Fotoleiste flacher, damit mehr Tage zu sehen sind */
+@media (min-width:601px) and (orientation:portrait){
+  #planer #kFotos{gap:clamp(10px,2vw,18px);padding:6px clamp(16px,3vw,28px) 4px}
+  #planer #kFotos .pol{padding:5px 5px 0}
+  #planer #kFotos .pol .img{aspect-ratio:2/1}
+  #planer #kFotos .pol .cap{font-size:clamp(12px,1.6vw,15px);padding:3px 2px 4px}
+}
